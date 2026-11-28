@@ -40,7 +40,8 @@ Since then, on 2026-11-27 and 28:
 **Next session should pick up:**
 
 1. **The architecture docs** (follow-up 1): to be finished before Unit 3
-   goes further, decided 2026-11-28.
+   goes further, decided 2026-11-28. The two stub area docs are written
+   in PR #72; two decisions are still Proposed.
 2. **Unit 3's groundwork** (follow-up 2): paused with seven choices put
    and none answered. Nothing is built.
 3. **The poller, where one failure still fails a whole batch**
@@ -94,29 +95,35 @@ npm run test:scripts     # Expect: 30 passed
 
 ## Open follow-ups (priority-ordered)
 
-### 1. The architecture docs, before Unit 3 (docs, medium)
+### 1. The architecture docs, before Unit 3 (docs, small now)
 
 Decided 2026-11-28: the architecture docs are finished before Unit 3
 goes further. What "finished" covers wasn't listed. A check of
-`docs/architecture/` that day found these unfinished:
+`docs/architecture/` that day found four things unfinished.
 
-- `moderation.md` and `monetization.md` are stubs. The
-  [architecture README](../architecture/README.md) tracks them under
-  Follow-ups, with `p2p-torrent.md` as the model.
-- The moderation stub says none of it is implemented, which is out of
-  date. The bridge stores atproto labels and drops posts by them
-  (`backend/src/atproto/labels.ts`,
-  `backend/src/services/bridgePolicy.ts`), and `backend.md` describes
-  that. The rest of the stub's list still holds: a search of the backend
-  and the app found no labeler subscription, hashing, DMCA agent or age
-  gate. Unit 3 leans on this doc, because Decision 0013 keeps publishing
-  to the team until its launch criteria are met.
+Done, in PR #72 (open on 2026-11-28): `moderation.md` and
+`monetization.md` were stubs and are written in full. Two things the
+moderation write-up found bear on Unit 3:
+
+- Nothing enforces Decision 0013's rule that sign-up stays with the team
+  until its launch criteria are met. Any account signs in and any
+  account's records are indexed. The limit today is that the app can't
+  publish, and Unit 3 removes it.
+- An operator has no way to keep a native post out of the feed. A row
+  deleted by hand comes back at the next boot's backfill.
+
+It also found that the Phase 3 plan says `release-plan.md` tracks the
+default labeler subscriptions as a Beta criterion, and the release plan
+doesn't list it. Neither plan was changed.
+
+Left:
+
 - Decision 0018 is still Proposed, and the code follows it: one MP4 per
   video on R2 as the webseed, and no seeder in `backend/src`. Accepting
   it is the project owner's call, asked on 2026-11-28.
 - Decision 0026 is Proposed and waits on follow-up 6.
-- The README's second follow-up, proposing the open-problem kind
-  upstream, isn't started.
+- The architecture README's remaining follow-up, proposing the
+  open-problem kind upstream, isn't started.
 
 ### 2. Unit 3's groundwork, paused (seven choices to make, large)
 
@@ -415,8 +422,9 @@ Each was raised and has no answer yet:
 
 ## Migration note
 
-- Follow-up 1 → the area docs themselves, and the architecture README's
-  Follow-ups list.
+- Follow-up 1 → the area docs hold what was written. The two findings
+  for Unit 3 are in `moderation.md` (Deferred) and belong in Unit 3's
+  scope when it is confirmed.
 - Follow-up 2 → the choices become a decision record, which also closes
   the two items `cross-deployment-transport.md` holds open. The encoder
   question becomes a spike. The plan's Unit 3 gains the four missing
