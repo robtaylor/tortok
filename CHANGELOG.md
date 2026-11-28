@@ -65,6 +65,7 @@ deciding whether to upgrade.
 
 ### Removed
 
+- tortok's TURN server is switched off (the Fly app `tortok-turn` has no machines). Nothing could reach it, since it had no IP address, and the app never asked for its credentials. Peers connect as before, through public STUN servers.
 - The legacy native backend: email/password sign-up and login (`/auth/*`), JWT auth and `JWT_SECRET`, the create, like, view and URL-rewrite routes, `/.well-known/tortok`, and the `users`, `videos`, `hashtags`, `video_hashtags`, `follows`, `likes` and `views` tables, which are dropped on boot. Content reaches the AppView only through atproto (Phase 3 Unit 2.5C).
 - The backend's in-process WebTorrent seeder, `/seeder/stats`, `/content/*` and the HLS fixture behind them. R2 webseeds deliver the content; the API machine stays always-on for ingest.
 - `scripts/seed-prod-test-content.mjs` and `test-content/seed-db.mjs`, which wrote the legacy `videos` table, `scripts/webseed-only-test.mjs`, whose check `npm run smoke` now makes on every feed item, and `scripts/r2-smoke-test.mjs`, a credentials check written for the Phase 0b seeder. `scripts/upload-test-clips.mjs` (`npm run upload:test-clips`) keeps the R2 upload.

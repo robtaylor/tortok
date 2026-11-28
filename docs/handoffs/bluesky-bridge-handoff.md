@@ -392,11 +392,14 @@ Found on 2026-11-28 while checking the area docs against the code. Each
 is written down in the area doc named, under Constraints or Implementation
 status. None is fixed, and each wants a decision or a small pull request:
 
-- **The TURN server can't be reached and isn't used.** `tortok-turn` has
-  no IP address, its `fly.toml` opens no relay ports, and the app never
-  asks for credentials or gives WebTorrent any ICE servers, so peers have
-  Google's and Twilio's STUN and no relay. Two machines run. Wire it up,
-  or take it down (`p2p-torrent.md`, Trackers and TURN).
+- **The TURN server is switched off** (decided and done 2026-11-28:
+  `tortok-turn` scaled to zero). It had no IP address, its `fly.toml`
+  opens no relay ports, and the app never asks for credentials or gives
+  WebTorrent any ICE servers, so peers have Google's and Twilio's public
+  STUN and no relay. Left: `/turn/credentials` and the smoke check's test
+  of it still stand; and whether to name the STUN servers in the app's
+  own config, where today they are a library's defaults
+  (`p2p-torrent.md`, Trackers and TURN).
 - **The smoke check tests no native post in production.** It takes its
   items from the 50 newest, and all 50 are bridged, so the `.torrent`,
   webseed and piece checks run on nothing and pass (`backend.md`,

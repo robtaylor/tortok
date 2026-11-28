@@ -78,8 +78,8 @@ tortok is pre-release, in development Phase 3 (atproto integration).
   and Cloudflare.
 - **Next (Phase 3 Unit 3):** publishing posts from the app.
 - **Not built yet:** recording and upload, moderation of tortok's own posts,
-  and monetization. The TURN relay is deployed and the app doesn't use it
-  yet.
+  and monetization. The TURN relay is built and switched off: the app doesn't
+  use one yet.
 
 [`CLAUDE.md`](CLAUDE.md) has the development phases and the project's working
 rules. [`docs/plans/phase-3-atproto.md`](docs/plans/phase-3-atproto.md) has

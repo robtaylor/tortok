@@ -171,10 +171,11 @@ it names. Nothing in the app restricts either.
 **NAT traversal uses other people's STUN servers.** The app makes its
 WebTorrent client with no options, so WebRTC gets the peer library's default
 ICE servers: Google's and Twilio's public STUN, and no TURN
-(`@thaunknown/simple-peer`). Two phones that both sit behind NATs STUN can't
+(`@thaunknown/simple-peer`). tortok has no account or agreement with either;
+they are the library's choice, and an upgrade could change them. Two phones that both sit behind NATs STUN can't
 open have no relay to fall back on.
 
-**The TURN server exists and nothing uses it.** `coturn/` is a coturn image
+**The TURN server is switched off, and nothing used it.** `coturn/` is a coturn image
 whose `entrypoint.sh` writes its config from the environment: port 3478,
 time-limited credentials checked against a shared `TURN_SECRET`, realm
 `tortok.video`, relay ports 49152 to 49200, no TCP relay, and private address
@@ -183,8 +184,9 @@ ranges refused as peers. The AppView issues matching credentials at
 things stand between that and a working relay:
 
 - The app never fetches the credentials and gives WebTorrent no ICE servers.
-- The Fly app `tortok-turn` has no IP address, so `tortok-turn.fly.dev`
-  doesn't resolve (checked 2026-11-28). Two machines run all the same.
+- The Fly app `tortok-turn` has no machines. It was scaled to zero on
+  2026-11-28, having never had an IP address: `tortok-turn.fly.dev` didn't
+  resolve.
 - `coturn/fly.toml` opens only port 3478, over UDP and TCP. The relay ports
   the config names aren't services there. Whether relaying could work on Fly
   as configured can't be told from the repo.
@@ -247,8 +249,8 @@ where and how they run. Where each stands:
   HTTP; the web bridge is a stub), refcounted torrent manager,
   Hermes polyfills, client seeding policy with battery/network gating, R2
   webseeds, and the own tracker. Two-simulator P2P offload measured at 89–91% in the Phase 2 spike.
-- **Built and unused:** the coturn TURN server and the AppView's credentials
-  for it. The app uses neither, and the server has no address
+- **Built and switched off:** the coturn TURN server. The AppView still
+  issues credentials for it, which the app doesn't ask for
   ([Trackers and TURN](#trackers-and-turn)).
 - **Decided and not built:** the client's check of a `.torrent` against the
   record's `infoHash` (Decision 0020, item 2). The app adds whatever the blob
