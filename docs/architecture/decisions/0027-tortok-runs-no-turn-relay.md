@@ -1,6 +1,6 @@
 # Decision 0027 — tortok runs no TURN relay
 
-**Status:** Accepted (partial) (2026-11-28). Revises the TURN relay of [Decision 0008](0008-seeder-storage-cdn.md); that record's other layers stay in force. The relay is switched off (item 1). The app doesn't yet name its own STUN servers (item 3).
+**Status:** Accepted (partial) (2026-11-28). Revises the TURN relay of [Decision 0008](0008-seeder-storage-cdn.md), and the part of the smoke check's contract that [Decision 0016](0016-testing-strategy-where-each-kind-of-test-lives.md) gave to `/turn/credentials`; the rest of both records stays in force. The relay is switched off (item 1). Not built yet: the app naming its own STUN servers (item 3), and the removal of what the relay left behind (item 4).
 
 **Current architecture:** [P2P & torrent engine](../p2p-torrent.md#trackers-and-turn).
 
@@ -37,6 +37,7 @@ Cloudflare's STUN, at `stun.cloudflare.com:3478`, was free and unlimited. tortok
 1. **tortok runs no TURN relay.** A viewer who can't connect to a peer directly gets those pieces from the webseed, which is what the app did already. `tortok-turn` was scaled to zero machines on 2026-11-28 and stays off.
 2. **If a relay is needed later, it is Cloudflare's Realtime TURN, not a server tortok runs.** "Needed" means a measurement, or a case the webseed can't cover: the real-device P2P tier showing that phones seldom peer without one, or posts with no webseed a viewer can use. The AppView would issue Cloudflare's short-lived credentials and the app would pass them to WebTorrent.
 3. **The app names its STUN servers itself.** It gives WebTorrent an ICE configuration of its own, with Cloudflare's public STUN server in it, and no longer inherits a library's defaults. Whether a second server stands behind it is for the build to settle.
+4. **What the relay left behind is removed.** That is the `coturn/` directory, the Fly app `tortok-turn` and its secret, `TURN_SECRET` on the AppView, the AppView's `/turn/credentials` route, the smoke check's test that the route offers a TURN server, and the script that made a development `TURN_SECRET`. The API contract of Decision 0016 (commitments 4 and 8) no longer includes `/turn/credentials`. If item 2 is taken up, a credentials route is written for Cloudflare's API then.
 
 ## Alternatives considered
 
@@ -44,6 +45,7 @@ Cloudflare's STUN, at `stun.cloudflare.com:3478`, was free and unlimited. tortok
 - **Adopt Cloudflare's TURN now** — rejected because nothing had shown a relay was needed. Wiring it costs a secret, a backend route and an app change, for a path whose bytes cost more than the webseed's. Item 2 keeps it as the choice for when it is needed.
 - **A metered relay such as Twilio** — rejected on price: eight times Cloudflare's rate, with no free allowance. Metered's free tier stops at 20 GB.
 - **Leave things as they were** — rejected because two machines were billed for a server nothing could reach, and the docs and three decisions spoke of a relay that didn't work.
+- **Switch the relay off and keep its route and image in case** — rejected because the route would go on handing out credentials for a server that doesn't exist, and the smoke check would go on testing that it does, every 15 minutes.
 
 ## Consequences
 
@@ -53,18 +55,19 @@ Cloudflare's STUN, at `stun.cloudflare.com:3478`, was free and unlimited. tortok
 - Decision 0015 planned the real-device P2P tier around tortok's own TURN as "the production path". That tier now measures peering over STUN alone, and its result is what item 2 waits on.
 - A STUN server sees the IP address of every viewer who tries to peer. Once item 3 is built that is Cloudflare, which already sees every viewer's requests for the feed and for content, in place of Google and Twilio.
 - Until item 3 is built, the app goes on using the peer library's defaults, and an upgrade of that library could change them.
-- What the relay left behind now serves nothing: the `coturn/` directory, the empty Fly app `tortok-turn` and its secret, `TURN_SECRET` on the AppView, the `/turn/credentials` route, and the smoke check's test that the route offers a TURN server. This record leaves them in place. Removing them changes the smoke check's contract (Decision 0016, commitments 4 and 8), so it is a change of its own.
+- The smoke check's contract is one route shorter: `/health` and the feed. The AppView's HTTP surface loses `/turn/credentials`, which only the smoke check called.
+- A development setup needs no generated secret, so `scripts/dev-up.sh` has nothing to make before it starts the backend.
 
 ## Walk-back options
 
 - **If the real-device tier shows that phones seldom peer without a relay:** take up item 2. The measure of whether it pays is offload gained against Cloudflare's price per GB, since the webseed's price is nothing.
 - **If posts with no usable webseed become real**, as cross-deployment posts might: take up item 2 for those, since for them a relay is the difference between playing and not.
-- **If Cloudflare's price or free allowance changes for the worse:** coturn on a host with traffic included in its price. The image in `coturn/`, if it is still there, is a start.
+- **If Cloudflare's price or free allowance changes for the worse:** coturn on a host with traffic included in its price. The removed `coturn/` image is in the repository's history, as a start.
 
 ## Links
 
 - [Decision 0008](0008-seeder-storage-cdn.md) — the TURN layer this revises, and the cost table.
 - [Decision 0009](0009-client-seeding-policy.md) — the Wi-Fi gate, justified by relay cost.
 - [Decision 0015](0015-tier3-p2p-testing-lambdatest.md) — the real-device P2P tier, which assumed tortok's own TURN.
-- [Decision 0016](0016-testing-strategy-where-each-kind-of-test-lives.md) — the smoke check's contract, which names `/turn/credentials`.
+- [Decision 0016](0016-testing-strategy-where-each-kind-of-test-lives.md) — the smoke check's contract, which named `/turn/credentials` in commitments 4 and 8.
 - [`cross-deployment-transport.md`](../open-problems/cross-deployment-transport.md) — where posts with no usable webseed would come from.

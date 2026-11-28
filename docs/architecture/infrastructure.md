@@ -145,7 +145,7 @@ Only the AppView is watched. Nothing checks the tracker beyond Fly's own `/stats
 |---|---|---|
 | Staging, and promoting the image it passed | Production is the only environment and every deploy is a fresh build. Decision 0016 requires staging before public release. | [Environments plan](../plans/environments-staging-production-and-their-checks.md), WS3 |
 | Deploys from CI | Nothing deploys on merge. | The same, WS3 |
-| What the TURN relay left behind | tortok runs no relay ([Decision 0027](decisions/0027-tortok-runs-no-turn-relay.md)). The `coturn/` directory, the empty Fly app `tortok-turn` and its secret, and `TURN_SECRET` on `tortok-api` serve nothing. Removing them goes with removing the AppView's credentials route and the smoke check's test of it. | [p2p-torrent](p2p-torrent.md#trackers-and-turn); none yet |
+| What the TURN relay left behind | tortok runs no relay ([Decision 0027](decisions/0027-tortok-runs-no-turn-relay.md)). The `coturn/` directory, the empty Fly app `tortok-turn` and its secret, and `TURN_SECRET` on `tortok-api` serve nothing. They are to be removed, with the AppView's credentials route and the smoke check's test of it. | Decision 0027, item 4 |
 | A second tracker region | Decision 0008 puts the tracker in two regions. Both machines are in `lhr`. | None yet |
 | Deploy scripts and CI for the tracker, the TURN server and the site | Each is deployed by hand with no check before or after. | None yet |
 | Leftover secrets | `JWT_SECRET` and `INSTANCE_NAME` on `tortok-api` are read by nothing. | None yet |
