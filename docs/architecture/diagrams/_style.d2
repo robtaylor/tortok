@@ -1,0 +1,99 @@
+# Shared look for every diagram in this folder. Import it first:
+#
+#   ...@_style
+#
+# Colour says who runs a thing: blue is tortok's, grey is someone else's,
+# green is on the viewer's device. A cylinder is stored data. In a state
+# diagram green is the state that is served or playing, and red is a failure
+# or a deletion. A dashed outline is something that exists and isn't used or
+# built. What a dashed line means differs by diagram, and each one's header
+# says.
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+    theme-id: 0
+    pad: 24
+  }
+}
+
+# Text large enough to read when a page scales a wide diagram down. The
+# triple glob is the form that reaches the diagrams that import this file;
+# `*` and `**` would apply to this file alone.
+***.style.font-size: 20
+(*** -> ***)[*].style.font-size: 18
+(*** <-> ***)[*].style.font-size: 18
+
+classes: {
+  ours: {
+    style: {
+      fill: "#e3f0ff"
+      stroke: "#2f6fbd"
+      font-color: "#10243f"
+    }
+  }
+  outside: {
+    style: {
+      fill: "#f0f0f0"
+      stroke: "#7d7d7d"
+      font-color: "#222222"
+    }
+  }
+  device: {
+    style: {
+      fill: "#e6f4e7"
+      stroke: "#3c8b46"
+      font-color: "#12301a"
+    }
+  }
+  store: {
+    shape: cylinder
+    style: {
+      fill: "#fff6d6"
+      stroke: "#a8821a"
+      font-color: "#3a2c05"
+    }
+  }
+  group: {
+    style: {
+      fill: "#fbfbfb"
+      stroke: "#b5b5b5"
+      font-color: "#333333"
+    }
+  }
+  dashed: {
+    style: {
+      stroke-dash: 4
+    }
+  }
+  # Where a state diagram starts or ends.
+  terminal: {
+    shape: oval
+    style: {
+      fill: "#f0f0f0"
+      stroke: "#7d7d7d"
+      font-color: "#222222"
+    }
+  }
+  state: {
+    style: {
+      fill: "#ffffff"
+      stroke: "#444444"
+      border-radius: 10
+    }
+  }
+  gone: {
+    style: {
+      fill: "#fde8e8"
+      stroke: "#b23b3b"
+      border-radius: 10
+    }
+  }
+  served: {
+    style: {
+      fill: "#e6f4e7"
+      stroke: "#3c8b46"
+      border-radius: 10
+    }
+  }
+}

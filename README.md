@@ -63,18 +63,23 @@ A post is a signed `app.tortok.video.post` record in the creator's repo,
 carrying a magnet link. Every piece of the torrent is hash-checked. A bad peer
 or mirror can slow delivery down, but it can't serve the wrong video.
 
+[`docs/architecture/README.md`](docs/architecture/README.md) draws the system
+as it runs today, with every service and who talks to whom.
+
 ## Where it is today
 
 tortok is pre-release, in development Phase 3 (atproto integration).
 
-- **Working:** sign-in with atproto OAuth, the vertical feed, and WebTorrent
-  playback, prefetch and seeding on iOS and Android. Web plays over plain
-  HTTP. tortok's own tracker, TURN relay and R2 content origin run on Fly.io
+- **Working:** sign-in with atproto OAuth; the AppView, which indexes video
+  post records from the network and serves the feed; WebTorrent playback,
+  prefetch and seeding on iOS and Android; Bluesky's video posts bridged into
+  the feed and played over HLS; and choosing another AppView in the app. Web
+  plays over plain HTTP. tortok's tracker and R2 content origin run on Fly.io
   and Cloudflare.
-- **In progress (Phase 3 Unit 2.5):** moving the feed off the legacy backend
-  and onto atproto records, so the app works end to end after sign-in.
-- **Not built yet:** recording and upload, publishing posts, choosing an
-  AppView, the Bluesky bridge, moderation, and monetization.
+- **Next (Phase 3 Unit 3):** publishing posts from the app.
+- **Not built yet:** recording and upload, moderation of tortok's own posts,
+  and monetization. The TURN relay is deployed and the app doesn't use it
+  yet.
 
 [`CLAUDE.md`](CLAUDE.md) has the development phases and the project's working
 rules. [`docs/plans/phase-3-atproto.md`](docs/plans/phase-3-atproto.md) has
@@ -85,7 +90,7 @@ the current plan.
 | Path | What it is |
 |---|---|
 | `tortok/` | Expo + React Native client (iOS, Android, web) |
-| `backend/` | Node + TypeScript API on Fly.io, becoming the AppView |
+| `backend/` | The AppView: a Node + TypeScript process on Fly.io that indexes records and serves the feed |
 | `tracker/`, `coturn/` | tortok's own WebSocket tracker and TURN server, on Fly.io |
 | `web/` | Static site for `tortok.app` (OAuth client metadata, callback) |
 | `lexicons/` | The `app.tortok.*` Lexicon definitions |

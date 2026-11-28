@@ -36,7 +36,7 @@ Cons: still needs the runtime-source mechanism; someone has to pay for each mirr
 
 ### 2. Seeders we run
 
-An always-on WebTorrent peer, as the backend's `SeederService` is today and the removed `tortok-seeder` app was. Most of the code exists.
+An always-on WebTorrent peer, as the backend's `SeederService` and the `tortok-seeder` app were before both were removed. The one seeder left in the repo is the development content server, `test-content/seeder.mjs`.
 
 Pros: a fast, always-present peer in every swarm.
 Cons: phones and browsers only connect over WebRTC, so the seeder must be reachable over UDP. On Fly that means binding to `fly-global-services` and probably a dedicated IPv4, which has never been shown to work. It needs a spike first. With R2 egress free, a seeder rarely beats the webseed.

@@ -57,6 +57,14 @@ changes**; `archive <file.md>` moves a finished plan or superseded
 decision to `archive/` and repoints every reference (never move these by
 hand); `new decision|spike|plan|handoff|area "<title>"` scaffolds a new doc.
 
+**Diagrams.** The area docs embed diagrams written in D2 at
+`docs/architecture/diagrams/<name>.d2`. A diagram is a set of claims about
+the code, like the prose beside it: when the code moves, edit the `.d2` in
+the same change. The `.svg` a page embeds is rendered from that source and
+is not committed; `bash docs/scripts/render-diagrams.sh` makes them all, and
+needs `d2`. To understand a flow, read the `.d2` source, which is plain
+text. The index of diagrams is in `docs/architecture/README.md`.
+
 ## Where things go
 
 | If you're about to write… | It belongs in… |
@@ -177,8 +185,8 @@ one:
   `**Current architecture:**` link to the area doc it shapes. Add a
   back-link from that area doc's "Decisions behind this" section.
 - **The code moved** → edit the relevant **area doc**
-  (`docs/architecture/<area>.md`), present tense. Do *not* edit the
-  decision record — its body is frozen.
+  (`docs/architecture/<area>.md`), present tense, and any diagram that
+  shows what moved. Do *not* edit the decision record — its body is frozen.
 - **Supersede / revise a decision** → write a new record; for a full
   replacement set the old one's Status to `Superseded by Decision NNNN`
   and `doctool.py archive` it; for a partial revision (one aspect), keep
