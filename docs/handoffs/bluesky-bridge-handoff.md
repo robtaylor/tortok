@@ -36,11 +36,10 @@ deployed (follow-up 3 has the detail):
 3. **Watch the bridge** (follow-up 3).
 4. **The sign-up button**: one real sign-up, then Decision 0026
    (follow-up 4).
-5. **Unit 3**, after the
+5. **Unit 3**. The
    [playback spike](../architecture/decisions/spikes/does-the-feed-start-quickly-and-play-smoothly-on-real-android-phones.md)
-   on rented Android phones (open since 2026-11-27; the build and the
-   report are done, the sessions aren't). The plan lists what to settle
-   before the first real record.
+   on rented Android phones resolved on 2026-11-28, so nothing in playback
+   holds it. The plan lists what to settle before the first real record.
 
 **Verification command:**
 

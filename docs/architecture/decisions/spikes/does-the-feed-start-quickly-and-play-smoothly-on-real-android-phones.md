@@ -1,6 +1,6 @@
 # Spike — Does the feed start quickly and play smoothly on real Android phones?
 
-**Status:** Open. Time-box: one month of rented phones from the first session; the first run is three phones, about 35 videos each.
+**Status:** Resolved (2026-11-28) — YES; after three fixes found on the way, both kinds of post start within the bar on a low-end and a flagship Android phone, with no stalls.
 
 <!--
 At resolution, update Status to one of:
@@ -106,4 +106,4 @@ The bar, agreed 2026-11-27: on each phone and for each kind, half of videos star
 
 ## Outcome
 
-(Single short paragraph at resolution. The conclusion sentence becomes the Status line.)
+Yes, after three fixes the phones showed were needed: the player skips any proxy for the app's own bridge, the bridge writes 16 KB at a time and waits for each write (with the player caching what it fetched), and the next bridged post loads while the one before it plays. On a Moto G22 and a Pixel 8, swiping forward through production's feed, native posts start in about 0.5 s and 0.2 s and bridged posts in about 0.1 s and under 0.1 s, against a bar of 1 s at the median and 2.5 s for nine in ten; nothing stalled or failed, and the app was never held up for more than 0.2 s after its first video. It was accepted as passed on 2026-11-28 without Q3 (a throttled connection) or a second run of the Moto G54. Unit 3 carries three things forward: a slow phone passes about 4 Mbit/s through the bridge, so what people may upload needs a bitrate cap below that; no torrent with pieces larger than 16 KB has been played on a phone; and iOS was never measured.
