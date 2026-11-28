@@ -398,8 +398,8 @@ status. None is fixed, and each wants a decision or a small pull request:
   the choice if a relay is ever needed. Left: the app is to name its own
   STUN servers, Cloudflare's among them (item 3, a few lines and a test);
   and `coturn/`, the empty Fly app, `TURN_SECRET` and `/turn/credentials`
-  with the smoke check's test of it serve nothing, and their removal
-  isn't decided (`p2p-torrent.md`, Trackers and TURN).
+  with the smoke check's test of it are to be removed (item 4), in a
+  pull request of their own (`p2p-torrent.md`, Trackers and TURN).
 - **The smoke check tests no native post in production.** It takes its
   items from the 50 newest, and all 50 are bridged, so the `.torrent`,
   webseed and piece checks run on nothing and pass (`backend.md`,

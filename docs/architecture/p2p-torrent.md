@@ -259,8 +259,8 @@ where and how they run. Where each stands:
   0027, item 3). It uses the peer library's defaults.
 - **Built and switched off:** the coturn TURN server. The AppView still
   issues credentials for it, which the app doesn't ask for. Decision 0027
-  leaves `coturn/`, the empty Fly app and the credentials route in place;
-  removing them is not yet planned
+  (item 4) removes `coturn/`, the empty Fly app and the credentials route;
+  that isn't done yet
   ([Trackers and TURN](#trackers-and-turn)).
 - **Decided and not built:** the client's check of a `.torrent` against the
   record's `infoHash` (Decision 0020, item 2). The app adds whatever the blob
