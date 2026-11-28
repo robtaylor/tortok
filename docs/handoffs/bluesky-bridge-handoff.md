@@ -409,11 +409,6 @@ status. None is fixed, and each wants a decision or a small pull request:
   watched. The byte budget also counts 2 MiB a second, so a phone holds
   three test clips, not five. Read from the code, not reproduced; no test
   covers `seedPolicy.ts` (`p2p-torrent.md`, Client seeding policy).
-- **A fresh clone's backend doesn't start.** `backend/.env.example` sets
-  `DATABASE_URL=` and `TRACKER_URLS=` empty, `init-dev-secrets.sh` copies
-  it, and both throw when set but empty. `tortok/.env.local.example` also
-  says `EXPO_PUBLIC_USE_P2P=0` gives a webseed-only mode; on a phone it
-  gives no playback (`backend.md`, Deferred; `client.md`, Build flags).
 - **A native record dated in the future sits at the top of the feed**,
   and any atproto client can write one today (`backend.md`, Constraints;
   `moderation.md`).
