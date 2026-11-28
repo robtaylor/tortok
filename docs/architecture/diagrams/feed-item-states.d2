@@ -1,0 +1,39 @@
+# The display state of one feed item: VideoItem in tortok/app/(tabs)/index.tsx.
+# The poster shows in idle and loading; the video shows in playing and paused.
+# The dashed line is the item being left, from any of the four states.
+# Embedded in docs/architecture/client.md.
+
+...@_style
+
+direction: right
+
+idle: "idle\nposter" {
+  class: state
+}
+
+active: "While it is the active item" {
+  class: group
+
+  loading: "loading\nposter, player buffering" {
+    class: state
+  }
+  playing: "playing\nvideo" {
+    class: served
+  }
+  paused: "paused\nvideo" {
+    class: state
+  }
+  error: "error\nRetry button" {
+    class: gone
+  }
+
+  loading -> playing: "the player starts"
+  playing -> paused: "tap"
+  paused -> playing: "tap"
+  loading -> error: "the player fails"
+  playing -> error: "the player fails"
+  error -> loading: "Retry"
+}
+
+idle -> active.loading: "it becomes active\nand its player has a source"
+active -> idle: "it is left" {class: dashed}

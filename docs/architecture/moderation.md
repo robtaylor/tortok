@@ -6,24 +6,24 @@ tortok moderates at the AppView. It can decline to index a record or drop a row 
 
 ## Labels
 
-`backend/src/atproto/labels.ts` stores every atproto label the backend sees in the `labels` table, whatever happens to the label's subject ([Decision 0023](decisions/0023-bridged-bluesky-posts-what-the-v1-bridge-indexes.md), item 2). [`backend.md`](backend.md) describes the table. Labels reach it from two places:
+`backend/src/atproto/labels.ts` stores the atproto labels the bridge reads in the `labels` table, whatever happens to the label's subject ([Decision 0023](decisions/0023-bridged-bluesky-posts-what-the-v1-bridge-indexes.md), item 2). [`backend.md`](backend.md) describes the table. Labels reach it from two places:
 
-- Self-labels. The bridge's firehose stores a Bluesky video post's own, and its poller stores the ones on the author's profile.
+- Self-labels. The bridge's firehose stores the ones on a candidate post, meaning a square or portrait video post. A post that isn't a candidate is dropped before its labels are read. The poller stores the ones on the author's profile.
 - The labels Bluesky's AppView returns with `app.bsky.feed.getPosts` and `app.bsky.actor.getProfiles`. The poller asks unauthenticated and sends no `atproto-accept-labelers` header, so these come from Bluesky's own moderation labeler.
 
-A label counts while it is live, meaning not negated and not expired (`labelledAny`).
+A label counts while it is live, meaning not negated and not expired (`labelledAny`). The match is on the subject and the value alone. It doesn't look at who made the label, or at which version of the record the label was put on, so a label on an earlier version of a post or profile still counts against the current one.
 
 The backend subscribes to no labeler and tortok runs none, so nothing writes a label of tortok's own. Labels stay in the backend: a feed item carries none, and the app reads none.
 
 ## What keeps a bridged post out
 
-`backend/src/services/bridgePolicy.ts` holds the rule. The bridge's firehose and its poller both apply it, from what is stored in `labels` and `bridge_authors`. [`backend.md`](backend.md) has the mechanics under Bluesky bridge.
+`backend/src/services/bridgePolicy.ts` holds the rule. The bridge's firehose and its poller both apply it, from what is stored in `labels` and `bridge_authors`. [`backend.md`](backend.md#bluesky-bridge) has the mechanics under Bluesky bridge, with a diagram of a bridged post's life from indexing to deletion.
 
 A bridged post isn't indexed, or is deleted at its next check, when any of these holds:
 
 - It has a live label in `BRIDGE_NSFW_LABELS`. The default set is `porn`, `sexual`, `nudity`, `graphic-media`, `gore`, `!hide` and `!takedown` (`backend/src/config.ts`).
 - Its author's account has a live label in that set, on their DID or on their profile record.
-- Its author has opted out, with `#nobridge` in their bio or display name or the `!no-unauthenticated` self-label on their profile.
+- Its author has opted out, with `#nobridge` in their bio or display name, or with a live `!no-unauthenticated` label on their DID or profile record. An author sets that label themselves, but the rule takes it from any source.
 - Bluesky's AppView no longer returns it. That covers a post that was deleted, taken down or hidden from logged-out viewers.
 
 An excluded author loses every bridged post at once. Their own `app.tortok.video.post` rows are left alone.
@@ -38,7 +38,8 @@ The AppView indexes every valid `app.tortok.video.post` record from any account 
 
 - The record has no label field, and no stored label is applied to a native post.
 - The feed query has no label condition. It serves every native row that has a magnet (`backend/src/services/feedView.ts`).
-- A native row goes only when its author deletes the record or edits it into one that isn't valid. Jetstream `account` events, which carry takedowns and deactivations, are ignored.
+- A native row goes when its author deletes the record or edits it into one that isn't valid, when a boot's backfill finds the PDS no longer lists it, or when the subscription gives up on an edit of it after three failures. None of those is a moderation act. Jetstream `account` events, which carry takedowns and deactivations, are ignored.
+- A native record's `createdAt` isn't bounded, and the feed is in date order, so a record dated in the future sits at the top of the feed ([`backend.md`](backend.md#constraints)).
 
 An operator has no way to keep a native post out. The backend has no admin or report endpoint and no blocklist. A row deleted from Postgres by hand comes back at the next boot, when the backfill lists every known account's records again and indexes them (`backend/src/services/atprotoIngest.ts`).
 
@@ -72,7 +73,7 @@ Item numbers are [Decision 0013](decisions/0013-moderation-strategy.md)'s. Its "
 
 | Part | Gap | Tracking |
 |---|---|---|
-| Sign-up kept to the team | Nothing enforces it. Any account signs in and any account's records are indexed. The limit today is that the app can't publish. | [Phase 3 plan](../plans/phase-3-atproto.md), Unit 3 |
+| Sign-up kept to the team | Nothing enforces it. Any account signs in and any account's records are indexed. The app can't publish, and that is the only limit: any other atproto client can write a valid record today, and production would index and serve it. | [Phase 3 plan](../plans/phase-3-atproto.md), Unit 3 |
 | Labeler subscriptions (items 1, 2, 4) | Neither the backend nor the app subscribes to a labeler, and labels aren't passed to the app. | Launch criteria. The [Phase 3 plan](../plans/phase-3-atproto.md) points at [`release-plan.md`](../plans/release-plan.md) for it, which doesn't list it |
 | A tortok labeler and its review queue (items 5, 10, 12) | tortok runs no labeler, no Ozone and no queue. | Decision 0013 puts Ozone in Phase 4 |
 | Classifier at upload (item 10) | Nothing uploads a video, so nothing classifies one. | Launch criteria; follows Unit 3 |

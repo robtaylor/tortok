@@ -1,0 +1,78 @@
+# What tortok runs in production, where, and how each piece gets there.
+# Solid arrows are requests at run time; dashed arrows are deploys and
+# uploads made by hand. Embedded in docs/architecture/infrastructure.md.
+
+...@_style
+
+direction: right
+
+dev: "A developer's checkout" {
+  class: group
+
+  backend: "npm run deploy:backend" {
+    class: device
+  }
+  web: "npm run deploy:web" {
+    class: device
+  }
+  clips: "npm run upload:test-clips" {
+    class: device
+  }
+  fly: "fly deploy\nin tracker/ or coturn/" {
+    class: device
+  }
+}
+
+github: "GitHub Actions" {
+  class: group
+
+  ci: "ci.yml, e2e.yml\nevery pull request;\nnever touch production" {
+    class: outside
+  }
+  smoke: "smoke.yml\nevery 15 minutes" {
+    class: outside
+  }
+}
+
+cloudflare: "Cloudflare" {
+  class: group
+
+  appview: "appview.tortok.app\nproxy; caches /blob/*" {
+    class: ours
+  }
+  pages: "tortok.app\nPages project tortok-web" {
+    class: ours
+  }
+  r2: "content.tortok.net\nR2 bucket" {
+    class: store
+  }
+}
+
+flyio: "Fly.io, region lhr" {
+  class: group
+
+  api: "tortok-api\none machine, always on\n512 MB" {
+    class: ours
+  }
+  db: "tortok-db\nFly Postgres\n512 MB, 3 GB volume" {
+    class: store
+  }
+  tracker: "tortok-tracker\n256 MB" {
+    class: ours
+  }
+  turn: "tortok-turn\n256 MB, port 3478" {
+    class: ours
+  }
+
+  api -> db: "private network"
+}
+
+cloudflare.appview -> flyio.api
+github.smoke -> cloudflare.appview: "scripts/smoke.mjs"
+github.smoke -> cloudflare.r2: "first and last piece\nof each native post"
+
+dev.backend -> flyio.api: {class: dashed}
+dev.web -> cloudflare.pages: {class: dashed}
+dev.clips -> cloudflare.r2: {class: dashed}
+dev.fly -> flyio.tracker: {class: dashed}
+dev.fly -> flyio.turn: {class: dashed}

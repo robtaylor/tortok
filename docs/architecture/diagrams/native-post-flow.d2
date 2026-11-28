@@ -1,0 +1,44 @@
+# A native post from publishing to playback: what each part does and in what
+# order. Today the publisher is a script; the app publishes nothing yet.
+# Embedded in docs/architecture/federation.md.
+
+...@_style
+
+shape: sequence_diagram
+
+publisher: "Publisher\ntoday: scripts/\nseed-fixtures.mjs"
+origin: "Content origin\ncontent.tortok.net"
+pds: "Author's PDS"
+jetstream: "Jetstream"
+appview: "AppView\nbackend/"
+db: "Postgres"
+app: "tortok app"
+
+publish: "Publish" {
+  publisher -> origin: "the MP4\n(upload-test-clips.mjs)"
+  publisher -> pds: "uploadBlob: poster, .torrent"
+  publisher -> pds: "createRecord app.tortok.video.post\nmagnetUri, infoHash, durationMs, …"
+}
+
+index: "Index" {
+  pds -> jetstream: "the commit, through\nBluesky's relay"
+  jetstream -> appview: "commit event"
+  appview -> appview: "check the record\nagainst the Lexicon"
+  appview -> pds: "the author: profile record\n(DID document from PLC,\nhandle checked by DNS or HTTPS)"
+  appview -> db: "upsert posts, profiles,\nknown_accounts"
+}
+
+boot: "At every boot" {
+  appview -> pds: "listRecords for each\nknown account"
+  appview -> db: "upsert what's listed,\ndelete what's gone"
+}
+
+watch: "Watch" {
+  app -> appview: "GET /videos/feed"
+  appview -> db: "one page, newest first"
+  appview -> app: "items: magnetLink, torrentFileUrl,\nsources, posterURL"
+  app -> appview: "GET /blob/<did>/<cid>\nposter, .torrent"
+  appview -> pds: "com.atproto.sync.getBlob"
+  appview -> app: "the bytes, checked\nagainst the CID"
+  app -> origin: "video pieces over HTTP,\nand from other viewers"
+}

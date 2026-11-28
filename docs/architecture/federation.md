@@ -4,6 +4,10 @@
 
 tortok is an AT Protocol application ([Decision 0002](decisions/0002-atproto-federation.md)). A video post is a record in its author's own repo, on the PDS they already use. tortok's AppView indexes those records from the network and serves them as the feed. It also brings Bluesky's own video posts into that feed. This doc maps how the parts speak atproto. The mechanics of each part are in [backend](backend.md) and [client](client.md), and this doc links to them rather than repeating them.
 
+![A native post from publishing to playback, as a sequence between the publisher, the content origin, the author's PDS, Jetstream, the AppView, Postgres and the app](diagrams/native-post-flow.svg)
+
+*A native post from publishing to playback. Source: [`diagrams/native-post-flow.d2`](diagrams/native-post-flow.d2). A bridged post's path is drawn in [backend](backend.md#bluesky-bridge).*
+
 ## Identity
 
 An account is a DID, either `did:plc` or `did:web` ([Decision 0003](decisions/0003-identity-dids.md)). tortok creates no DIDs and holds no keys: a user signs in with the atproto account they already have ([Decision 0019](decisions/0019-v1-uses-existing-pds-via-oauth.md), [auth-signup](auth-signup.md)).
@@ -22,11 +26,11 @@ tortok's record types live under `app.tortok.*`, the reverse-DNS namespace of `t
 - `magnetUri` and `infoHash`, both required. They address the video's bytes, which are not in the repo ([p2p-torrent](p2p-torrent.md)).
 - `durationMs` (up to 10 minutes) and `createdAt`, both required.
 - `aspectRatio`, in the shape of Bluesky's `app.bsky.embed.defs#aspectRatio`.
-- `caption`, up to 300 graphemes, and up to 20 `hashtags`.
+- `caption`, up to 300 graphemes, and up to 20 `hashtags` of up to 64 graphemes each.
 - `thumbnailBlob`, the poster, a JPEG, PNG or WebP of at most 1 MB on the author's PDS.
 - `torrentBlob`, the post's `.torrent` file, at most 1 MB ([Decision 0020](decisions/0020-torrent-metadata-as-pds-blob.md)).
 
-The schema file in the repo is the only copy. Nothing publishes it to the network, and nothing resolves it at runtime. The AppView checks records with a hand-written validator (`backend/src/atproto/videoPost.ts`), and a test fails if the validator's required fields and limits drift from the schema file (`backend/src/__tests__/videoPost.test.ts`).
+The schema file in the repo is the only copy. Nothing publishes it to the network, and nothing resolves it at runtime. The AppView checks records with a hand-written validator (`backend/src/atproto/videoPost.ts`). A test holds part of it to the schema file (`backend/src/__tests__/videoPost.test.ts`): the required fields, the duration range, the caption's and hashtags' grapheme limits, the hashtag count, the blobs' types and sizes, and the magnet's length. It doesn't cover the caption's and hashtags' byte lengths, the `infoHash` length or the aspect ratio's minimum. The validator and the Lexicon differ in a few places, which [backend](backend.md#atproto-ingest) lists, so "valid" below means valid by the validator.
 
 ## Publishing
 
@@ -75,6 +79,10 @@ tortok runs no relay, no PLC directory and no PDS. It depends on these, each beh
 | `bsky.social` | Resolving a handle at sign-in | fixed in the client |
 | Bluesky's AppView, `public.api.bsky.app` | The bridge's engagement, labels and profiles | `BRIDGE_APPVIEW_URL` |
 | Bluesky's video service, `video.bsky.app` | Bridged posts' playlists and thumbnails | `BRIDGE_VIDEO_BASE` |
+| Bluesky's CDN | Bridged authors' avatars, at the URL Bluesky's AppView gives | none |
+| Google's and Twilio's public STUN servers | WebRTC between viewers: the peer library's defaults ([p2p-torrent](p2p-torrent.md#trackers-and-turn)) | none |
+
+Sign-in also depends on `tortok.app`, which tortok runs: a PDS fetches the OAuth client metadata from it at every sign-in ([auth-signup](auth-signup.md#sign-in)).
 
 ## Constraints
 
@@ -108,7 +116,7 @@ tortok runs no relay, no PLC directory and no PDS. It depends on these, each beh
 | Payout Lexicons | `app.tortok.payout.destination` and `app.tortok.payout.pool` (Decision 0012 item 1) aren't written. | [monetization](monetization.md) |
 | AppView by service DID | The app takes an AppView URL. Naming one by its service DID and proxying through the PDS (Decision 0017 item 4) isn't built. | [Phase 3 plan](../plans/phase-3-atproto.md), decision 4 of Unit 2.5 |
 | AppView discovery and self-hosting | No declaration records (Decision 0017 item 6) and no self-hosting guide (item 5). | Phase 4 or later |
-| Labeler subscriptions | The bridge reads labels from `getPosts` and self-labels only. No labeler is subscribed to, and tortok runs none (Decisions 0013 and 0023). | [moderation](moderation.md) |
+| Labeler subscriptions | The bridge reads the labels on `getPosts` and `getProfiles` replies, and self-labels. No labeler is subscribed to, and tortok runs none (Decisions 0013 and 0023). | [moderation](moderation.md) |
 | Account events | Jetstream `account` events (takedown, deactivation) are ignored. | Phase 4 |
 | `did:web` setup guide | Decision 0019 item 4 says tortok documents the DNS setup. No such guide exists. | None yet |
 | Own PDS | tortok runs no PDS. | [`open-problems/own-pds.md`](open-problems/own-pds.md) |

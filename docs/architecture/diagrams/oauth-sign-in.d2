@@ -1,0 +1,28 @@
+# Signing in on iOS or Android: atproto OAuth against the user's own PDS.
+# @atproto/oauth-client-expo runs the protocol steps; tortok's code is the
+# login screen, lib/atproto/oauth.ts and stores/auth.ts.
+# Embedded in docs/architecture/auth-signup.md.
+
+...@_style
+
+shape: sequence_diagram
+
+user: "User"
+app: "tortok app"
+resolver: "bsky.social\nhandle resolver"
+browser: "System auth\nbrowser"
+pds: "The user's PDS\nauthorization server"
+site: "tortok.app\nweb/public/"
+
+user -> app: "a handle, then\nSign in with Bluesky"
+app -> resolver: "which DID and PDS\nis this handle?"
+app -> pds: "pushed authorization request,\nbound to a DPoP key"
+pds -> site: "the client metadata\n(the client_id URL)"
+app -> browser: "open the PDS's\nauthorization page"
+user -> browser: "sign in and approve"
+browser -> pds: "approval"
+pds -> app: "redirect to\napp.tortok:/auth/callback"
+app -> pds: "exchange the code\nfor tokens (DPoP)"
+app -> app: "session and DPoP key:\nthe OAuth client's MMKV store"
+app -> app: "DID and handle:\nstores/auth.ts, expo-secure-store"
+app -> user: "the tabs"

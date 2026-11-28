@@ -1,0 +1,103 @@
+# The app's own code (tortok/), by layer: screens, state, the library code
+# under lib/, and what each keeps on the device. An arrow means "uses".
+# Embedded in docs/architecture/client.md.
+
+...@_style
+
+direction: down
+
+screens: "Screens: app/" {
+  class: group
+
+  layout: "_layout.tsx\nloads the session,\nredirects by DID" {
+    class: device
+  }
+  login: "(auth)/login.tsx" {
+    class: device
+  }
+  feed: "(tabs)/index.tsx\nthe feed and its players" {
+    class: device
+  }
+  profile: "(tabs)/profile.tsx\nidentity, AppView setting" {
+    class: device
+  }
+  record: "(tabs)/record.tsx\nplaceholder" {
+    class: [device; dashed]
+  }
+}
+
+state: "State" {
+  class: group
+
+  auth: "stores/auth.ts\nDID, last handle" {
+    class: device
+  }
+  appview: "stores/appview.ts\nthe AppView's URL" {
+    class: device
+  }
+  query: "TanStack Query\nthe feed, keyed by AppView" {
+    class: device
+  }
+}
+
+lib: "lib/" {
+  class: group
+
+  oauth: "atproto/oauth.ts\natproto/devSignIn.ts (e2e builds)" {
+    class: device
+  }
+  api: "api.ts\nGET /videos/feed" {
+    class: device
+  }
+  playback: "usePlaybackUrl.ts\ntorrent or HLS" {
+    class: device
+  }
+  wt: "webtorrent/\nengine, bridge, prefetch,\nseeding policy" {
+    class: device
+  }
+  history: "watchHistory.ts\nplaybackTrace.ts" {
+    class: device
+  }
+}
+
+kept: "Kept on the device" {
+  class: group
+
+  secure: "expo-secure-store\n(localStorage on web)" {
+    class: store
+  }
+  sessions: "OAuth client's MMKV\ntokens, DPoP keys" {
+    class: store
+  }
+  settings: "MMKV tortok-settings" {
+    class: store
+  }
+  views: "MMKV\ntortok-watch-history" {
+    class: store
+  }
+  caches: "Poster cache (expo-image)\nVideo cache (Android)\nTorrent pieces (memory)" {
+    class: store
+  }
+}
+
+screens.layout -> state.auth
+screens.login -> lib.oauth
+screens.login -> state.auth
+screens.profile -> state.auth
+screens.profile -> state.appview
+screens.feed -> state.appview
+screens.feed -> state.query
+screens.feed -> lib.playback
+screens.feed -> lib.history
+screens.feed -> lib.wt
+
+state.query -> lib.api
+state.auth -> lib.oauth
+lib.playback -> lib.wt
+
+state.auth -> kept.secure
+lib.oauth -> kept.sessions
+state.appview -> kept.settings
+lib.history -> kept.views
+lib.wt -> kept.caches
+screens.feed -> kept.caches
