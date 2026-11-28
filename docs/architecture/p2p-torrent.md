@@ -1,7 +1,7 @@
 # P2P & torrent engine
 
 What tortok's peer-to-peer video delivery does today: the torrent engine, the
-content origin, the trackers and TURN server tortok runs, the client-side
+content origin, the tracker tortok runs, the client-side
 seeding policy, and how the whole thing is tested on devices. Present tense,
 tracking the code; the *why* is in the [decisions behind this](#decisions-behind-this).
 
@@ -180,26 +180,10 @@ relay to fall back on: each plays from the webseed, and they exchange no
 pieces.
 
 **tortok runs no TURN relay**
-([Decision 0027](decisions/0027-tortok-runs-no-turn-relay.md)). The one it
-built is switched off, and nothing ever used it. `coturn/` is a coturn image
-whose `entrypoint.sh` writes its config from the environment: port 3478,
-time-limited credentials checked against a shared `TURN_SECRET`, realm
-`tortok.video`, relay ports 49152 to 49200, no TCP relay, and private address
-ranges refused as peers. The AppView issues matching credentials at
-`GET /turn/credentials` ([backend](backend.md#turn-credentials)). Three
-things stood between that and a working relay:
-
-- The app never fetches the credentials and gives WebTorrent no ICE servers.
-- The Fly app `tortok-turn` has no machines. It was scaled to zero on
-  2026-11-28, having never had an IP address: `tortok-turn.fly.dev` didn't
-  resolve.
-- `coturn/fly.toml` opens only port 3478, over UDP and TCP. The relay ports
-  the config names aren't services there. Whether relaying could work on Fly
-  as configured can't be told from the repo.
-
-Two smaller hazards in the same files: the secret falls back to `changeme`
-when `TURN_SECRET` is unset, and the base image is `coturn/coturn:alpine`
-with no version pinned.
+([Decision 0027](decisions/0027-tortok-runs-no-turn-relay.md)). A viewer who
+can't reach a peer directly gets those pieces from the webseed, whose bytes
+cost nothing to serve. If a relay is ever needed, the decision names
+Cloudflare's.
 
 ## Client seeding policy
 
@@ -257,11 +241,6 @@ where and how they run. Where each stands:
   webseeds, and the own tracker. Two-simulator P2P offload measured at 89–91% in the Phase 2 spike.
 - **Decided and not built:** the app naming its own STUN servers (Decision
   0027, item 3). It uses the peer library's defaults.
-- **Built and switched off:** the coturn TURN server. The AppView still
-  issues credentials for it, which the app doesn't ask for. Decision 0027
-  (item 4) removes `coturn/`, the empty Fly app and the credentials route;
-  that isn't done yet
-  ([Trackers and TURN](#trackers-and-turn)).
 - **Decided and not built:** the client's check of a `.torrent` against the
   record's `infoHash` (Decision 0020, item 2). The app adds whatever the blob
   route returns. The AppView has checked those bytes against the blob's CID,

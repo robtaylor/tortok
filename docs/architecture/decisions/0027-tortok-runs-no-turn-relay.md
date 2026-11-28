@@ -1,6 +1,6 @@
 # Decision 0027 — tortok runs no TURN relay
 
-**Status:** Accepted (partial) (2026-11-28). Revises the TURN relay of [Decision 0008](0008-seeder-storage-cdn.md), and the part of the smoke check's contract that [Decision 0016](0016-testing-strategy-where-each-kind-of-test-lives.md) gave to `/turn/credentials`; the rest of both records stays in force. The relay is switched off (item 1). Not built yet: the app naming its own STUN servers (item 3), and the removal of what the relay left behind (item 4).
+**Status:** Accepted (partial) (2026-11-28). Revises the TURN relay of [Decision 0008](0008-seeder-storage-cdn.md), and the part of the smoke check's contract that [Decision 0016](0016-testing-strategy-where-each-kind-of-test-lives.md) gave to `/turn/credentials`; the rest of both records stays in force. The relay is gone and what it left behind is removed (items 1 and 4), apart from a `TURN_SECRET` on `tortok-api` that no code reads. Not built yet: the app naming its own STUN servers (item 3).
 
 **Current architecture:** [P2P & torrent engine](../p2p-torrent.md#trackers-and-turn).
 

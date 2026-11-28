@@ -10,9 +10,6 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LOG_DIR="/tmp/tortok-dev"
 mkdir -p "$LOG_DIR"
 
-# Ensure dev secrets exist (idempotent — only generates missing ones).
-"$REPO_ROOT/scripts/init-dev-secrets.sh"
-
 is_listening() {
   lsof -nP -iTCP:"$1" -sTCP:LISTEN -t >/dev/null 2>&1
 }
@@ -42,7 +39,9 @@ fi
 echo "  postgres OK"
 
 echo "→ Starting services (logs in $LOG_DIR)…"
-start_svc backend 8080 "$REPO_ROOT/backend" npm run dev
+# NODE_ENV here, since the backend needs no .env: development turns on the
+# per-query log and error messages in 500 responses.
+NODE_ENV=development start_svc backend 8080 "$REPO_ROOT/backend" npm run dev
 start_svc tracker 8000 "$REPO_ROOT/test-content" node tracker.mjs
 start_svc seeder  8090 "$REPO_ROOT/test-content" node seeder.mjs
 

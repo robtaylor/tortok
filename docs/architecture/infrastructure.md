@@ -17,7 +17,6 @@ There is one environment, production. Every piece of it is deployed by hand from
 | AppView | Fly app `tortok-api`, region `lhr`; public as `appview.tortok.app` through Cloudflare's proxy | `backend/fly.toml`, `backend/Dockerfile` | `npm run deploy:backend` | [backend](backend.md#deployment-and-configuration) |
 | Postgres | Fly Postgres app `tortok-db`, `lhr`; reached only on Fly's private network | none in the repo | `fly` commands, by hand | [backend](backend.md#database) |
 | Tracker | Fly app `tortok-tracker`, `lhr` | `tracker/` | `fly deploy` from `tracker/` | [p2p-torrent](p2p-torrent.md#trackers-and-turn) |
-| TURN server | Fly app `tortok-turn`, `lhr`, switched off: it has no machines | `coturn/` | `fly deploy` from `coturn/` | [p2p-torrent](p2p-torrent.md#trackers-and-turn) |
 | Content origin | Cloudflare R2 bucket, served at `content.tortok.net` | none in the repo | `npm run upload:test-clips` puts the test clips in it | [p2p-torrent](p2p-torrent.md#content-origin-and-webseed) |
 | The `tortok.app` site | Cloudflare Pages project `tortok-web` | `web/public/` | `npm run deploy:web` | [auth-signup](auth-signup.md#the-tortokapp-site) |
 
@@ -26,22 +25,20 @@ There is one environment, production. Every piece of it is deployed by hand from
 - `tortok-api` has one machine, `shared-cpu-1x` with 512 MB, always on.
 - `tortok-db` has one machine, 512 MB with a 3 GB volume, running `flyio/postgres-flex:17.2`. Fly offers an update to 17.7.
 - `tortok-tracker` has two 256 MB machines, one started and one stopped. `fly.toml` stops idle machines and keeps one running.
-- `tortok-turn` has no machines. It was scaled to zero on 2026-11-28: it had two machines running and no IP address of any kind, so nothing outside Fly could reach it, and the app didn't use it. The app and its `TURN_SECRET` remain, so `fly deploy` from `coturn/` brings it back. It would also need an IP address, which it never had.
 
 **Cloudflare** holds two zones. `tortok.app` has the site at its apex and `appview.tortok.app` as a proxied name for the Fly app, with a cache rule for `/blob/*`. `tortok.net` has `content.tortok.net` on the R2 bucket. None of this is in the repo: the DNS records, the Pages custom domain, the cache rule, the SSL mode, the bucket's domain and its CORS rule were all set in the dashboard or through the API. [backend](backend.md#deployment-and-configuration) records the AppView's settings and why Bot Fight Mode stays off.
 
 **Deploying the site.** `scripts/deploy-web.sh` creates the Pages project `tortok-web` if there is none and uploads `web/public/` to its `main` branch with `wrangler`. It needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the root `.env`. Binding `tortok.app` to the project is a one-time step in the dashboard, which the script prints the address for every time it runs.
 
-**Deploying the tracker and the TURN server.** No script and no written procedure exists. Each directory has a `fly.toml` and a `Dockerfile`, so `fly deploy` from inside it builds and deploys. The TURN server reads `TURN_SECRET` from a Fly secret, which must match the AppView's.
+**Deploying the tracker.** No script and no written procedure exists. `tracker/` has a `fly.toml` and a `Dockerfile`, so `fly deploy` from inside it builds and deploys.
 
 ## Configuration and secrets
 
 | Where | What is there |
 |---|---|
 | `backend/fly.toml`, `[env]` | The AppView's plain settings: `PORT`, `TRACKER_URLS`, `INGEST_SEED_DIDS`, `PUBLIC_BASE_URL`, `BRIDGE_ENABLED` |
-| Fly secrets on `tortok-api` | `DATABASE_URL`, `TURN_SECRET`, `NODE_ENV`, `ALLOWED_ORIGINS`, `INSTANCE_DOMAIN`. Also `JWT_SECRET` and `INSTANCE_NAME`, which no code reads: they are left from the legacy backend |
-| Fly secrets on `tortok-turn` | `TURN_SECRET` |
-| `coturn/fly.toml`, `tracker/fly.toml` | The TURN realm and ports; the tracker's `PORT` |
+| Fly secrets on `tortok-api` | `DATABASE_URL`, `NODE_ENV`, `ALLOWED_ORIGINS`, `INSTANCE_DOMAIN`. Also `TURN_SECRET`, `JWT_SECRET` and `INSTANCE_NAME`, which no code reads: they are left from the relay and the legacy backend |
+| `tracker/fly.toml` | The tracker's `PORT` |
 | Root `.env` (from `.env.example`) | What the repo's scripts read: the test account's handle and app password for `seed-fixtures.mjs`, the Cloudflare account and token for `deploy-web.sh`, the R2 keys and bucket for `upload-test-clips.mjs` |
 | `backend/.env` (from `backend/.env.example`) | A local backend's settings ([backend](backend.md#deployment-and-configuration)) |
 | `tortok/.env.local` (from `.env.local.example`) | A developer's `EXPO_PUBLIC_*` overrides ([client](client.md#stack-and-build)) |
@@ -57,7 +54,7 @@ The secret names are as `fly secrets list` gave them on 2026-11-28. The three `.
 | `smoke.yml` | Every 15 minutes; on demand | The read-only smoke check of production, and the check that production isn't behind `main`. Opens one issue for a failure and closes it after four passes | [backend](backend.md#deployment-and-configuration) |
 | `perf-apk.yml` | On demand | Builds the perf APK and keeps it for 14 days | [client](client.md#testing) |
 
-Nothing in CI builds or tests `tracker/`, `coturn/`, `web/` or the app's web build. A pull request that changes only docs runs `ci.yml` alone.
+Nothing in CI builds or tests `tracker/`, `web/` or the app's web build. A pull request that changes only docs runs `ci.yml` alone.
 
 ## Local stacks
 
@@ -87,7 +84,6 @@ Everything under `scripts/`, and the two generators in `test-content/`. The `npm
 | Script | `npm run` | What it does |
 |---|---|---|
 | `dev-up.sh`, `dev-down.sh` | | Start and stop the development stack |
-| `init-dev-secrets.sh` | | Makes `backend/.env` from the example and fills in `TURN_SECRET`; run by `dev-up.sh` |
 | `e2e-up.sh`, `e2e-down.sh` | | Start and stop the end-to-end stack |
 | `e2e-android-dialogs.sh`, `e2e-android-dialogs.test.mjs` | `test:scripts` | Closes system error dialogs on the Android emulator before the end-to-end tests, and its tests |
 | `ios-launch.sh` | | Runs `expo run:ios` on a booted simulator, asking which when several are |
@@ -132,7 +128,6 @@ Only the AppView is watched. Nothing checks the tracker beyond Fly's own `/stats
 |---|---|
 | AppView and Postgres on Fly, with blue-green deploys | `backend/fly.toml`, `backend/Dockerfile`, `scripts/deploy-backend.sh` |
 | Tracker on Fly | `tracker/` |
-| TURN server: the image and its Fly config, with the app scaled to zero | `coturn/` |
 | Content origin on R2 | `scripts/upload-test-clips.mjs` |
 | The `tortok.app` site on Cloudflare Pages | `web/public/`, `scripts/deploy-web.sh` |
 | CI on every pull request; end-to-end tests on both platforms | `.github/workflows/ci.yml`, `.github/workflows/e2e.yml` |
@@ -145,17 +140,16 @@ Only the AppView is watched. Nothing checks the tracker beyond Fly's own `/stats
 |---|---|---|
 | Staging, and promoting the image it passed | Production is the only environment and every deploy is a fresh build. Decision 0016 requires staging before public release. | [Environments plan](../plans/environments-staging-production-and-their-checks.md), WS3 |
 | Deploys from CI | Nothing deploys on merge. | The same, WS3 |
-| What the TURN relay left behind | tortok runs no relay ([Decision 0027](decisions/0027-tortok-runs-no-turn-relay.md)). The `coturn/` directory, the empty Fly app `tortok-turn` and its secret, and `TURN_SECRET` on `tortok-api` serve nothing. They are to be removed, with the AppView's credentials route and the smoke check's test of it. | Decision 0027, item 4 |
 | A second tracker region | Decision 0008 puts the tracker in two regions. Both machines are in `lhr`. | None yet |
-| Deploy scripts and CI for the tracker, the TURN server and the site | Each is deployed by hand with no check before or after. | None yet |
-| Leftover secrets | `JWT_SECRET` and `INSTANCE_NAME` on `tortok-api` are read by nothing. | None yet |
+| Deploy scripts and CI for the tracker and the site | Each is deployed by hand with no check before or after. | None yet |
+| Leftover secrets | `TURN_SECRET`, `JWT_SECRET` and `INSTANCE_NAME` on `tortok-api` are read by nothing. | None yet |
 | The database's image | `tortok-db` runs `postgres-flex` 17.2 and Fly offers 17.7. | None yet |
 | A self-hosting guide | Decision 0017's item 5 asks for one, and Decision 0008's L4 for a seeder image others can run. Neither exists. | [federation](federation.md#implementation-status) |
 
 ## Decisions behind this
 
-- [Decision 0008 — Seeder, storage, and CDN infrastructure](decisions/0008-seeder-storage-cdn.md) — R2 as the origin, tortok's own tracker and TURN server on Fly.
+- [Decision 0008 — Seeder, storage, and CDN infrastructure](decisions/0008-seeder-storage-cdn.md) — R2 as the origin and tortok's own tracker on Fly.
 - [Decision 0016 — Testing strategy](decisions/0016-testing-strategy-where-each-kind-of-test-lives.md) — two environments, one read-only smoke check, direct production deploys until public release.
 - [Decision 0021 — End-to-end tests run on GitHub-hosted runners](decisions/0021-e2e-on-hosted-runners.md) — the throwaway stack each end-to-end job starts.
-- [Decision 0027 — tortok runs no TURN relay](decisions/0027-tortok-runs-no-turn-relay.md) — why `tortok-turn` has no machines.
+- [Decision 0027 — tortok runs no TURN relay](decisions/0027-tortok-runs-no-turn-relay.md) — why tortok runs no TURN relay, and no coturn.
 - [Decision 0005 — Backend stays Node + TypeScript; evolves into an AppView](decisions/0005-backend-node-appview.md) — the one backend process this infrastructure serves.

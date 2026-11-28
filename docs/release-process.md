@@ -1,6 +1,6 @@
 # Release process
 
-Lightweight by design. tortok is an application, not a published package: an Expo (React Native) client for iOS / Android / web, a Node + TypeScript backend evolving into an atproto AppView, and tracker and TURN infrastructure on Fly.io. A "release" is a client build submitted to the app stores (and the web deploy) together with the backend/infra deploy that supports it, tagged with a `CHANGELOG` entry — not a crates.io / npm / PyPI publication. The operational launch plan and its gating criteria live in [`docs/plans/release-plan.md`](plans/release-plan.md).
+Lightweight by design. tortok is an application, not a published package: an Expo (React Native) client for iOS / Android / web, a Node + TypeScript backend that is an atproto AppView, and a tracker on Fly.io. A "release" is a client build submitted to the app stores (and the web deploy) together with the backend/infra deploy that supports it, tagged with a `CHANGELOG` entry — not a crates.io / npm / PyPI publication. The operational launch plan and its gating criteria live in [`docs/plans/release-plan.md`](plans/release-plan.md).
 
 ## When to release
 

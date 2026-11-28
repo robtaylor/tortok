@@ -56,7 +56,7 @@ leaves loses their followers. tortok aims to change that default.
    │
    └─ play video: WebTorrent swarm of other viewers
                   + HTTP webseed on R2 (content.tortok.net)
-                  + tortok's tracker and TURN relay
+                  + tortok's tracker
 ```
 
 A post is a signed `app.tortok.video.post` record in the creator's repo,
@@ -78,8 +78,7 @@ tortok is pre-release, in development Phase 3 (atproto integration).
   and Cloudflare.
 - **Next (Phase 3 Unit 3):** publishing posts from the app.
 - **Not built yet:** recording and upload, moderation of tortok's own posts,
-  and monetization. The TURN relay is built and switched off: the app doesn't
-  use one yet.
+  and monetization.
 
 [`CLAUDE.md`](CLAUDE.md) has the development phases and the project's working
 rules. [`docs/plans/phase-3-atproto.md`](docs/plans/phase-3-atproto.md) has
@@ -91,7 +90,7 @@ the current plan.
 |---|---|
 | `tortok/` | Expo + React Native client (iOS, Android, web) |
 | `backend/` | The AppView: a Node + TypeScript process on Fly.io that indexes records and serves the feed |
-| `tracker/`, `coturn/` | tortok's own WebSocket tracker and TURN server, on Fly.io |
+| `tracker/` | tortok's own WebSocket tracker, on Fly.io |
 | `web/` | Static site for `tortok.app` (OAuth client metadata, callback) |
 | `lexicons/` | The `app.tortok.*` Lexicon definitions |
 | `test-content/` | Test clips, the local tracker and the dev content server |
@@ -108,8 +107,7 @@ cd tortok && npm start   # Metro; then open iOS, Android or web
 scripts/dev-down.sh      # stop the background services
 ```
 
-`dev-up.sh` creates the dev secrets it needs (`scripts/init-dev-secrets.sh`)
-and writes logs to `/tmp/tortok-dev/`. The Android emulator also needs
+`dev-up.sh` writes logs to `/tmp/tortok-dev/`. The Android emulator also needs
 `npm run adb:ports`, which `npm run android` runs for you.
 
 ## Docs

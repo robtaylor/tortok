@@ -108,7 +108,7 @@ not forgotten; each gets a real record when the phase that forces it arrives.
   (~$5/mo) once the catalog warrants it. Revisit after Phase 4.
 - **Fly.io reliability tolerance trigger.** Define a concrete migration trigger
   (e.g. "two P1s in a quarter, or one P0 with data loss") → Hetzner VPS fallback
-  for the API, tracker and TURN. Define before the Beta launch so the
+  for the API and tracker. Define before the Beta launch so the
   decision is mechanical.
 
 ## Explicitly out of scope (v1)

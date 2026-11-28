@@ -73,7 +73,7 @@ exodus catalyst.)
 - Hand-emailed creator outreach (Track 1 below)
 - Bluesky bridge (Decision 0010) carries the cold-start load
 - Iterate UX based on real usage; ship fast
-- Load test the tracker, TURN and content origin under simulated
+- Load test the tracker and content origin under simulated
   catalyst load
 - Build and tune the native upgrade funnel from bridged content
 
@@ -204,7 +204,7 @@ Phase 3 ships, it's the conversion event.
 Two failure modes to plan against:
 
 **Cash burn before catalyst.** Solo dev, no salary burn. Floor is
-infra: R2 + the Fly.io API, database, tracker and coturn + domains + Apple/Play
+infra: R2 + the Fly.io API, database and tracker + domains + Apple/Play
 developer accounts + a small dev sandbox. Per Decision 0008 the idle
 floor is roughly $30–$50/mo at zero users. Add Apple ($99/yr) and
 Play ($25 once) and you're looking at ~$50/mo durable.

@@ -1,5 +1,5 @@
 # Read-only smoke check of production (scripts/smoke.mjs), on a schedule and
-# on demand: /health with a git SHA and Postgres reachable, the feed and TURN
+# on demand: /health with a git SHA and Postgres reachable, the feed's
 # contract, and every feed item's webseed serving hash-verified pieces. Then
 # a staleness check: production must not be missing a backend commit that
 # reached main more than a day ago (production once ran a seven-month-old
