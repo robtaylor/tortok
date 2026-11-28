@@ -77,6 +77,7 @@ deciding whether to upgrade.
 
 ### Fixed
 
+- Native posts start quickly on a slow Android phone, and the app stays responsive while they load. The app's local video server wrote a whole clip in one go, and until it finished the app couldn't act on the player being ready. On a Moto G22 a clip took 3 seconds to start and held the app up for over 3 seconds; it now starts in about half a second, with hold-ups near 100 ms. The server now waits for the player to take each piece before sending the next.
 - Native posts play on an Android phone whose network or VPN sets a proxy. Android sends requests for the phone's own address to the proxy too, so the player's request for the app's local video server never arrived and the post showed "Failed to load video". The player now connects to the phone directly, and prefetch reads the torrent without a network request.
 - A full batch of Bluesky posts with very long addresses no longer stops the bridge's checks. Bluesky's AppView refuses a request URL past about 8,000 characters, and 25 posts with 512-character record keys make one of 14,780. The poller asked for the same batch again for ever, and checked nothing behind it. It now splits a batch into requests that fit (`backend/src/services/bskyEngagementPoller.ts`).
 - A follower count from Bluesky that isn't a whole number the database can hold is stored as unknown. Before, the database refused it and the batch failed.

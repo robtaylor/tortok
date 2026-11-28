@@ -24,11 +24,15 @@ when the first byte went, the time spent writing, and the time in all. The
 player reports a failed load as a status code alone, so
 that log is the only record of what the bridge was asked.
 
-Serving is slow and holds the JavaScript thread. Every chunk is
-base64-encoded there and handed to `react-native-tcp-socket`, and the bridge
-doesn't wait for the socket to drain. On a Moto G22 a 2.9 MB clip took
-3.2 s of that thread, about 0.9 MB a second, in one run that timers couldn't
-interrupt ([the playback spike](decisions/spikes/does-the-feed-start-quickly-and-play-smoothly-on-real-android-phones.md)).
+Serving costs the JavaScript thread: every chunk is base64-encoded there and
+handed to `react-native-tcp-socket`. On a Moto G22 a 2.9 MB clip takes about
+3.3 s of that thread, some 0.9 MB a second. So the bridge writes 16 KB at
+most at a time, whatever the torrent's piece size, and the next write only
+once the socket has taken the last, which leaves the thread free in between.
+Written as the stream delivered it, as it was at first, the same clip held
+the thread for 3.2 s, and the app couldn't act on the player being ready
+until it ended ([the playback spike](decisions/spikes/does-the-feed-start-quickly-and-play-smoothly-on-real-android-phones.md)).
+Paced like this, that phone passes about 4 Mbit/s.
 On Android the player caches what it fetched, so a clip is served once
 ([client](client.md#feed-and-player)).
 Only the player fetches from it. Prefetch reads the torrent's file directly

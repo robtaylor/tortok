@@ -93,6 +93,13 @@ let server: BridgeServer | null = g.__webtorrentBridge?.server ?? null;
 let serverPort: number | null = g.__webtorrentBridge?.port ?? null;
 let serverReady: Promise<void> | null = g.__webtorrentBridge?.ready ?? null;
 
+/**
+ * The most the bridge hands the socket in one write. Each write is
+ * base64-encoded on this thread, so this bounds how long one holds it,
+ * whatever the torrent's piece size.
+ */
+const WRITE_BYTES = 16 * 1024;
+
 /** The registered file a URL path (`/<infoHash>/<filePath>`) names, if any, and a short name for the log. */
 function fileAt(path: string): { name: string; file: TorrentFile | null } {
   const [infoHash = '', ...rest] = decodeURIComponent(path).replace(/^\//, '').split('/');
@@ -113,7 +120,10 @@ function ensureServer(): Promise<void> {
       let parsed = false;
       let readStream: Readable | null = null;
 
+      // Set when the socket closes or fails: nothing more may be written to it.
+      let gone = false;
       const destroyStream = () => {
+        gone = true;
         if (readStream) {
           try { readStream.destroy(); } catch { /* ignore */ }
           readStream = null;
@@ -181,22 +191,45 @@ function ensureServer(): Promise<void> {
         // thread, so the time spent writing is time nothing else ran.
         const began = Date.now();
         let sent = 0;
-        let chunks = 0;
+        let writes = 0;
         let writingMs = 0;
         let firstMs: number | null = null;
+        // One write at a time, of WRITE_BYTES at most, and the next only when
+        // the socket has taken it. The stream hands over a whole piece, and a
+        // file already in memory as fast as it can be read; written as they
+        // come, a clip held this thread until its last byte, and the app
+        // couldn't act on the player being ready (the playback spike).
         stream.on('data', (buf: unknown) => {
-          const t = Date.now();
-          sock.write(buf as Buffer);
-          const now = Date.now();
-          writingMs += now - t;
-          sent += (buf as Buffer).length;
-          chunks++;
-          firstMs ??= now - began;
+          const piece = buf as Buffer;
+          let from = 0;
+          stream.pause();
+          const writeOn = (err?: Error) => {
+            if (gone) return;
+            if (err) {
+              console.log(`${asked} → write failed: ${err.message}`);
+              sock.destroy();
+              return;
+            }
+            if (from >= piece.length) {
+              stream.resume();
+              return;
+            }
+            const slice = piece.subarray(from, from + WRITE_BYTES);
+            from += slice.length;
+            const t = Date.now();
+            sock.write(slice, undefined, writeOn);
+            const now = Date.now();
+            writingMs += now - t;
+            sent += slice.length;
+            writes++;
+            firstMs ??= now - began;
+          };
+          writeOn();
         });
         // However it ends: the last byte, an error, or the player hanging up.
         stream.on('close', () => {
           console.log(
-            `${asked} → sent ${sent} of ${len} bytes in ${chunks} chunks: ` +
+            `${asked} → sent ${sent} of ${len} bytes in ${writes} writes: ` +
             `first after ${firstMs} ms, ${writingMs} ms writing, ${Date.now() - began} ms in all`,
           );
         });

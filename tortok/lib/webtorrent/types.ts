@@ -7,6 +7,8 @@
 
 export type Readable = {
   on: (event: 'data' | 'end' | 'error' | 'close', cb: (arg?: unknown) => void) => Readable;
+  pause: () => void;
+  resume: () => void;
   destroy: () => void;
 };
 
