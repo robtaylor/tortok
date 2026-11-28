@@ -32,8 +32,7 @@ Before doing any non-trivial work, read (in this order):
 
 1. **`docs/architecture/README.md`** — the architecture map: each area →
    its current-state reference doc → the decisions behind it. **Start
-   here.** (Some area docs are stubs pending a verified backfill; the
-   decisions remain authoritative for their design until then.)
+   here.**
 2. **`docs/architecture/decisions/README.md`** — the decision index and
    conventions. Decisions live at `decisions/NNNN-*.md` and are
    immutable past-tense records of *why*. If a choice is recorded here,
