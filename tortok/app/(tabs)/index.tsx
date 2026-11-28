@@ -47,9 +47,10 @@ function configurePlayer(p: { loop: boolean; muted: boolean; timeUpdateEventInte
 //   paused   — video visible, playback paused
 //   error    — error overlay with retry
 //
-// Only the active cell mounts a player. Adjacent cells are data-prefetched
-// by usePrefetch (no player mounted). Poster visible in idle + loading → no
-// black gap.
+// Every cell has a player; the active cell's has a source, and so does the
+// next cell's when it is a bridged post, loading behind its poster. A native
+// post that is next has its first bytes read ahead by usePrefetch instead.
+// Poster visible in idle + loading → no black gap.
 
 type DisplayState = 'idle' | 'loading' | 'playing' | 'paused' | 'error';
 
@@ -84,11 +85,17 @@ const VideoItem = memo(function VideoItem({
   // --- Display state ---
   const [displayState, setDisplayState] = useState<DisplayState>('idle');
 
-  // Only the active cell resolves a URL (lib/usePlaybackUrl.ts).
-  const sourceUrl = usePlaybackUrl(video, isActive, tag);
+  const { kind } = video.playback;
+  // The active item has a source, and so does a bridged post that is next:
+  // its player loads the stream while the item before it plays, so it starts
+  // at once when swiped to. Started cold, a bridged post took 1.2 to 1.4 s
+  // (the playback spike). A native post that is next has its first bytes
+  // read ahead instead (usePrefetch). Not on web, where giving a player a
+  // source also starts it playing.
+  const warm = Platform.OS !== 'web' && offset === 1 && kind === 'hls';
+  const sourceUrl = usePlaybackUrl(video, isActive || warm, tag);
   const bskyUrl = blueskyPostUrl(video);
 
-  const { kind } = video.playback;
   // On Android the player caches a native post's source. It loops and
   // buffers well ahead, so with no cache it fetches a short clip from the
   // bridge several times over, and each fetch costs this thread seconds on a
@@ -97,10 +104,22 @@ const VideoItem = memo(function VideoItem({
   const source = sourceUrl && kind === 'torrent' && Platform.OS === 'android'
     ? { uri: sourceUrl, useCaching: true }
     : sourceUrl;
+  /** Whether the player holds a source, and whether it has drawn a frame of it. */
+  const loaded = useRef(false);
+  const frameDrawn = useRef(false);
 
   // Stable player — created once at mount, source swapped via replaceAsync.
   // Avoids 500-750ms native player construction cost on every scroll.
   const player = useVideoPlayer(null, configurePlayer);
+  // One change of source at a time, in the order asked. On iOS each
+  // replaceAsync runs as its own task, and a release sent before a load could
+  // otherwise land after it and leave the item on its poster.
+  const replacing = useRef<Promise<unknown>>(Promise.resolve());
+  const replace = (next: Parameters<typeof player.replaceAsync>[0]) => {
+    const done = replacing.current.then(() => player.replaceAsync(next));
+    replacing.current = done.catch(() => {});
+    return done;
+  };
 
   // Log display state transitions; the first to `playing` is the poster
   // giving way.
@@ -158,6 +177,21 @@ const VideoItem = memo(function VideoItem({
           : s,
       );
       player.pause();
+      return;
+    }
+    // An item warmed as the next one already has its source, and the player's
+    // events for it came while nothing was listening for this stint.
+    if (!loaded.current) return;
+    setDisplayState((s) => (s === 'idle' ? 'loading' : s));
+    // A warmed player has usually drawn its first frame already, behind the
+    // poster; the next such event would be a loop's.
+    if (frameDrawn.current) trace.current?.mark('frame', Date.now());
+    if (player.status === 'readyToPlay') {
+      trace.current?.status('readyToPlay', Date.now());
+      player.play();
+    } else if (player.status === 'error' && source) {
+      // It failed while it waited. Try again, now that a failure can be shown.
+      replace(source);
     }
   }, [isActive, player]);
 
@@ -166,14 +200,24 @@ const VideoItem = memo(function VideoItem({
     if (sourceUrl) {
       trace.current?.mark('url', Date.now());
       console.log(`${pre} replaceAsync`);
-      setDisplayState((s) => (s === 'idle' ? 'loading' : s));
-      player.replaceAsync(source).then(() => {
+      // A warmed item loads behind its poster and stays idle until it is active.
+      if (isActiveRef.current) setDisplayState((s) => (s === 'idle' ? 'loading' : s));
+      loaded.current = true;
+      frameDrawn.current = false;
+      replace(source).then(() => {
         console.log(`${pre} replaceAsync resolved`);
       });
     } else {
       setDisplayState((s) =>
         s === 'loading' || s === 'playing' || s === 'paused' ? 'idle' : s,
       );
+      // Give the source up. A paused player keeps its decoder and goes on
+      // buffering, and with the next item warmed too that is one player more
+      // than the active item and the next.
+      if (loaded.current) {
+        loaded.current = false;
+        replace(null);
+      }
     }
   }, [sourceUrl, player]);
 
@@ -235,7 +279,7 @@ const VideoItem = memo(function VideoItem({
 
   const handleRetry = () => {
     if (!player || !source) return;
-    player.replaceAsync(source);
+    replace(source);
     setDisplayState('loading');
   };
 
@@ -285,7 +329,10 @@ const VideoItem = memo(function VideoItem({
             style={[styles.video, !showVideo && styles.invisible]}
             contentFit="cover"
             nativeControls={false}
-            onFirstFrameRender={() => trace.current?.mark('frame', Date.now())}
+            onFirstFrameRender={() => {
+              frameDrawn.current = true;
+              trace.current?.mark('frame', Date.now());
+            }}
           />
         ) : null}
       </Pressable>
