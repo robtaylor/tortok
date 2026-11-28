@@ -66,7 +66,7 @@ fly logs -a tortok-api --no-tail | grep -E '\[(bridge|poller)\]' | tail -3
 gh run list --workflow smoke.yml --limit 3
 # Expect: success
 (cd backend && npx jest) # Expect: 187 passed
-npm run test:scripts     # Expect: 35 passed
+npm run test:scripts     # Expect: 34 passed
 (cd tortok && npx jest)  # Expect: 58 passed
 ```
 
@@ -394,12 +394,12 @@ status. None is fixed, and each wants a decision or a small pull request:
 
 - **tortok runs no TURN relay**
   ([Decision 0027](../architecture/decisions/0027-tortok-runs-no-turn-relay.md),
-  2026-11-28): `tortok-turn` is scaled to zero, and Cloudflare's TURN is
-  the choice if a relay is ever needed. Left: the app is to name its own
-  STUN servers, Cloudflare's among them (item 3, a few lines and a test);
-  and `coturn/`, the empty Fly app, `TURN_SECRET` and `/turn/credentials`
-  with the smoke check's test of it are to be removed (item 4), in a
-  pull request of their own (`p2p-torrent.md`, Trackers and TURN).
+  2026-11-28). The coturn image, the Fly app, the credentials route and
+  the smoke check's test of it are removed. Left: the app is to name its
+  own STUN servers, Cloudflare's among them (item 3, a few lines and a
+  test); and after the removal is deployed, `TURN_SECRET` can come off
+  `tortok-api` with the two other leftover secrets (`p2p-torrent.md`,
+  Trackers and TURN; `infrastructure.md`, Deferred).
 - **The smoke check tests no native post in production.** It takes its
   items from the 50 newest, and all 50 are bridged, so the `.torrent`,
   webseed and piece checks run on nothing and pass (`backend.md`,

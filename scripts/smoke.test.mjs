@@ -32,7 +32,6 @@ const defaults = () => ({
   posterType: 'image/jpeg',
   file: FILE,
   ignoreRange: false,
-  turn: { iceServers: [{ urls: 'stun:x:3478' }, { urls: 'turn:x:3478', username: 'u', credential: 'c' }] },
   // Bridged items (Decision 0010): none by default; `b` is the stub's base URL.
   hls: () => [],
   author: { did: 'did:plc:v1' },
@@ -45,7 +44,6 @@ const server = createServer((req, res) => {
     res.end(JSON.stringify(body));
   };
   if (req.url === '/health') return json(200, state.health);
-  if (req.url === '/turn/credentials') return json(200, state.turn);
   if (req.url === '/videos/feed?limit=50') {
     return json(200, {
       videos: [{
@@ -258,13 +256,6 @@ for (const stream of ['ingest', 'bridge']) {
     assert.match(out, new RegExp(`FAIL {2}version — /health: ${stream} is stalled`));
   });
 }
-
-test('fails when TURN credentials are missing', async () => {
-  state = { ...defaults(), turn: { iceServers: [{ urls: 'stun:x:3478' }] } };
-  const { code, out } = await smoke();
-  assert.equal(code, 1);
-  assert.match(out, /no TURN server \(is TURN_SECRET set\?\)/);
-});
 
 test('writes the deployed SHA with --sha-file', async () => {
   state = defaults();

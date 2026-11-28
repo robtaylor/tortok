@@ -3,7 +3,6 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
-import crypto from 'crypto';
 import http from 'http';
 import { promisify } from 'util';
 import { initializeDatabase, closeDatabase, query } from './db';
@@ -33,8 +32,9 @@ app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 // The server only listens once start() has reached Postgres, so passing it
 // also gates Fly's blue-green deploys on the database. After that, a
 // Postgres outage is reported (`database`) rather than failing the check,
-// so Fly doesn't route around the only machine and take down routes that
-// don't need the database; the smoke check (scripts/smoke.mjs) fails on it.
+// so Fly doesn't route around the only machine and take down the blob
+// route, which serves what it has cached without the database; the smoke
+// check (scripts/smoke.mjs) fails on it.
 // The same goes for a Jetstream subscription whose cursor has stopped
 // moving, and for a bridge poller whose batches keep failing: `ingest` and
 // `bridge` report it, and the smoke check fails.
@@ -50,35 +50,6 @@ app.get('/health', async (req, res) => {
     buildTime: process.env.BUILD_TIME || null,
     timestamp: new Date().toISOString(),
     instance: process.env.INSTANCE_DOMAIN || 'localhost',
-  });
-});
-
-// TURN credential endpoint — returns time-limited HMAC credentials
-// for WebRTC NAT traversal. Uses the same shared secret as coturn.
-app.get('/turn/credentials', (req, res) => {
-  const secret = process.env.TURN_SECRET;
-  if (!secret) {
-    res.json({ iceServers: [{ urls: 'stun:tortok-turn.fly.dev:3478' }] });
-    return;
-  }
-
-  const ttl = 24 * 60 * 60; // 24 hours
-  const expiry = Math.floor(Date.now() / 1000) + ttl;
-  const username = `${expiry}:tortok`;
-  const hmac = crypto.createHmac('sha1', secret);
-  hmac.update(username);
-  const credential = hmac.digest('base64');
-
-  res.json({
-    iceServers: [
-      { urls: 'stun:tortok-turn.fly.dev:3478' },
-      {
-        urls: 'turn:tortok-turn.fly.dev:3478',
-        username,
-        credential,
-      }
-    ],
-    ttl,
   });
 });
 

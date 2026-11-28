@@ -1,8 +1,7 @@
 # Everything that runs when someone watches tortok, and who talks to whom.
 # An arrow points from the side that opens the connection to the side that
 # answers. Blue: tortok runs it. Grey: someone else does. Green: a viewer's
-# device. The dashed outline is the one piece that is switched off. Embedded in
-# docs/architecture/README.md.
+# device. Embedded in docs/architecture/README.md.
 
 ...@_style
 
@@ -33,9 +32,6 @@ tortok: "tortok runs" {
   }
   site: "tortok.app\nCloudflare Pages  (web/)" {
     class: ours
-  }
-  turn: "TURN server\nFly: tortok-turn  (coturn/)\nswitched off; the app uses none" {
-    class: [ours; dashed]
   }
 
   appview -> db

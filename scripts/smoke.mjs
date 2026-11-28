@@ -15,8 +15,7 @@
 //            whose torrent playback has a magnet,
 //            a .torrent URL and sources listing at least one tracker
 //            (Decision 0022), or, for bridged Bluesky posts, an HLS playback
-//            with an http(s) URL (Decision 0010); /turn/credentials includes a
-//            TURN server with credentials.
+//            with an http(s) URL (Decision 0010).
 //   webseed  for each torrent item (up to --max-items, default 5): the poster
 //            loads as an image; the .torrent (from the blob route) matches
 //            the magnet's info hash; and its first and last pieces, fetched
@@ -171,18 +170,6 @@ async function checkFeed({ base }) {
   return items;
 }
 
-async function checkTurn({ base }) {
-  const { status, json } = await getJson(`${base}/turn/credentials`);
-  if (status !== 200 || !Array.isArray(json.iceServers)) {
-    throw new SmokeError(`/turn/credentials: HTTP ${status}, no iceServers`);
-  }
-  const urls = (s) => [].concat(s.urls);
-  const turn = json.iceServers.find((s) => urls(s).some((u) => /^turns?:/.test(u)));
-  if (!turn) throw new SmokeError('/turn/credentials: no TURN server (is TURN_SECRET set?)');
-  if (!turn.username || !turn.credential) throw new SmokeError('/turn/credentials: TURN server without credentials');
-  return urls(turn).join(', ');
-}
-
 async function checkPoster(item) {
   if (!item.posterURL) return;
   const poster = await get(item.posterURL);
@@ -293,7 +280,6 @@ async function main() {
     items = await checkFeed(opts);
     return `${items.length} item(s)`;
   });
-  await run('contract: turn', () => checkTurn(opts));
   // Torrent items are ours, so each must pass. HLS items are Bluesky's: one
   // failing is a warning, all of them failing is a failure.
   for (const [kind, check, soft] of [['torrent', checkWebseed, false], ['hls', checkHls, true]]) {

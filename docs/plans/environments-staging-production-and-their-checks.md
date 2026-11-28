@@ -62,7 +62,7 @@ One script, `scripts/smoke.mjs <base-url> [--expect-sha <sha>]`, that is read-on
 **Deliverables:**
 
 - **Version:** `/health` is healthy and, if given, reports the expected SHA.
-- **Contract:** response shapes of `/health`, the feed endpoint and `/turn/credentials`; TURN credentials are present (fails if `TURN_SECRET` is missing). `/.well-known/tortok` is retired in Unit 2.5C (Decision 0017, item 6), so the contract doesn't check it.
+- **Contract:** response shapes of `/health`, the feed endpoint and `/turn/credentials`; TURN credentials are present (fails if `TURN_SECRET` is missing). Decision 0027 took `/turn/credentials` out of the contract on 2026-11-28, with the relay. `/.well-known/tortok` is retired in Unit 2.5C (Decision 0017, item 6), so the contract doesn't check it.
 - **Webseed:** for each feed item (capped), load its torrent metadata and fetch at least one piece from its webseed with trackers, DHT and LSD off; the torrent's piece hash verifies the bytes, so no local mirror is needed. It generalised `scripts/webseed-only-test.mjs`, since deleted.
 - Non-zero exit and a one-line reason per failure.
 
@@ -76,7 +76,7 @@ One script, `scripts/smoke.mjs <base-url> [--expect-sha <sha>]`, that is read-on
 
 **Deliverables:**
 
-- `tortok-api-staging` (Fly, `lhr`) with its own small Postgres (`tortok-db-staging`), sharing `tortok-tracker` and `tortok-turn` with production. Own `INSTANCE_DOMAIN`, and its own `JWT_SECRET` if staging exists before Unit 2.5C removes it.
+- `tortok-api-staging` (Fly, `lhr`) with its own small Postgres (`tortok-db-staging`), sharing `tortok-tracker` with production. Own `INSTANCE_DOMAIN`, and its own `JWT_SECRET` if staging exists before Unit 2.5C removes it.
 - GitHub Actions: on push to `main`, build once, deploy to staging, run the WS2 smoke against staging.
 - Promotion to production redeploys **the same image** staging passed (`fly deploy --image registry.fly.io/tortok-api-staging@sha256:…` or a shared tag), never a rebuild, then runs the WS2 smoke against production with `--expect-sha`.
 - Write-path checks (login, publish a record) run against staging only, using the test account; sessions are reused because the account allows 10 logins/day.

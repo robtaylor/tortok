@@ -9,7 +9,7 @@ None of monetization is built. tortok serves no ads, takes no payments and holds
 - The only tortok Lexicon is `app.tortok.video.post` (`lexicons/app/tortok/video/post.json`). There is no `app.tortok.payout.destination`, and the post record has no payment field.
 - The feed gives an author's DID, handle, display name and avatar. It doesn't give their bio, so a link a creator puts there doesn't reach the app.
 - The app has no creator profile screen. Its screens are the feed, a placeholder Record tab, the signed-in user's own Profile tab and login (`tortok/app/`). The one outward link is from a bridged post to its page on Bluesky.
-- The backend has no payment code. Its HTTP surface is `/health`, `/turn/credentials`, `/videos` and `/blob` (`backend/src/index.ts`).
+- The backend has no payment code. Its HTTP surface is `/health`, `/videos` and `/blob` (`backend/src/index.ts`).
 - Nothing counts views. The app keeps a watch history on the device and never sends it ([`client.md`](client.md)), and the backend records none ([`backend.md`](backend.md)).
 
 ## What the decision fixes

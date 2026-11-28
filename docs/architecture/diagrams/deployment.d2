@@ -1,7 +1,6 @@
 # What tortok runs in production, where, and how each piece gets there.
 # Solid arrows are requests at run time; dashed arrows are deploys and
-# uploads made by hand. The dashed outline is an app with no machines.
-# Embedded in docs/architecture/infrastructure.md.
+# uploads made by hand. Embedded in docs/architecture/infrastructure.md.
 
 ...@_style
 
@@ -19,7 +18,7 @@ dev: "A developer's checkout" {
   clips: "npm run upload:test-clips" {
     class: device
   }
-  fly: "fly deploy\nin tracker/ or coturn/" {
+  fly: "fly deploy\nin tracker/" {
     class: device
   }
 }
@@ -61,9 +60,6 @@ flyio: "Fly.io, region lhr" {
   tracker: "tortok-tracker\n256 MB" {
     class: ours
   }
-  turn: "tortok-turn\nscaled to zero" {
-    class: [ours; dashed]
-  }
 
   api -> db: "private network"
 }
@@ -76,4 +72,3 @@ dev.backend -> flyio.api: {class: dashed}
 dev.web -> cloudflare.pages: {class: dashed}
 dev.clips -> cloudflare.r2: {class: dashed}
 dev.fly -> flyio.tracker: {class: dashed}
-dev.fly -> flyio.turn: {class: dashed}
