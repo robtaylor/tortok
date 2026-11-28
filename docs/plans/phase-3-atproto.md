@@ -795,10 +795,12 @@ from the app (Unit 3), web cookie auth (Unit 7).
   receives it from Jetstream and inserts it into `posts`.
 - Upload the `.torrent` as `torrentBlob` alongside the thumbnail
   (Decision 0020).
-- Before starting: the
+- The
   [playback spike](../architecture/decisions/spikes/does-the-feed-start-quickly-and-play-smoothly-on-real-android-phones.md)
-  says whether torrent playback on real Android phones is good enough to
-  build on (opened 2026-11-27).
+  resolved on 2026-11-28: torrent playback on real Android phones is good
+  enough to build on. It leaves this unit a bitrate cap to set (a slow phone
+  passes about 4 Mbit/s through the bridge) and a first phone test of
+  pieces larger than 16 KB to make.
 - Before the first real record: settle the piece size and content key
   layout for real uploads, both listed under the constraints in
   [`cross-deployment-transport.md`](../architecture/open-problems/cross-deployment-transport.md),
