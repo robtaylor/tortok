@@ -1,7 +1,7 @@
-# Handoff — Bluesky bridge (Unit 2.5 done; two stalls fixed; the poller and the database next)
+# Handoff — Bluesky bridge (Unit 2.5 done; playback checked on phones; the architecture docs next, then Unit 3)
 
 **Created:** 2026-11-13
-**Working tree:** clean (untracked `.DS_Store`, `.idea/`, `backend/.expo/` are not ours to touch)
+**Working tree:** clean (untracked `.DS_Store`, `.idea/`, `backend/.expo/` are not ours to touch; Critical context lists the local leftovers)
 **Branch:** `main`
 
 <!--
@@ -20,26 +20,37 @@ integration tests, and finish 2.5E. All done: Unit 2.5 is closed, and the
 Decision 0024 and 0025 builds are deployed (2026-11-20).
 
 Production then stopped the bridge twice, and both causes are fixed and
-deployed (follow-up 3 has the detail):
+deployed (follow-up 5 has the detail):
 
 - From 2026-11-19 Jetstream left the bridge's connection open and silent
   for 26 hours. PR #57.
 - From 2026-11-22 one Bluesky post with a NUL in its text held the stream
   for 36 hours. PR #58.
 
+Since then, on 2026-11-27 and 28:
+
+- The smoke check samples bridged items across authors, after one
+  account's dead videos failed it (PR #64).
+- Feed playback was measured on rented Android phones. Three fixes came
+  out of it, and the [playback spike](../architecture/decisions/spikes/does-the-feed-start-quickly-and-play-smoothly-on-real-android-phones.md)
+  resolved yes (PRs #65 to #71).
+- Unit 3's groundwork was started, then paused on 2026-11-28 so that the
+  architecture docs are finished first (follow-ups 1 and 2).
+
 **Next session should pick up:**
 
-1. **The poller, where one failure still fails a whole batch**
-   (follow-up 1): the one cause found is fixed; the shape wants a design.
-2. **The database's growth** (follow-up 2): resized on 2026-11-24, which
+1. **The architecture docs** (follow-up 1): to be finished before Unit 3
+   goes further, decided 2026-11-28.
+2. **Unit 3's groundwork** (follow-up 2): paused with seven choices put
+   and none answered. Nothing is built.
+3. **The poller, where one failure still fails a whole batch**
+   (follow-up 3): the one cause found is fixed; the shape wants a design.
+4. **The database's growth** (follow-up 4): resized on 2026-11-24, which
    buys months; the design that stops the growth is still to do.
-3. **Watch the bridge** (follow-up 3).
-4. **The sign-up button**: one real sign-up, then Decision 0026
-   (follow-up 4).
-5. **Unit 3**. The
-   [playback spike](../architecture/decisions/spikes/does-the-feed-start-quickly-and-play-smoothly-on-real-android-phones.md)
-   on rented Android phones resolved on 2026-11-28, so nothing in playback
-   holds it. The plan lists what to settle before the first real record.
+5. **Watch the bridge** (follow-up 5).
+6. **The sign-up button**: one real sign-up, then Decision 0026
+   (follow-up 6).
+7. **Small things waiting on the project owner** (follow-up 7).
 
 **Verification command:**
 
@@ -53,6 +64,8 @@ fly logs -a tortok-api --no-tail | grep -E '\[(bridge|poller)\]' | tail -3
 gh run list --workflow smoke.yml --limit 3
 # Expect: success
 (cd backend && npx jest) # Expect: 187 passed
+npm run test:scripts     # Expect: 30 passed
+(cd tortok && npx jest)  # Expect: 58 passed
 ```
 
 ## Done this session
@@ -65,15 +78,121 @@ gh run list --workflow smoke.yml --limit 3
 | (PR #51) | Unit 2.5 closed [2.5E steps 20 and 21] | the `unit-2.5-attempt-1` tag stays; Decision 0023 is Accepted (partial); phase status in `CLAUDE.md` and the plan |
 | `f13e034` (PR #54; decided in PR #52) | Decision 0024: the bridge keeps only posts it still re-reads | a bridged post is deleted at 30 days, ages count from indexing, an excluded author is re-read at their next post. Deployed 2026-11-20 |
 | `a211f48` (PR #55) | Decision 0025: the feed leaves out a bridged post whose check is overdue | a post is served only while its check is under a day late, so a stopped poller or the off switch empties the feed of bridged posts within two days. Deployed 2026-11-20 |
-| `a57b1a0` (PR #56) | Decision 0026 proposed, with its spike | a "Create a Bluesky account" button; one spike step left (follow-up 2) |
-| `d73593a` (PR #57) | a silent or flooding Jetstream socket no longer stalls the stream or loses events | found by the deploy; see follow-up 1. Deployed 2026-11-20 |
+| `a57b1a0` (PR #56) | Decision 0026 proposed, with its spike | a "Create a Bluesky account" button; one spike step left (follow-up 6) |
+| `d73593a` (PR #57) | a silent or flooding Jetstream socket no longer stalls the stream or loses events | found by the deploy; see follow-up 5. Deployed 2026-11-20 |
 | `08dcaec` (PR #58) | one event that can't be handled no longer holds a Jetstream stream | an event that fails three times running with the database up is skipped; NULs dropped where network JSON is parsed; reconnects back off unless the socket worked. Deployed 2026-11-24 |
-| `455e0a2` (PR #60) | the poller's AppView requests are sized to fit | a full batch of long addresses got 414 every time and blocked every other check; deleting the post a failing batch fails on was tried first and dropped (follow-up 1). Deployed 2026-11-24 |
+| `455e0a2` (PR #60) | the poller's AppView requests are sized to fit | a full batch of long addresses got 414 every time and blocked every other check; deleting the post a failing batch fails on was tried first and dropped (follow-up 3). Deployed 2026-11-24 |
 | (no commit) | Bot Fight Mode switched off for `tortok.app` | it challenged GitHub's runners, so every scheduled smoke run failed; a manual run passed afterwards. `backend.md` Constraints says why it stays off |
+| `8e06d04` (PR #62) | a failing smoke check opens one issue for the incident | the issue starts the production watch (follow-up 5) |
+| `13e4256` (PR #64) | the smoke check samples bridged items across authors, from the 50 newest | one account's dead videos had failed it (issue #63); a dead video is a warning unless no sampled author's video plays |
+| `3fa8ad4` (PR #65) | a playback record per video, and a build for measuring it on real phones | `npm run perf:apk` and `npm run playback:report`; `client.md`, Testing |
+| `3803a84` (PR #67) | native posts play on an Android phone that has a proxy | the player skips any proxy for the app's own bridge; an `expo-video` patch, built from source |
+| `f0b5d38` (PR #68) | on Android a native post is fetched from the bridge once | the player caches it; the bridge logs what it served |
+| `5a3abe9` (PR #69) | the bridge writes 16 KB at a time and waits for each write | with PR #68, native posts on a Moto G22 start in 0.5 s at the median, down from 3.0 s |
+| `7b768a2` (PR #70) | the next bridged post loads while the one before it plays | a bridged post swiped forward to shows in about 0.1 s |
+| (PRs #66 and #71) | the playback spike's findings, and its resolution | resolved yes on 2026-11-28; Q3 and iOS were left out |
 
 ## Open follow-ups (priority-ordered)
 
-### 1. The poller: one failure still fails a whole batch (a design, medium)
+### 1. The architecture docs, before Unit 3 (docs, medium)
+
+Decided 2026-11-28: the architecture docs are finished before Unit 3
+goes further. What "finished" covers wasn't listed. A check of
+`docs/architecture/` that day found these unfinished:
+
+- `moderation.md` and `monetization.md` are stubs. The
+  [architecture README](../architecture/README.md) tracks them under
+  Follow-ups, with `p2p-torrent.md` as the model.
+- The moderation stub says none of it is implemented, which is out of
+  date. The bridge stores atproto labels and drops posts by them
+  (`backend/src/atproto/labels.ts`,
+  `backend/src/services/bridgePolicy.ts`), and `backend.md` describes
+  that. The rest of the stub's list still holds: a search of the backend
+  and the app found no labeler subscription, hashing, DMCA agent or age
+  gate. Unit 3 leans on this doc, because Decision 0013 keeps publishing
+  to the team until its launch criteria are met.
+- Decision 0018 is still Proposed, and the code follows it: one MP4 per
+  video on R2 as the webseed, and no seeder in `backend/src`. Accepting
+  it is the project owner's call, asked on 2026-11-28.
+- Decision 0026 is Proposed and waits on follow-up 6.
+- The README's second follow-up, proposing the open-problem kind
+  upstream, isn't started.
+
+### 2. Unit 3's groundwork, paused (seven choices to make, large)
+
+Paused on 2026-11-28 for follow-up 1. Nothing is built and no choice is
+made.
+
+The plan's Unit 3 covers the record and its blobs. Four things it
+doesn't mention are missing from the code:
+
+- Choosing a video. The Record tab is a placeholder, and
+  `tortok/package.json` has no picker, camera or encoder package.
+- Getting the file to the content origin. The backend only reads. The
+  test clips reached R2 through a script that holds the bucket's
+  credentials.
+- Encoding. Phone videos are often HEVC, 4K and high-bitrate. Playback
+  wants one H.264 MP4 laid out for fast start.
+- Making the torrent on the phone, which is where piece size comes in.
+
+The choices put on 2026-11-28, each with the recommendation given. None
+is answered:
+
+1. Scope: pick a video from the library, with no camera in the app.
+2. Encoding happens on the phone. The other option is a transcoding
+   worker, which costs compute and a longer wait to publish.
+3. Upload: the app asks the backend for a one-time upload address into
+   R2, and the backend checks an atproto service token against a team
+   allowlist. This is a new public endpoint.
+4. Content key: `/v/<infohash>/video.mp4`, with the bytes checked
+   against the torrent before the file is served.
+5. Piece size: one fixed size for every video. 128 KB was proposed, to
+   be confirmed on the phones with one clip at 16, 64, 128 and 256 KB.
+6. Limits: 10 minutes, 720p, about 2.5 Mbit/s, H.264 with AAC.
+7. A feed rule that keeps a native post visible. About 2.2 bridged posts
+   a minute reached the feed on 2026-11-27, and its first page is 10
+   items.
+
+Choices 4 and 5 are the two that
+[`cross-deployment-transport.md`](../architecture/open-problems/cross-deployment-transport.md)
+holds open. Also asked and not answered: whether four test posts may be
+published from the dev account to production for the piece-size test.
+
+Encoder research, read from the packages' source and docs on
+2026-11-28. Nothing was built:
+
+- `expo-image-picker` returns a video's address, size, dimensions and
+  duration. It doesn't re-encode on Android, and on iOS only to fixed
+  presets with no bitrate setting.
+- `react-native-compressor` 2.x fits best: H.264 on both platforms, a
+  target bitrate and a longest edge, MIT. It needs
+  `compressionMethod: 'manual'`, because `'auto'` ignores the bitrate.
+- `@bsky.app/video-compressor` is the fallback. It holds the bitrate
+  more strictly and converts HDR, but its Android output isn't laid out
+  for fast start.
+- FFmpeg builds are out: `ffmpeg-kit` is retired, and the forks are
+  single-maintainer binaries.
+- The app has to check four things the recommended package doesn't
+  promise. Fast start on Android, where a failed rewrite is silent. The
+  audio codec, since Android copies the source's. The real bitrate,
+  which is a target. Length, where the 10-minute rule has to come from
+  the picker's duration.
+- Not confirmed: that either package builds on Expo 54 and React Native
+  0.81, how fast encoding is on a slow phone, and what the recommended
+  package does with HDR. A short build spike on the phones would settle
+  these.
+
+Read from the code that day: WebTorrent opens at most four connections
+to a webseed (`maxWebConns`), and the record allows 600,000 ms and 1 MB
+each for the thumbnail and torrent blobs. From the spike: a Moto G22
+passes about 4 Mbit/s through the bridge, and no torrent with pieces
+over 16 KB has played on a phone. `bsky.social`'s own blob limit is
+still to confirm, as the plan says.
+
+The TestMu plan is billed monthly from 2026-11-27, and the piece-size
+test wants those phones.
+
+### 3. The poller: one failure still fails a whole batch (a design, medium)
 
 The poller takes the 25 longest-due posts, and a batch that throws stays
 due. One that fails every time is retried for ever, and no post behind it
@@ -129,7 +248,7 @@ already visits every post, so fetching the playlist there, or before a
 post qualifies, is where a check would go. It is a request to
 `video.bsky.app` per post, so it wants the same plan entry.
 
-### 2. The database grows with the bridge (resized; a design left)
+### 4. The database grows with the bridge (resized; a design left)
 
 `backend.md` (Constraints) has the facts. In short:
 
@@ -151,9 +270,9 @@ then (415 MB used on 2026-11-24), and `fly checks list -a tortok-db`.
 Left to build: a narrow table for the poller's queue, so a check stops
 rewriting the `posts` row; and pruning `bridge_authors` rows with no
 posts and `labels` for subjects no longer held. It belongs with
-follow-up 1's retry time per post: both change the poller's queue.
+follow-up 3's retry time per post: both change the poller's queue.
 
-### 3. Watch the bridge in production (ongoing, small)
+### 5. Watch the bridge in production (ongoing, small)
 
 What happened, in order. `backend.md` (atproto ingest) and the CHANGELOG
 hold what lasts of it.
@@ -213,7 +332,7 @@ What to look at, and what isn't covered yet:
 - A `Query read timeout` or `connection timeout` in the log. One query
   timed out during the first replay and four connection attempts in the
   35 hours after it; each cost the stream about 2 s. They go with the
-  database's I/O pressure (follow-up 2).
+  database's I/O pressure (follow-up 4).
 - On 2026-11-24 the bridge held 224,740 posts, 41,000 of them served,
   and about 26,000 from each day.
 - Off switch: `BRIDGE_ENABLED = "false"` in `backend/fly.toml`, then
@@ -221,7 +340,7 @@ What to look at, and what isn't covered yet:
 
 Drop this item once the bridge has run cleanly for a while.
 
-### 4. A "Create a Bluesky account" button (a spike step, then a decision)
+### 6. A "Create a Bluesky account" button (a spike step, then a decision)
 
 [Decision 0026](../architecture/decisions/0026-the-sign-in-screen-offers-to-create-a-bluesky-account.md)
 is Proposed: the login screen opens Bluesky's sign-up inside the OAuth
@@ -240,8 +359,32 @@ Then: record the result in the spike, resolve it, accept or rewrite
 Decision 0026, and add the build to the Phase 3 plan. When it is built
 (before Beta or after Unit 3) is not decided.
 
+### 7. Small things waiting on the project owner
+
+Each was raised and has no answer yet:
+
+- Protecting `main`, which is a repository setting.
+- Allowing `appview.tortok.app` in the cloud environment the production
+  watch runs in, so the watch can read `/health`.
+- Asking TestMu support to switch on "Advance App Profiling". Their docs
+  say it is enabled per account.
+- Accepting Decision 0018 (follow-up 1), and the test posts (follow-up 2).
+
 ## Critical context
 
+- **Rented phones** (TestMu AI, once LambdaTest). The account holds one
+  build, `tortok-perf-warm2.apk`, and its API keys are in the repo's
+  `.env`. No doc says how a session is driven. Start one at
+  `applive.lambdatest.com/app`. A swipe needs stepped pointer and mouse
+  events on the stream's `video` element. In Device Logs, pick the app
+  and type the text filter before the lines arrive, because the filter
+  shows only later lines. End with "End Session", then "Save & End
+  Session". The phones send the app's HTTP through the rental's proxy,
+  loopback included.
+- **Local leftovers.** `tortok/android/build/perf-tmp` (43 MB) is the
+  perf build's Metro cache. About twenty local branches belong to
+  rebase-merged pull requests, which git lists as unmerged; they weren't
+  checked one by one.
 - **Local iOS Detox doesn't build on this Mac**: the Pods are out of step with
   the lockfile (`RNReanimated`/`RNWorklets` sources missing). It needs
   `npx expo prebuild` in `tortok/`, not yet run. CI's Detox is the
@@ -267,20 +410,30 @@ Decision 0026, and add the build to the Phase 3 plan. When it is built
 - [`backend.md`](../architecture/backend.md) — the bridge as built, its tests, the public domain and the smoke check
 - [`federation.md`](../architecture/federation.md), [`auth-signup.md`](../architecture/auth-signup.md) — written in full this session
 - [Decision 0023](../architecture/decisions/0023-bridged-bluesky-posts-what-the-v1-bridge-indexes.md), [Decision 0010](../architecture/decisions/0010-bluesky-video-bridge.md)
+- [The playback spike](../architecture/decisions/spikes/does-the-feed-start-quickly-and-play-smoothly-on-real-android-phones.md) and [`client.md`](../architecture/client.md) (Testing) — the phone measurements and the build that makes them
+- [`cross-deployment-transport.md`](../architecture/open-problems/cross-deployment-transport.md) — piece size and the content key layout, open until Unit 3
 
 ## Migration note
 
-- Follow-up 1 → `backend.md` has it under Deferred, with why deleting
+- Follow-up 1 → the area docs themselves, and the architecture README's
+  Follow-ups list.
+- Follow-up 2 → the choices become a decision record, which also closes
+  the two items `cross-deployment-transport.md` holds open. The encoder
+  question becomes a spike. The plan's Unit 3 gains the four missing
+  pieces once its scope is confirmed.
+- Follow-up 3 → `backend.md` has it under Deferred, with why deleting
   was dropped; the design wants a plan entry in the Phase 3 plan.
-- Follow-up 2 → `backend.md` (Constraints and Deferred) has the facts
+- Follow-up 4 → `backend.md` (Constraints and Deferred) has the facts
   and the resize. The design part wants a plan entry, or a decision if
   the queue moves to its own table.
-- Follow-up 3 → both incidents and their fixes are in `backend.md` and
+- Follow-up 5 → both incidents and their fixes are in `backend.md` and
   the CHANGELOG; the counts are a snapshot and go with the handoff.
-- Follow-up 4 → the spike record and Decision 0026 hold it; once the
+- Follow-up 6 → the spike record and Decision 0026 hold it; once the
   decision is accepted, the Phase 3 plan gets the build as a unit.
+- Follow-up 7 → nothing to migrate; each item goes when it is answered.
 - Critical context: the two iOS notes go when prebuild is run; the test
-  notes are already in code comments.
+  notes are already in code comments; the rented-phone notes go to
+  `client.md` (Testing) at the next phone run.
 - Then `git rm docs/handoffs/bluesky-bridge-handoff.md`, once the bridge
-  has run cleanly for a few days and the sign-up step is done or
-  rescheduled.
+  has run cleanly for a few days, the sign-up step is done or
+  rescheduled, and follow-up 2 has its homes.
