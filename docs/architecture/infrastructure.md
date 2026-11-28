@@ -17,7 +17,7 @@ There is one environment, production. Every piece of it is deployed by hand from
 | AppView | Fly app `tortok-api`, region `lhr`; public as `appview.tortok.app` through Cloudflare's proxy | `backend/fly.toml`, `backend/Dockerfile` | `npm run deploy:backend` | [backend](backend.md#deployment-and-configuration) |
 | Postgres | Fly Postgres app `tortok-db`, `lhr`; reached only on Fly's private network | none in the repo | `fly` commands, by hand | [backend](backend.md#database) |
 | Tracker | Fly app `tortok-tracker`, `lhr` | `tracker/` | `fly deploy` from `tracker/` | [p2p-torrent](p2p-torrent.md#trackers-and-turn) |
-| TURN server | Fly app `tortok-turn`, `lhr` | `coturn/` | `fly deploy` from `coturn/` | [p2p-torrent](p2p-torrent.md#trackers-and-turn) |
+| TURN server | Fly app `tortok-turn`, `lhr`, switched off: it has no machines | `coturn/` | `fly deploy` from `coturn/` | [p2p-torrent](p2p-torrent.md#trackers-and-turn) |
 | Content origin | Cloudflare R2 bucket, served at `content.tortok.net` | none in the repo | `npm run upload:test-clips` puts the test clips in it | [p2p-torrent](p2p-torrent.md#content-origin-and-webseed) |
 | The `tortok.app` site | Cloudflare Pages project `tortok-web` | `web/public/` | `npm run deploy:web` | [auth-signup](auth-signup.md#the-tortokapp-site) |
 
@@ -26,7 +26,7 @@ There is one environment, production. Every piece of it is deployed by hand from
 - `tortok-api` has one machine, `shared-cpu-1x` with 512 MB, always on.
 - `tortok-db` has one machine, 512 MB with a 3 GB volume, running `flyio/postgres-flex:17.2`. Fly offers an update to 17.7.
 - `tortok-tracker` has two 256 MB machines, one started and one stopped. `fly.toml` stops idle machines and keeps one running.
-- `tortok-turn` has two 256 MB machines, both started, and no IP address of any kind. `tortok-turn.fly.dev` doesn't resolve, so nothing outside Fly can reach it.
+- `tortok-turn` has no machines. It was scaled to zero on 2026-11-28: it had two machines running and no IP address of any kind, so nothing outside Fly could reach it, and the app didn't use it. The app and its `TURN_SECRET` remain, so `fly deploy` from `coturn/` brings it back. It would also need an IP address, which it never had.
 
 **Cloudflare** holds two zones. `tortok.app` has the site at its apex and `appview.tortok.app` as a proxied name for the Fly app, with a cache rule for `/blob/*`. `tortok.net` has `content.tortok.net` on the R2 bucket. None of this is in the repo: the DNS records, the Pages custom domain, the cache rule, the SSL mode, the bucket's domain and its CORS rule were all set in the dashboard or through the API. [backend](backend.md#deployment-and-configuration) records the AppView's settings and why Bot Fight Mode stays off.
 
@@ -115,7 +115,7 @@ The docs' own tools are `docs/scripts/doctool.py` and `docs/scripts/render-diagr
 - **The database's disk.** `fly ssh console -a tortok-db -C "df -m /data"` shows the volume, and `fly checks list -a tortok-db` its health checks. Fly Postgres turns read-only at 90% full ([backend](backend.md#constraints)).
 - **Reading the database** from the AppView's machine is described in [backend](backend.md#deployment-and-configuration).
 
-Only the AppView is watched. Nothing checks the tracker beyond Fly's own `/stats` check, and nothing checks that the TURN server can be reached.
+Only the AppView is watched. Nothing checks the tracker beyond Fly's own `/stats` check.
 
 ## Constraints
 
@@ -132,7 +132,7 @@ Only the AppView is watched. Nothing checks the tracker beyond Fly's own `/stats
 |---|---|
 | AppView and Postgres on Fly, with blue-green deploys | `backend/fly.toml`, `backend/Dockerfile`, `scripts/deploy-backend.sh` |
 | Tracker on Fly | `tracker/` |
-| TURN server on Fly, running and unreachable | `coturn/` |
+| TURN server: the image and its Fly config, with the app scaled to zero | `coturn/` |
 | Content origin on R2 | `scripts/upload-test-clips.mjs` |
 | The `tortok.app` site on Cloudflare Pages | `web/public/`, `scripts/deploy-web.sh` |
 | CI on every pull request; end-to-end tests on both platforms | `.github/workflows/ci.yml`, `.github/workflows/e2e.yml` |
@@ -145,7 +145,7 @@ Only the AppView is watched. Nothing checks the tracker beyond Fly's own `/stats
 |---|---|---|
 | Staging, and promoting the image it passed | Production is the only environment and every deploy is a fresh build. Decision 0016 requires staging before public release. | [Environments plan](../plans/environments-staging-production-and-their-checks.md), WS3 |
 | Deploys from CI | Nothing deploys on merge. | The same, WS3 |
-| A reachable TURN server | `tortok-turn` has no IP address, `fly.toml` opens none of the relay ports, and the app doesn't use it. Two machines run for nothing. | [p2p-torrent](p2p-torrent.md#trackers-and-turn); none yet |
+| A working TURN relay | `tortok-turn` is switched off. To relay it would need machines, an IP address, its relay ports opened in `fly.toml`, and an app that asks for credentials and passes them to WebTorrent. | [p2p-torrent](p2p-torrent.md#trackers-and-turn); none yet |
 | A second tracker region | Decision 0008 puts the tracker in two regions. Both machines are in `lhr`. | None yet |
 | Deploy scripts and CI for the tracker, the TURN server and the site | Each is deployed by hand with no check before or after. | None yet |
 | Leftover secrets | `JWT_SECRET` and `INSTANCE_NAME` on `tortok-api` are read by nothing. | None yet |

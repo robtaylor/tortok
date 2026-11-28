@@ -151,7 +151,7 @@ A backend started this way reads the real network: it subscribes to Bluesky's Je
 
 `GET /turn/credentials` issues coturn time-limited credentials. The username is `<expiry>:tortok` with a 24-hour TTL, and the credential is the base64 HMAC-SHA1 of the username keyed by `TURN_SECRET`. It returns STUN and TURN entries for `tortok-turn.fly.dev:3478`, a host name fixed in `index.ts`, and the `ttl` in seconds. With `TURN_SECRET` unset it returns the STUN entry only.
 
-Nothing uses what it returns. The app never calls the route, and the smoke check is its only caller. `tortok-turn.fly.dev` also has no address (checked 2026-11-28). The TURN server itself is covered in [p2p-torrent](p2p-torrent.md#trackers-and-turn).
+Nothing uses what it returns. The app never calls the route, and the smoke check is its only caller. The TURN app it names has also been switched off since 2026-11-28. The TURN server itself is covered in [p2p-torrent](p2p-torrent.md#trackers-and-turn).
 
 ## Deployment and configuration
 
@@ -204,7 +204,7 @@ This section covers the AppView. [Infrastructure](infrastructure.md) maps everyt
 | Production's bridge switch against `fly.toml` | The smoke check passes `bridge: off`. A bridge switched off on the machine by hand (`fly machine update --env`), as on 2026-11-20, stays off unnoticed until the next deploy resets it from `fly.toml`. | None yet |
 | Smoke check: native posts in production | The check takes its torrent items from the feed's 50 newest, and bridged posts arrive at about two a minute, so the five native test clips are never among them: on 2026-11-28 all 50 were bridged. The `.torrent`, webseed and piece checks then run on nothing and the run passes. The deploy's own check has the same blind spot. Not built: checking named posts through `GET /videos/:id`, as the perf build pins them. | None yet |
 | Smoke check: a stranger's record | Any account can publish a valid native record with no `torrentBlob`, or with a webseed that is dead. If one is among the 50 newest, the contract check or the piece check fails the run. | None yet |
-| TURN credentials nobody uses | `/turn/credentials` and the smoke check's test of it stand, while the app never asks and the server has no address. | [p2p-torrent](p2p-torrent.md#trackers-and-turn) |
+| TURN credentials nobody uses | `/turn/credentials` and the smoke check's test of it stand, while the app never asks and the server is switched off. | [p2p-torrent](p2p-torrent.md#trackers-and-turn) |
 | A fresh clone's `backend/.env` | `.env.example` sets `DATABASE_URL=` and `TRACKER_URLS=` empty, and says empty is fine; both throw at import. | None yet |
 | Own PDS | No PDS is run; users log in against their existing PDS. | [`open-problems/own-pds.md`](open-problems/own-pds.md) |
 | Social graph | No follows or likes; they will reuse Bluesky's Lexicons. | Later phase |

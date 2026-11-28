@@ -14,7 +14,7 @@ tortok is three things it builds and a network it joins.
 
 - **The app** (`tortok/`) signs a user in against their own PDS, reads a feed from an AppView, and plays it. A native post plays as a torrent, with pieces from the content origin and from other viewers. A post bridged from Bluesky plays Bluesky's own HLS stream.
 - **The AppView** (`backend/`) is an index, not a store. It reads every repo's commits from Jetstream, keeps the video posts in Postgres, and serves them as a read-only feed. It holds no accounts and no video.
-- **The delivery pieces** are a content origin on R2, a tracker, and a TURN server the app doesn't use yet.
+- **The delivery pieces** are a content origin on R2 and a tracker. A TURN server is built and switched off: the app doesn't use one yet.
 - **The atproto network** holds everything a user owns: their identity, their records and their blobs, on a PDS tortok doesn't run.
 
 A post's video bytes are in none of the atproto parts. A record names a torrent, and the bytes come from the content origin and from peers.
