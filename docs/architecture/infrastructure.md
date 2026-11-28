@@ -145,7 +145,7 @@ Only the AppView is watched. Nothing checks the tracker beyond Fly's own `/stats
 |---|---|---|
 | Staging, and promoting the image it passed | Production is the only environment and every deploy is a fresh build. Decision 0016 requires staging before public release. | [Environments plan](../plans/environments-staging-production-and-their-checks.md), WS3 |
 | Deploys from CI | Nothing deploys on merge. | The same, WS3 |
-| A working TURN relay | `tortok-turn` is switched off. To relay it would need machines, an IP address, its relay ports opened in `fly.toml`, and an app that asks for credentials and passes them to WebTorrent. | [p2p-torrent](p2p-torrent.md#trackers-and-turn); none yet |
+| What the TURN relay left behind | tortok runs no relay ([Decision 0027](decisions/0027-tortok-runs-no-turn-relay.md)). The `coturn/` directory, the empty Fly app `tortok-turn` and its secret, and `TURN_SECRET` on `tortok-api` serve nothing. Removing them goes with removing the AppView's credentials route and the smoke check's test of it. | [p2p-torrent](p2p-torrent.md#trackers-and-turn); none yet |
 | A second tracker region | Decision 0008 puts the tracker in two regions. Both machines are in `lhr`. | None yet |
 | Deploy scripts and CI for the tracker, the TURN server and the site | Each is deployed by hand with no check before or after. | None yet |
 | Leftover secrets | `JWT_SECRET` and `INSTANCE_NAME` on `tortok-api` are read by nothing. | None yet |
@@ -157,4 +157,5 @@ Only the AppView is watched. Nothing checks the tracker beyond Fly's own `/stats
 - [Decision 0008 — Seeder, storage, and CDN infrastructure](decisions/0008-seeder-storage-cdn.md) — R2 as the origin, tortok's own tracker and TURN server on Fly.
 - [Decision 0016 — Testing strategy](decisions/0016-testing-strategy-where-each-kind-of-test-lives.md) — two environments, one read-only smoke check, direct production deploys until public release.
 - [Decision 0021 — End-to-end tests run on GitHub-hosted runners](decisions/0021-e2e-on-hosted-runners.md) — the throwaway stack each end-to-end job starts.
+- [Decision 0027 — tortok runs no TURN relay](decisions/0027-tortok-runs-no-turn-relay.md) — why `tortok-turn` has no machines.
 - [Decision 0005 — Backend stays Node + TypeScript; evolves into an AppView](decisions/0005-backend-node-appview.md) — the one backend process this infrastructure serves.

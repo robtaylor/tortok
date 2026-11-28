@@ -80,7 +80,7 @@ tortok runs no relay, no PLC directory and no PDS. It depends on these, each beh
 | Bluesky's AppView, `public.api.bsky.app` | The bridge's engagement, labels and profiles | `BRIDGE_APPVIEW_URL` |
 | Bluesky's video service, `video.bsky.app` | Bridged posts' playlists and thumbnails | `BRIDGE_VIDEO_BASE` |
 | Bluesky's CDN | Bridged authors' avatars, at the URL Bluesky's AppView gives | none |
-| Google's and Twilio's public STUN servers | WebRTC between viewers: the peer library's defaults ([p2p-torrent](p2p-torrent.md#trackers-and-turn)) | none |
+| Google's and Twilio's public STUN servers | WebRTC between viewers: the peer library's defaults, until the app names its own ([p2p-torrent](p2p-torrent.md#trackers-and-turn)) | none |
 
 Sign-in also depends on `tortok.app`, which tortok runs: a PDS fetches the OAuth client metadata from it at every sign-in ([auth-signup](auth-signup.md#sign-in)).
 
