@@ -64,6 +64,7 @@ Write all three in the same present tense and a reader can't tell *why we did it
 | [0024](0024-the-bridge-keeps-only-the-posts-it-still-re-reads.md) | The bridge keeps only the posts it still re-reads | Accepted |
 | [0025](0025-the-feed-leaves-out-a-bridged-post-whose-check-is-overdue.md) | The feed leaves out a bridged post whose check is overdue | Accepted |
 | [0026](0026-the-sign-in-screen-offers-to-create-a-bluesky-account.md) | The sign-in screen offers to create a Bluesky account | Proposed |
+| [0027](0027-tortok-runs-no-turn-relay.md) | tortok runs no TURN relay | Accepted (partial) |
 
 Forward-looking items that are **not yet decisions** — unresolved design problems, deferred decisions, and explicit out-of-scope — live in [`../open-problems/`](../open-problems/README.md), a tortok-specific extension to the stock discipline (each entry carries a phase-gated `Must resolve by` header). `uv run docs/scripts/doctool.py lint` checks this table against the decision files.
 

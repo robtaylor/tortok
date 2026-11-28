@@ -151,7 +151,7 @@ A backend started this way reads the real network: it subscribes to Bluesky's Je
 
 `GET /turn/credentials` issues coturn time-limited credentials. The username is `<expiry>:tortok` with a 24-hour TTL, and the credential is the base64 HMAC-SHA1 of the username keyed by `TURN_SECRET`. It returns STUN and TURN entries for `tortok-turn.fly.dev:3478`, a host name fixed in `index.ts`, and the `ttl` in seconds. With `TURN_SECRET` unset it returns the STUN entry only.
 
-Nothing uses what it returns. The app never calls the route, and the smoke check is its only caller. The TURN app it names has also been switched off since 2026-11-28. The TURN server itself is covered in [p2p-torrent](p2p-torrent.md#trackers-and-turn).
+Nothing uses what it returns. The app never calls the route, and the smoke check is its only caller. The TURN app it names has also been switched off since 2026-11-28, and tortok runs no relay ([Decision 0027](decisions/0027-tortok-runs-no-turn-relay.md)). The TURN server itself is covered in [p2p-torrent](p2p-torrent.md#trackers-and-turn).
 
 ## Deployment and configuration
 

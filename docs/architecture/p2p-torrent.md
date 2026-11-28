@@ -172,16 +172,22 @@ it names. Nothing in the app restricts either.
 WebTorrent client with no options, so WebRTC gets the peer library's default
 ICE servers: Google's and Twilio's public STUN, and no TURN
 (`@thaunknown/simple-peer`). tortok has no account or agreement with either;
-they are the library's choice, and an upgrade could change them. Two phones that both sit behind NATs STUN can't
-open have no relay to fall back on.
+they are the library's choice, and an upgrade could change them. The app is
+to name its own, with Cloudflare's in them
+([Decision 0027](decisions/0027-tortok-runs-no-turn-relay.md), item 3), and
+doesn't yet. Two phones that both sit behind NATs STUN can't open have no
+relay to fall back on: each plays from the webseed, and they exchange no
+pieces.
 
-**The TURN server is switched off, and nothing used it.** `coturn/` is a coturn image
+**tortok runs no TURN relay**
+([Decision 0027](decisions/0027-tortok-runs-no-turn-relay.md)). The one it
+built is switched off, and nothing ever used it. `coturn/` is a coturn image
 whose `entrypoint.sh` writes its config from the environment: port 3478,
 time-limited credentials checked against a shared `TURN_SECRET`, realm
 `tortok.video`, relay ports 49152 to 49200, no TCP relay, and private address
 ranges refused as peers. The AppView issues matching credentials at
 `GET /turn/credentials` ([backend](backend.md#turn-credentials)). Three
-things stand between that and a working relay:
+things stood between that and a working relay:
 
 - The app never fetches the credentials and gives WebTorrent no ICE servers.
 - The Fly app `tortok-turn` has no machines. It was scaled to zero on
@@ -249,8 +255,12 @@ where and how they run. Where each stands:
   HTTP; the web bridge is a stub), refcounted torrent manager,
   Hermes polyfills, client seeding policy with battery/network gating, R2
   webseeds, and the own tracker. Two-simulator P2P offload measured at 89–91% in the Phase 2 spike.
+- **Decided and not built:** the app naming its own STUN servers (Decision
+  0027, item 3). It uses the peer library's defaults.
 - **Built and switched off:** the coturn TURN server. The AppView still
-  issues credentials for it, which the app doesn't ask for
+  issues credentials for it, which the app doesn't ask for. Decision 0027
+  leaves `coturn/`, the empty Fly app and the credentials route in place;
+  removing them is not yet planned
   ([Trackers and TURN](#trackers-and-turn)).
 - **Decided and not built:** the client's check of a `.torrent` against the
   record's `infoHash` (Decision 0020, item 2). The app adds whatever the blob
@@ -294,3 +304,4 @@ where and how they run. Where each stands:
 - [Decision 0015](decisions/0015-tier3-p2p-testing-lambdatest.md) — tier-3 real-device P2P testing on LambdaTest/TestMu.
 - [Decision 0016](decisions/0016-testing-strategy-where-each-kind-of-test-lives.md) — testing strategy: tier 1 as the primary regression gate, integration tests for new backend code, no legacy-backend backfill.
 - [Decision 0021](decisions/0021-e2e-on-hosted-runners.md) — tier 1's Detox suite runs on GitHub-hosted simulators and emulators, not self-hosted ones.
+- [Decision 0027](decisions/0027-tortok-runs-no-turn-relay.md) — no TURN relay; Cloudflare's if one is needed; the app names its own STUN servers.

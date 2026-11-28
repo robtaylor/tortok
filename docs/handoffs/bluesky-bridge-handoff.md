@@ -392,14 +392,14 @@ Found on 2026-11-28 while checking the area docs against the code. Each
 is written down in the area doc named, under Constraints or Implementation
 status. None is fixed, and each wants a decision or a small pull request:
 
-- **The TURN server is switched off** (decided and done 2026-11-28:
-  `tortok-turn` scaled to zero). It had no IP address, its `fly.toml`
-  opens no relay ports, and the app never asks for credentials or gives
-  WebTorrent any ICE servers, so peers have Google's and Twilio's public
-  STUN and no relay. Left: `/turn/credentials` and the smoke check's test
-  of it still stand; and whether to name the STUN servers in the app's
-  own config, where today they are a library's defaults
-  (`p2p-torrent.md`, Trackers and TURN).
+- **tortok runs no TURN relay**
+  ([Decision 0027](../architecture/decisions/0027-tortok-runs-no-turn-relay.md),
+  2026-11-28): `tortok-turn` is scaled to zero, and Cloudflare's TURN is
+  the choice if a relay is ever needed. Left: the app is to name its own
+  STUN servers, Cloudflare's among them (item 3, a few lines and a test);
+  and `coturn/`, the empty Fly app, `TURN_SECRET` and `/turn/credentials`
+  with the smoke check's test of it serve nothing, and their removal
+  isn't decided (`p2p-torrent.md`, Trackers and TURN).
 - **The smoke check tests no native post in production.** It takes its
   items from the 50 newest, and all 50 are bridged, so the `.torrent`,
   webseed and piece checks run on nothing and pass (`backend.md`,

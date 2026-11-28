@@ -23,14 +23,14 @@ A post's video bytes are in none of the atproto parts. A record names a torrent,
 
 | Area | Reference | Covers | Decisions behind it |
 |---|---|---|---|
-| P2P & torrent engine | [p2p-torrent](p2p-torrent.md) | The torrent engine in the app, the content origin, the tracker and TURN server, seeding, device testing | 0001, 0008, 0009, 0014, 0015, 0016, 0018, 0020, 0021, 0022 |
+| P2P & torrent engine | [p2p-torrent](p2p-torrent.md) | The torrent engine in the app, the content origin, the tracker and TURN server, seeding, device testing | 0001, 0008, 0009, 0014, 0015, 0016, 0018, 0020, 0021, 0022, 0027 |
 | Federation (atproto) | [federation](federation.md) | Identity, the Lexicon, publishing, how the parts speak atproto, outside services | 0002, 0003, 0010, 0012, 0017, 0019, 0020, 0023, 0024, 0025 |
 | Client (Expo / React Native) | [client](client.md) | The app: build, screens, sign-in, feed and player, web, tests | 0004, 0007, 0009, 0010, 0016, 0017, 0019, 0021, 0022 |
 | Backend / AppView | [backend](backend.md) | The one backend process: routes, database, ingest, the Bluesky bridge, its deployment | 0005, 0006, 0007, 0017 |
 | Auth & signup | [auth-signup](auth-signup.md) | OAuth sign-in, sessions, the `tortok.app` site, what isn't gated | 0003, 0007, 0019, 0026 (proposed) |
 | Monetization | [monetization](monetization.md) | Nothing built; what is decided | 0011, 0012 |
 | Moderation | [moderation](moderation.md) | Labels, what keeps a bridged post out, what nothing moderates | 0013, 0023, 0024, 0025 |
-| Infrastructure & operations | [infrastructure](infrastructure.md) | What runs where, deploys, secrets, CI, the local stacks, the scripts, watching production | 0005, 0008, 0016, 0021 |
+| Infrastructure & operations | [infrastructure](infrastructure.md) | What runs where, deploys, secrets, CI, the local stacks, the scripts, watching production | 0005, 0008, 0016, 0021, 0027 |
 
 Decision 0006 (migration from the Swift prototype) is mostly project history rather than an area of the live system; its phasing lives in the phases table in [`CLAUDE.md`](../../CLAUDE.md) and the [plans](../plans/), and [backend](backend.md) links it for the legacy-backend retirement it schedules.
 
