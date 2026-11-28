@@ -54,4 +54,15 @@ describe('Feed', () => {
     await expect(element(by.id('activeVideoBlueskyBadge'))).toBeVisible();
     await waitForActiveVideo('playing');
   });
+
+  // A bridged post that is next is loaded ahead, behind its poster, and one
+  // just left for the item before it keeps what it loaded.
+  it('leaves the bridged post and comes back to it, and it plays again', async () => {
+    await element(by.id('videoFeed')).swipe('down', 'fast', 0.8);
+    await waitFor(caption('Big Buck Bunny — finale')).toBeVisible().withTimeout(10000);
+    await waitForActiveVideo('playing');
+    await element(by.id('videoFeed')).swipe('up', 'fast', 0.8);
+    await waitFor(caption('A clip from Bluesky')).toBeVisible().withTimeout(10000);
+    await waitForActiveVideo('playing');
+  });
 });

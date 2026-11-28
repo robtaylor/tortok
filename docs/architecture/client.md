@@ -145,8 +145,8 @@ in the UI. When the load fails the screen says so and the log says why.
 
 Each `VideoItem` runs a small display state machine: `idle` (poster shown),
 `loading` (poster shown, player buffering), `playing`, `paused`, `error` (with
-a Retry button). Only the active item
-resolves a playback URL, through `usePlaybackUrl(video, isActive)`, which
+a Retry button). An item resolves a playback URL when it is wanted, through
+`usePlaybackUrl(video, wanted)`, which
 switches on the playback kind. A bridged post's is its HLS playlist, played
 as it is over plain HTTP with no P2P. A native post's comes from
 `useP2PUrl(playback)`, keyed by the magnet.
@@ -158,6 +158,20 @@ extra webseed, so web playback is plain HTTP with no P2P. Each item creates one
 `expo-video` player at mount and swaps sources with `replaceAsync`, avoiding a
 native player construction on every scroll. Players loop, unmuted; tapping the
 video toggles pause; leaving the item pauses it and returns it to `idle`.
+
+The active item is wanted, and so is a bridged post that is next. Its player
+is given the stream while the item before it plays, and loads it behind the
+poster with the display state still `idle`, so when it is swiped to it only
+has to play: it shows in about 0.1 s on a slow phone, against 1.2 to 1.4 s
+started cold. An item that is neither active nor next gives its source up
+(`replaceAsync(null)`), so at most two players hold one. Each item's changes
+of source run one at a time, in order. What this costs: the next bridged post
+is buffered whether or not it is watched, up to the player's 50 s; a bridged
+post gone back to from the one after resumes where it was left, while every
+other item restarts; and the first video after launch and any item gone back
+to still start cold. A native post that is next is not warmed in the player;
+its first bytes are read ahead instead (below). Web doesn't warm, because
+giving a player a source there also starts it.
 
 On Android a native post's source is given to the player with `useCaching`.
 The player buffers 50 s ahead and loops, and with no cache it fetched a 20 s
