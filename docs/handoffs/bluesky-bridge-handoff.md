@@ -40,8 +40,9 @@ Since then, on 2026-11-27 and 28:
 **Next session should pick up:**
 
 1. **The architecture docs** (follow-up 1): to be finished before Unit 3
-   goes further, decided 2026-11-28. The two stub area docs are written
-   in PR #72; two decisions are still Proposed.
+   goes further, decided 2026-11-28. Every area doc is written and was
+   checked against the code again that day, with diagrams; two decisions
+   are still Proposed. The check's findings in the code are follow-up 8.
 2. **Unit 3's groundwork** (follow-up 2): paused with seven choices put
    and none answered. Nothing is built.
 3. **The poller, where one failure still fails a whole batch**
@@ -115,6 +116,14 @@ moderation write-up found bear on Unit 3:
 It also found that the Phase 3 plan says `release-plan.md` tracks the
 default labeler subscriptions as a Beta criterion, and the release plan
 doesn't list it. Neither plan was changed.
+
+Done on 2026-11-28, in the pull request that follows #72: every area doc
+was checked against the code again, claim by claim, and corrected. A new
+area doc, [`infrastructure.md`](../architecture/infrastructure.md), maps
+what runs where, the deploys, secrets, CI, the local stacks and the
+scripts. Twelve diagrams in D2 are embedded in the area docs and indexed
+in the architecture README. What the check found in the code, and didn't
+fix, is follow-up 8.
 
 Left:
 
@@ -377,6 +386,49 @@ Each was raised and has no answer yet:
   say it is enabled per account.
 - Accepting Decision 0018 (follow-up 1), and the test posts (follow-up 2).
 
+### 8. What the docs check found in the code (none fixed, each small)
+
+Found on 2026-11-28 while checking the area docs against the code. Each
+is written down in the area doc named, under Constraints or Implementation
+status. None is fixed, and each wants a decision or a small pull request:
+
+- **The TURN server can't be reached and isn't used.** `tortok-turn` has
+  no IP address, its `fly.toml` opens no relay ports, and the app never
+  asks for credentials or gives WebTorrent any ICE servers, so peers have
+  Google's and Twilio's STUN and no relay. Two machines run. Wire it up,
+  or take it down (`p2p-torrent.md`, Trackers and TURN).
+- **The smoke check tests no native post in production.** It takes its
+  items from the 50 newest, and all 50 are bridged, so the `.torrent`,
+  webseed and piece checks run on nothing and pass (`backend.md`,
+  Deferred). Unit 3 will publish native posts into the same flood.
+- **The seeding gate is lost after a trip to the background.** A phone on
+  mobile data or low battery then holds a torrent for every video
+  watched. The byte budget also counts 2 MiB a second, so a phone holds
+  three test clips, not five. Read from the code, not reproduced; no test
+  covers `seedPolicy.ts` (`p2p-torrent.md`, Client seeding policy).
+- **A fresh clone's backend doesn't start.** `backend/.env.example` sets
+  `DATABASE_URL=` and `TRACKER_URLS=` empty, `init-dev-secrets.sh` copies
+  it, and both throw when set but empty. `tortok/.env.local.example` also
+  says `EXPO_PUBLIC_USE_P2P=0` gives a webseed-only mode; on a phone it
+  gives no playback (`backend.md`, Deferred; `client.md`, Build flags).
+- **A native record dated in the future sits at the top of the feed**,
+  and any atproto client can write one today (`backend.md`, Constraints;
+  `moderation.md`).
+- **The app doesn't check a `.torrent` against the record's `infoHash`**,
+  which Decision 0020 item 2 asks for (`p2p-torrent.md`, Implementation
+  status).
+- **Blobs can't be loaded as images from another web origin**, because
+  `helmet`'s default `Cross-Origin-Resource-Policy: same-origin` is on
+  them. It matters when the web build is hosted (`backend.md`,
+  Constraints).
+- **On web the torrent engine starts all the same**, through prefetch and
+  the seeding policy, and what it adds is never removed. Web sign-in also
+  looks unable to finish. Neither was watched in a browser (`client.md`,
+  Web; `auth-signup.md`, Deferred).
+- **Leftovers in production:** the secrets `JWT_SECRET` and
+  `INSTANCE_NAME` on `tortok-api`, which nothing reads, and a Postgres
+  image update Fly offers (`infrastructure.md`, Deferred).
+
 ## Critical context
 
 - **Rented phones** (TestMu AI, once LambdaTest). The account holds one
@@ -415,6 +467,7 @@ Each was raised and has no answer yet:
 
 - [`phase-3-atproto.md`](../plans/phase-3-atproto.md) — Unit 2.5 (the open note under step 22) and Unit 3
 - [`backend.md`](../architecture/backend.md) — the bridge as built, its tests, the public domain and the smoke check
+- [`infrastructure.md`](../architecture/infrastructure.md) — what runs where, and how to watch production
 - [`federation.md`](../architecture/federation.md), [`auth-signup.md`](../architecture/auth-signup.md) — written in full this session
 - [Decision 0023](../architecture/decisions/0023-bridged-bluesky-posts-what-the-v1-bridge-indexes.md), [Decision 0010](../architecture/decisions/0010-bluesky-video-bridge.md)
 - [The playback spike](../architecture/decisions/spikes/does-the-feed-start-quickly-and-play-smoothly-on-real-android-phones.md) and [`client.md`](../architecture/client.md) (Testing) — the phone measurements and the build that makes them
@@ -439,6 +492,8 @@ Each was raised and has no answer yet:
 - Follow-up 6 → the spike record and Decision 0026 hold it; once the
   decision is accepted, the Phase 3 plan gets the build as a unit.
 - Follow-up 7 → nothing to migrate; each item goes when it is answered.
+- Follow-up 8 → each finding is already in its area doc. An item goes
+  from this list when it is fixed or given a plan entry.
 - Critical context: the two iOS notes go when prebuild is run; the test
   notes are already in code comments; the rented-phone notes go to
   `client.md` (Testing) at the next phone run.
