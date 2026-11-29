@@ -1,0 +1,145 @@
+# A browsable copy of the docs for each pull request that changes them.
+# docs/scripts/build-book.py builds the site with mdBook, and
+# docs/scripts/publish-preview.sh puts it on the gh-pages branch under
+# pr-preview/pr-<number>/, which GitHub Pages serves. One comment on the pull
+# request carries the link. The preview is removed when the pull request
+# closes, or stops changing the docs.
+#
+# Serving the gh-pages branch is a repository setting made once by hand:
+# "The docs as a site" in docs/architecture/infrastructure.md.
+#
+# This runs on every pull request so that it can also remove a preview; the
+# first step decides whether there is one to build. A pull request from a fork
+# gets none, because its token can't push.
+
+name: docs preview
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+concurrency:
+  group: docs-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write # to push the gh-pages branch
+  pull-requests: write # to comment on the pull request
+  pages: read # to read the site's address
+
+defaults:
+  run:
+    # Named, this is bash with pipefail; the default shell leaves it off.
+    shell: bash
+
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Does the pull request change the docs?
+        env:
+          ACTION: ${{ github.event.action }}
+        run: |
+          mode=remove
+          if [[ "$ACTION" != closed ]]; then
+            # A file moved out of docs/ is listed under its new name, with the old one beside it.
+            changed="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --paginate \
+              --jq '.[] | .filename, (.previous_filename // empty)')"
+            if grep -qE '^(docs/|book\.toml$|\.github/workflows/docs-preview\.yml$)' <<<"$changed"; then
+              mode=deploy
+            fi
+          fi
+          echo "MODE=$mode" >> "$GITHUB_ENV"
+      - name: Install mdBook
+        if: env.MODE == 'deploy'
+        env:
+          MDBOOK_VERSION: 0.5.4
+          MDBOOK_SHA256: 3f28de05dafca9d0f2eab99c662116b0e37b89b1d96a08f8f430b9eeae958cd7
+        # The release server now and then answers with an error, so the
+        # download is tried again. The checksum covers whatever arrives.
+        run: |
+          curl --proto '=https' --tlsv1.2 -LsSf --retry 3 --retry-all-errors -o "$RUNNER_TEMP/mdbook.tar.gz" \
+            "https://github.com/rust-lang/mdBook/releases/download/v${MDBOOK_VERSION}/mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
+          echo "$MDBOOK_SHA256  $RUNNER_TEMP/mdbook.tar.gz" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$RUNNER_TEMP/mdbook.tar.gz" -C "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - uses: astral-sh/setup-uv@v6
+        if: env.MODE == 'deploy'
+      - name: Build the site
+        if: env.MODE == 'deploy'
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          # mdBook takes the title from here over book.toml's. Nothing in the
+          # build names the commit, so a push that changes no docs builds the
+          # same site again and publishes nothing.
+          MDBOOK_BOOK__TITLE: tortok (pull request ${{ github.event.pull_request.number }})
+        run: uv run docs/scripts/build-book.py --ref "$HEAD_REF"
+      - name: Publish the preview, or remove it
+        env:
+          # A commit needs an author, and a runner has none configured.
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          # This pull request's removal gets one run, and that run can fail or
+          # never start. So every run also takes away whatever previews the
+          # most recently closed pull requests still have.
+          PREVIEW_CLOSED="$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=closed&sort=updated&direction=desc&per_page=100" \
+            --jq '[.[].number] | join(" ")')"
+          export PREVIEW_CLOSED
+          if [[ "$MODE" == deploy ]]; then
+            bash docs/scripts/publish-preview.sh deploy "$PR" .book/html
+          else
+            bash docs/scripts/publish-preview.sh remove "$PR"
+          fi
+      - name: Say so on the pull request
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          marker='<!-- docs-preview -->'
+          comments="$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" --paginate \
+            --jq ".[] | select(.body | startswith(\"$marker\")) | .id")"
+          comment="${comments%%$'\n'*}"
+          if [[ "$MODE" == deploy ]]; then
+            if ! site="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)"; then
+              echo "::error::GitHub Pages isn't serving this repository's gh-pages branch; docs/architecture/infrastructure.md says how to turn it on"
+              exit 1
+            fi
+            url="${site%/}/pr-preview/pr-$PR/"
+            if [[ -z "$comment" ]]; then
+              # The first preview: its address answers 404 until Pages has
+              # served the push, a minute or so. A later one replaces a page
+              # that is already there, so nothing waits for it.
+              served=no
+              for attempt in $(seq 60); do
+                if curl -fsS --max-time 10 -o /dev/null "$url?$attempt" 2>/dev/null; then
+                  served=yes
+                  break
+                fi
+                sleep 5
+              done
+              if [[ "$served" == no ]]; then
+                echo "::error::the preview is on the gh-pages branch, but GitHub Pages wasn't serving $url after five minutes"
+                exit 1
+              fi
+            fi
+            body="$(printf '%s\n**Docs preview:** %s\n\nIt shows the docs as of %s, a minute or so after each push, and is removed when the pull request closes.' \
+              "$marker" "$url" "${HEAD_SHA:0:7}")"
+          elif [[ -n "$comment" ]]; then
+            body="$(printf '%s\n**Docs preview:** removed. The pull request closed, or no longer changes the docs.' "$marker")"
+          else
+            exit 0
+          fi
+          if [[ -n "$comment" ]]; then
+            gh api --silent -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment" -f body="$body"
+          else
+            gh api --silent "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="$body"
+          fi

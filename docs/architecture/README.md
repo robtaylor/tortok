@@ -82,6 +82,10 @@ Each rendered file ends with a stamp, a hash of the source it was rendered from,
 | `e2e-stack` | The stack the end-to-end tests run against | [infrastructure](infrastructure.md#local-stacks) |
 | `decision-map` | Which decision records revise which | [decisions](decisions/README.md#how-the-records-relate) |
 
+## The docs as a site
+
+`uv run docs/scripts/build-book.py` builds these docs as a site with a sidebar and search. Every pull request that changes the docs gets that site published as a preview, linked from a comment on the pull request. [Infrastructure](infrastructure.md#the-docs-as-a-site) says how both work.
+
 ## Follow-ups
 
 Open doc-maintenance threads from the [claude-project-discipline](https://robtaylor.github.io/claude-project-discipline/) adoption (PR #1):

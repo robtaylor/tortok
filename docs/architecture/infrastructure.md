@@ -6,7 +6,7 @@ This doc maps what tortok runs and where: production, the stacks used for develo
 
 ## Production
 
-There is one environment, production. Every piece of it is deployed by hand from a developer's checkout, and no workflow deploys anything.
+There is one environment, production. Every piece of it is deployed by hand from a developer's checkout, and no workflow deploys any of it.
 
 ![Production: a developer's checkout and GitHub Actions on the left, Cloudflare in the middle, Fly.io on the right](diagrams/deployment.svg)
 
@@ -49,12 +49,37 @@ The secret names are as `fly secrets list` gave them on 2026-11-28. The three `.
 
 | Workflow | Runs | What it does | Detail |
 |---|---|---|---|
-| `ci.yml` | Every pull request and every push to `main` | Four jobs. `backend`: typecheck and Jest against a Postgres 17 service. `client`: typecheck and Jest. `scripts`: the tests of the smoke check and the playback report. `docs`: the doc linter, and a check that every diagram is rendered from its current source | [backend](backend.md#constraints), [client](client.md#testing) |
+| `ci.yml` | Every pull request and every push to `main` | Four jobs. `backend`: typecheck and Jest against a Postgres 17 service. `client`: typecheck and Jest. `scripts`: the tests of the smoke check, the playback report and the preview publisher. `docs`: the doc linter, and a check that every diagram is rendered from its current source | [backend](backend.md#constraints), [client](client.md#testing) |
 | `e2e.yml` | Pull requests and pushes to `main` that change the app, the backend, the test stack or its scripts; on demand | The Detox suite on an iOS simulator (`macos-26`) and an Android emulator (`ubuntu-latest` with KVM), each against its own [end-to-end stack](#local-stacks). A third job prunes `main`'s Gradle caches | [client](client.md#testing) |
 | `smoke.yml` | Every 15 minutes; on demand | The read-only smoke check of production, and the check that production isn't behind `main`. Opens one issue for a failure and closes it after four passes | [backend](backend.md#deployment-and-configuration) |
 | `perf-apk.yml` | On demand | Builds the perf APK and keeps it for 14 days | [client](client.md#testing) |
+| `docs-preview.yml` | Every pull request, and again when it closes | Builds the docs as a site and publishes it as a preview when the pull request changes the docs. Removes the preview otherwise | [The docs as a site](#the-docs-as-a-site) |
 
-Nothing in CI builds or tests `tracker/`, `web/` or the app's web build. A pull request that changes only docs runs `ci.yml` alone.
+Nothing in CI builds or tests `tracker/`, `web/` or the app's web build. A pull request that changes only docs runs `ci.yml` and `docs-preview.yml`.
+
+## The docs as a site
+
+`uv run docs/scripts/build-book.py` builds the docs as a site with [mdBook](https://rust-lang.github.io/mdBook/), which has to be installed. The site is `docs/` and three root files, `README.md`, `CLAUDE.md` and `CHANGELOG.md`, laid out as they are in the repo, with a sidebar made from the directory tree. The templates that `doctool.py new` copies are left out. The script writes the source mdBook reads to `.book/src` and the site to `.book/html`. `book.toml` names both, and both are gitignored.
+
+The markdown is written to be read on GitHub, and two things make it work as a site unchanged:
+
+- **`book.toml` turns mdBook's default preprocessors off.** With them, mdBook renders a `README.md` as `index.html` and leaves every link to one pointing at `README.html`. Without them a `README.md` is `README.html`, and the links hold as written.
+- **The script gives a link that leaves the site somewhere to go.** A link to a directory goes to that directory's `README.md` when the site has it. Any other link to something the site doesn't hold, such as `LICENSE` or a script, goes to that file on GitHub. It finds links with `doctool.py`'s own functions, so the site and the linter read a link the same way.
+
+After the build the script checks that every page was rendered and that every relative link in the site leads to a file. Either failing fails the build.
+
+**Previews.** `docs-preview.yml` builds the site for each pull request that changes `docs/`, `book.toml` or the workflow, and `docs/scripts/publish-preview.sh` puts it on the `gh-pages` branch under `pr-preview/pr-<number>/`. GitHub Pages serves that branch, so a preview's address is `https://robtaylor.github.io/tortok/pr-preview/pr-<number>/`. One comment on the pull request carries the link, and the header of every page names the pull request. The preview is removed when the pull request closes, and when a later push leaves it changing no docs.
+
+- **Only previews are published.** Nothing builds a site from `main`, and the root of the Pages site is empty.
+- **A preview is built from the pull request merged into its base**, as every `pull_request` workflow's checkout is. Its links out to GitHub go to the pull request's branch.
+- **A push that changes no docs publishes nothing.** The build is the same, byte for byte, so the branch is left alone and Pages builds nothing. Pages serves a push that does change them a minute or so later.
+- **The `gh-pages` branch is one commit.** Each publish replaces the branch, so it holds the open previews and no history. When two pull requests publish at once, the push that lost is refused, and its run tries again on the newer branch.
+- **Every run also removes the previews of closed pull requests**, the hundred most recently updated. A preview whose own removal failed, or never ran, goes with the next pull request's run.
+- **A pull request from a fork gets no preview**, because its token can't push.
+- **Serving the branch is a setting on the repository, not a file in it.** It was made on 2026-11-29, once the branch existed: `gh api -X POST repos/robtaylor/tortok/pages -f 'source[branch]=gh-pages' -f 'source[path]=/'`. Without it a preview's run fails saying so.
+- **The workflow names the mdBook release it downloads, and that file's checksum.** Moving to a newer mdBook means changing both.
+
+`docs/scripts/publish-preview.test.mjs` tests the publishing against a bare repository in a temporary directory, with the colliding pushes among its cases. `npm run test:scripts` runs it, in CI's `scripts` job.
 
 ## Local stacks
 
@@ -101,7 +126,7 @@ Everything under `scripts/`, and the two generators in `test-content/`. The `npm
 | `test-content/make-test-clips.sh` | | Cuts the five 20-second portrait clips from Big Buck Bunny |
 | `test-content/make-hls-fixture.sh` | | Makes the HLS stream that stands in for a bridged Bluesky video |
 
-The docs' own tools are `docs/scripts/doctool.py` and `docs/scripts/render-diagrams.sh` ([README](README.md#diagrams)).
+The docs' own tools are in `docs/scripts/`: `doctool.py` and `render-diagrams.sh` ([README](README.md#diagrams)), and `build-book.py`, `publish-preview.sh` and its tests ([The docs as a site](#the-docs-as-a-site)).
 
 ## Watching production
 
@@ -133,6 +158,7 @@ Only the AppView is watched. Nothing checks the tracker beyond Fly's own `/stats
 | CI on every pull request; end-to-end tests on both platforms | `.github/workflows/ci.yml`, `.github/workflows/e2e.yml` |
 | The scheduled smoke check of production | `.github/workflows/smoke.yml`, `scripts/smoke.mjs` |
 | Development and end-to-end stacks | `scripts/dev-up.sh`, `scripts/e2e-up.sh`, `test-network/`, `test-content/` |
+| A preview of the docs for each pull request that changes them | `.github/workflows/docs-preview.yml`, `docs/scripts/build-book.py`, `docs/scripts/publish-preview.sh`, `book.toml`; `docs/scripts/publish-preview.test.mjs` |
 
 **Deferred:**
 
@@ -145,6 +171,7 @@ Only the AppView is watched. Nothing checks the tracker beyond Fly's own `/stats
 | Deploy scripts and CI for the tracker and the site | Each is deployed by hand with no check before or after. | None yet |
 | Leftover secrets | `TURN_SECRET`, `JWT_SECRET` and `INSTANCE_NAME` on `tortok-api` are read by nothing. | None yet |
 | The database's image | `tortok-db` runs `postgres-flex` 17.2 and Fly offers 17.7. | None yet |
+| A site of `main`'s docs | Only pull requests' docs are published. | None yet |
 | A self-hosting guide | Decision 0017's item 5 asks for one, and Decision 0008's L4 for a seeder image others can run. Neither exists. | [federation](federation.md#implementation-status) |
 
 ## Decisions behind this

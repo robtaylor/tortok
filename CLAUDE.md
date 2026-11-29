@@ -66,6 +66,12 @@ diagram that wasn't rendered again. To understand a
 flow, read the `.d2` source, which is plain text. The index of diagrams is in
 `docs/architecture/README.md`.
 
+**Previews.** A pull request that changes the docs gets them published as a
+browsable site, linked from a comment on the pull request. `uv run
+docs/scripts/build-book.py` builds the same site locally (it needs `mdbook`)
+and fails on a link the site can't follow. How it works is in
+`docs/architecture/infrastructure.md`, under "The docs as a site".
+
 ## Where things go
 
 | If you're about to write… | It belongs in… |

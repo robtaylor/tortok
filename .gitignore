@@ -8,4 +8,6 @@ node_modules/
 .claude/
 .tldr/
 .tldrignore
+.book/
+__pycache__/
 .xcodebuildmcp/

@@ -128,6 +128,8 @@ lists each area of the system with its current-state reference and the
 decisions behind it. Questions not yet decided live in
 [`docs/architecture/open-problems/`](docs/architecture/open-problems/README.md),
 such as how to count views that can be trusted without tracking viewers.
+`uv run docs/scripts/build-book.py` builds the docs as a site to browse, if
+`mdbook` is installed.
 
 ## Licence
 
