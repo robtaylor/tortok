@@ -1,6 +1,6 @@
 # Decision 0010: Bridge Bluesky video posts into the tortok feed (inbound federation)
 
-**Current architecture:** [Federation](../federation.md)
+**Current architecture:** [Federation](../federation.md#bluesky-bridge); how it is built is in [backend](../backend.md#bluesky-bridge)
 
 **Status:** Accepted (partial) (2026-04-17). Opt-out (item 5) and labelers (item 6) for v1 revised by [Decision 0023](0023-bridged-bluesky-posts-what-the-v1-bridge-indexes.md) (2026-11-13).
 

@@ -2,7 +2,7 @@
 
 **Status:** Accepted (partial) (2026-11-10). Revises where tier 1 of [Decision 0014](0014-device-testing-strategy.md) runs, and [Decision 0016](0016-testing-strategy-where-each-kind-of-test-lives.md)'s commitment 3 (self-hosted Android emulators) and commitment 6 (e2e login through atproto OAuth). Detox runs on both platforms in CI; the two-emulator P2P offload check of tier 1 is not built yet.
 
-**Current architecture:** [Client](../client.md).
+**Current architecture:** [Client](../client.md#testing); the stack the tests run against is in [infrastructure](../infrastructure.md#local-stacks).
 
 **TL;DR.** In the context of end-to-end tests for the Expo app, facing no CI at all, a test account limited to about 10 logins a day, and a Detox suite that couldn't sign in, we chose to run Detox on GitHub-hosted runners (an iOS simulator on macOS, an Android emulator on Linux) against a throwaway local stack that includes its own atproto PDS, signing in with an app password through a form compiled only into e2e builds, to get both platforms tested on every pull request at no cost, accepting that the real OAuth sign-in isn't covered and the runners' network isn't ours.
 

@@ -2,7 +2,7 @@
 
 **Status:** Accepted (partial) (2026-11-09). Revises the PDS and firehose-source parts of [Decision 0005](0005-backend-node-appview.md).
 
-**Current architecture:** [Backend](../backend.md).
+**Current architecture:** [Backend](../backend.md#database). What isn't built is listed under Implementation status in [backend](../backend.md#implementation-status), [federation](../federation.md#implementation-status) and [infrastructure](../infrastructure.md#implementation-status).
 
 **TL;DR.** In the context of moving tortok onto AT Protocol, where users' records live in their own repos, facing a backend whose Postgres is still the only copy of accounts, videos and likes, we chose to make the AppView's Postgres a derived index that anyone can rebuild and anyone can run, with a short named list of data only one operator holds. Clients choose their AppView at runtime. This keeps federation real (no tortok server is the source of truth) at the cost of building AppView selection into the client and keeping a separate backup for the small amount of data that can't be rebuilt.
 

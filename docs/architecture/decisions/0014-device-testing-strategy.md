@@ -1,6 +1,6 @@
 # Decision 0014: Device testing strategy — self-hosted emulators for CI, real devices for video/P2P
 
-**Current architecture:** [P2P & torrent engine](../p2p-torrent.md)
+**Current architecture:** [P2P & torrent engine](../p2p-torrent.md#device-testing)
 
 **Status:** Accepted (partial) (2026-07-01). Tier-3 vendor choice revised by [Decision 0015](0015-tier3-p2p-testing-lambdatest.md) (2026-11-04); where tier 1 runs revised by [Decision 0021](0021-e2e-on-hosted-runners.md) (2026-11-10).
 

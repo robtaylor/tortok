@@ -77,7 +77,7 @@ tortok has none of its own. Signup spam is the PDS's to stop ([Decision 0007](de
 | Web cookie auth | On web the sign-in state sits in browser storage, not a cookie. | [Phase 3 plan](../plans/phase-3-atproto.md), Unit 7 |
 | A test of the real OAuth flow | No suite drives the auth browser. One per platform is planned, run nightly or by hand. | [Phase 3 plan](../plans/phase-3-atproto.md), decision 3 of Unit 2.5 |
 | A CI check on the client metadata | The copies are compared by hand. | None yet |
-| Rate limits | Decision 0019 item 3 keeps per-user rate limits at the AppView's ingest and endpoints. None exist. | None yet |
+| Rate limits | Decisions 0007 and 0019 (item 3) keep per-user rate limits at the AppView. None exist, at its ingest or at its endpoints. | None yet |
 | Age verification | Decision 0013's UK age gate isn't built. | [moderation](moderation.md) |
 | A way in without an account | The login screen has no sign-up action. A "Create a Bluesky account" button, which opens Bluesky's sign-up inside the OAuth flow, is proposed and not built. | [Decision 0026](decisions/0026-the-sign-in-screen-offers-to-create-a-bluesky-account.md) (Proposed) and its [spike](decisions/spikes/creating-a-bluesky-account-inside-the-sign-in-flow.md) |
 | tortok's own signup | tortok runs no PDS, so it can't create accounts. | [`open-problems/own-pds.md`](open-problems/own-pds.md) |

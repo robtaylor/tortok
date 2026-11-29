@@ -125,11 +125,34 @@ scripts. Twelve diagrams in D2 are embedded in the area docs and indexed
 in the architecture README. What the check found in the code, and didn't
 fix, is follow-up 8.
 
+Done after that, in a pull request of its own at the top of the stack: the
+rest of the docs tree was checked against the code. Four decisions went
+from Accepted to Accepted (partial), and Status lines gained links to the
+records that revise them. What is and isn't built stays in the area docs'
+Implementation status, which gained the rows it lacked. The open problems
+lost what later decisions and code had overtaken, the Phase 3 plan records
+Unit 3's unsettled scope and lists the work no unit holds, and the release
+plan carries Decision 0013's launch criteria. Decision 0018's body, still
+Proposed, was brought in line with the code so that it can be accepted as
+it stands.
+
 Left:
 
-- Decision 0018 is still Proposed, and the code follows it: one MP4 per
-  video on R2 as the webseed, and no seeder in `backend/src`. Accepting
-  it is the project owner's call, asked on 2026-11-28.
+- Decision 0018 is still Proposed, and the code follows all four of its
+  items: one MP4 per video on R2 as the webseed, no seeder in
+  `backend/src`, no seeder image. Accepting it is the project owner's
+  call, asked on 2026-11-28. On acceptance its status becomes plain
+  Accepted, and these follow: the index row, the Status lines of
+  Decisions 0008 and 0009, and the "(proposed)" markers in
+  `p2p-torrent.md` and the architecture README.
+- Three conflicts between docs that only a decision settles. Decision
+  0013 keeps sign-up invite-only until eight launch criteria hold, and
+  the release plan has no invite-only phase (`release-plan.md`, Beta
+  launch criteria). `view-counting.md` leans to clients reporting what
+  was watched, and `feed-ranking.md` to none of it leaving the device.
+  Decisions 0011 and 0012 put the payout Lexicon in Phase 3, and the
+  open problem and the area doc put it in Phase 4.
+- No plan exists for Phase 4, though area docs track rows to it.
 - Decision 0026 is Proposed and waits on follow-up 6.
 - The architecture README's remaining follow-up, proposing the
   open-problem kind upstream, isn't started.

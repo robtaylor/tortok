@@ -1,8 +1,8 @@
 # Open problem: View counting and creator monetization
 
 **Status:** Unresolved. Problem statement + six candidate approaches.
-**Must resolve by:** Phase 4 AppView cutover if the feed ranks on
-views. Under the external-monetization model decided in
+**Must resolve by:** Phase 4, if the feed ranks on views. (The AppView
+cutover that once marked this landed early, on 2026-11-13.) Under the external-monetization model decided in
 `monetization.md`, this is *the* signal TorTok provides to creators
 so they can sell external sponsorships — weak view counts don't mean
 weak monetization, they mean no monetization, because creators can't
@@ -10,7 +10,7 @@ sell deals on numbers nobody trusts. Treat this as load-bearing.
 **Blocks:** any feed ranking that uses views; any creator's ability
 to negotiate external sponsorships using our numbers; any federated
 pool→payout formula that distributes by view share.
-**Related decision records:** Decision 0002 (AT Protocol federation), Decision 0005 (AppView).
+**Related decision records:** Decision 0002 (AT Protocol federation), Decision 0005 (AppView), Decision 0003 and Decision 0019 (identity; no accounts or keys of tortok's own), Decision 0007 (spam prevention), Decision 0011 (monetization), Decision 0013 (moderation), Decision 0017 (the AppView's database is a rebuildable index).
 **Related open problems:** `monetization.md` (the central reason this
 problem is load-bearing); `signed-out-feed.md` (whether views can come
 from people who haven't signed in).
@@ -102,7 +102,8 @@ that's a view.
 **Cons.** Sybil risk is load-bearing and unsolved. This approach is
 unsafe until we have a credible Sybil-resistance answer, which
 probably means tying peer identity to the atproto DID + rotation key,
-which means custodial accounts (Decision 0003) weaken the property. Deferred.
+which means accounts whose keys their PDS holds, as on `bsky.social`,
+weaken the property. Deferred.
 
 ### 4. Blockchain settlement layer
 
@@ -270,7 +271,11 @@ together. It is not the first step:
 - **Now through Phase 4: approach 1.** Clients report through
   `sendInteractions` with a tortok `#interactionWatched` event. Counts stay
   private and serve ranking and creators' own dashboards. Shape the event
-  so a token field can be added without a new format.
+  so a token field can be added without a new format. None of this is
+  built, and [`feed-ranking.md`](feed-ranking.md), written three days
+  later, leans the other way: what a viewer watches stays on the device.
+  The two leanings conflict, and whichever record settles one must settle
+  the other.
 - **Before money depends on counts: an approach-6 spike.** It covers the
   verification-volume design above, a blind-signature library on Hermes
   and the web build, batched delayed spending on backgrounded phones, and
@@ -309,7 +314,8 @@ These weights are a starting point, not a decision.
    views from the publisher's own DID.
 5. **Sybil fleet.** One operator runs 10k cheap accounts. Approaches
    1, 2, and 3 all break here without account-creation friction; that
-   friction is Decision 0007's job.
+   friction is the account's PDS's to apply, not tortok's (Decision 0019,
+   item 3), which is why the defence above sits in issuance policy.
 
 ## Unresolved sub-questions
 

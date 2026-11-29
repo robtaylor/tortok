@@ -95,7 +95,8 @@ Substack/long-form essay, seed creators amplifying.
 
 ### Beta launch criteria (must be true before opening the link)
 
-- Decision 0010 inbound bridge live, with opt-out tested in CI
+- Decision 0010 inbound bridge live, with opt-out tested in CI. Met on
+  2026-11-13 (`backend/src/__tests__/bskyBridge.test.ts`).
 - Web client production-grade (not a stub) — primary share surface
 - Tracker and content origin load-tested at 10k concurrent peers on
   a single torrent
@@ -109,6 +110,28 @@ Substack/long-form essay, seed creators amplifying.
   question
 - Crash and error reporting wired (so we can iterate fast in
   Ramp)
+
+**From Decision 0013.** That record makes these the launch criteria for
+sign-up beyond the team, and other docs point here for them. None is met:
+
+- A classifier (NSFWJS, tier 1) in the upload pipeline.
+- Bluesky's default labelers subscribed by every tortok client. Decision
+  0023 revises this for bridged posts in v1: the bridge reads labels
+  through Bluesky's AppView and subscribes to no labeler.
+- A DMCA agent registered with the US Copyright Office.
+- A takedown endpoint, live and monitored.
+- A published content policy.
+- A UK age-verification provider integrated, with geo-gating live.
+- A deletion-propagation test passing: a record deleted on one PDS seen to
+  leave at least one other AppView within a set time.
+- A named senior manager for the Online Safety Act.
+
+Decision 0013 says sign-up stays invite-only until all eight hold. The
+Beta above has no invite-only phase, and tortok has no sign-up of its own
+to gate since Decision 0019: any atproto account signs in, and the AppView
+indexes any account's valid record. Which of the two stands, and what a
+gate would be, is not settled
+([moderation](../architecture/moderation.md#implementation-status)).
 
 ---
 
@@ -184,8 +207,8 @@ in the tortok feed. This is the cold-start solution — a new tortok
 user sees real content from real creators on day one without us
 having onboarded a single tortok-native creator.
 
-**Outbound (Phase 3 Unit 3 onwards):** tortok video posts embed
-natively in Bluesky timelines. Every shared tortok URL on Bluesky
+**Outbound (not built, and in no unit of the Phase 3 plan):** tortok
+video posts embed natively in Bluesky timelines. Every shared tortok URL on Bluesky
 becomes a recruitment surface. This is the reason the web client must
 be production-grade by the Beta launch: Bluesky embeds open in a web
 view first, app second.
@@ -194,10 +217,11 @@ Together these form the unified federation pitch: "same network,
 different lens." Without both, the pitch is asymmetric and feels
 parasitic in one direction.
 
-**Native upgrade funnel.** Bridged posts include a creator-facing
-"post natively to tortok" affordance. Until Phase 3 ships full
-native posting, this is a "notify when available" capture. Once
-Phase 3 ships, it's the conversion event.
+**Native upgrade funnel (not built).** Bridged posts are to include a
+creator-facing "post natively to tortok" affordance. Until Phase 3 ships
+full native posting, this is a "notify when available" capture. Once
+Phase 3 ships, it's the conversion event. Today a bridged post has only
+its "via Bluesky" badge.
 
 ### Track 4 — Catalyst readiness
 

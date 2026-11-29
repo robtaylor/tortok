@@ -12,13 +12,13 @@ Give tortok two backend environments, staging and production, a single smoke scr
 - Production on current code. Done 2026-11-04: `tortok-api` was redeployed from `backend/seeder-lifecycle` (PR #4) after running a 2026-04-12 image for seven months.
 - A Fly API token stored as a GitHub Actions secret (`FLY_API_TOKEN`) for WS3.
 
-## Where things stand (2026-11-04)
+## Where things stand (2026-11-28)
 
-- **Environments:** production only (`tortok-api`, `tortok-db`, `tortok-tracker`, `tortok-turn`); [`backend.md`](../architecture/backend.md) describes the deployment. No staging.
-- **CI:** `.github/workflows/ci.yml` runs the backend typecheck and tests and the doc linter on pull requests and pushes to `main`. Nothing deploys from CI; deploys are a manual `fly deploy` from a laptop.
-- **Checks:** none automated. The 2026-11-04 deploy was verified by hand (`/health`, feed shape, `/turn/credentials`, `/seeder/stats`, a graceful-shutdown restart).
-- **Content:** production's feed is exactly the five Big Buck Bunny test clips, owned by `testuser` and published by `scripts/seed-prod-test-content.mjs` (R2 under `test-content/`, own tracker, per-file webseed, `bbb-01` newest). Each was verified to download completely from the webseed alone. The April `testuser3` row, which had no webseed, was deleted; the Detox `feed`/`navigation` tests now expect the clips. The webseed-only spike ([`webseed-only-origin.md`](../architecture/decisions/spikes/webseed-only-origin.md)) gives the check WS2 runs.
-- **Content domain:** the bucket is served at `content.tortok.net` (added 2026-11-08). Production sets `CONTENT_ORIGIN_URL` in `backend/fly.toml`; staging needs its own value.
+- **Environments:** production only (`tortok-api`, `tortok-db`, `tortok-tracker`); [`infrastructure.md`](../architecture/infrastructure.md) maps it. No staging.
+- **CI:** `.github/workflows/ci.yml` runs the backend's typecheck and tests, the app's typecheck and unit tests, the script tests and the doc linter on pull requests and pushes to `main`, and `e2e.yml` runs the Detox suite on both platforms. Nothing deploys from CI; a deploy is `npm run deploy:backend`, by hand.
+- **Checks:** the smoke check runs after every deploy and every 15 minutes (WS2 and WS4, below).
+- **Content:** production's native content is the five Big Buck Bunny test clips, published as records from the dev account by `scripts/seed-fixtures.mjs` (R2 under `test-content/`, own tracker, per-file webseed). Each downloads completely from the webseed alone. The feed's newest items are bridged Bluesky posts, so the clips are far down it.
+- **Content domain:** the bucket is served at `content.tortok.net` (added 2026-11-08). The origin's address is in each record's magnet; the backend has no setting for it.
 - **R2 CORS:** the public bucket allows `GET`/`HEAD` from any origin with the `Range` header and exposes `Content-Range`, `Content-Length`, `Accept-Ranges` and `ETag` (set 2026-11-04 via the S3 API; preflight verified). Any origin is safe because the bucket is public and unauthenticated.
 
 ## Workstreams
@@ -40,7 +40,7 @@ Give tortok two backend environments, staging and production, a single smoke scr
 
 ### WS1b — Content and R2 for every environment
 
-**Status:** Production done 2026-11-04 (content published, CORS set); staging follows WS3.
+**Status:** Done 2026-11-04 (content published, CORS set). Staging needs nothing of its own.
 
 Content is `app.tortok.video.post` records in the test account's repo, published once by `scripts/seed-fixtures.mjs`, and every environment's AppView indexes the same records from Jetstream. Their webseeds are the clips on the production bucket, put there by `scripts/upload-test-clips.mjs`. Staging needs no content of its own.
 
@@ -76,7 +76,7 @@ One script, `scripts/smoke.mjs <base-url> [--expect-sha <sha>]`, that is read-on
 
 **Deliverables:**
 
-- `tortok-api-staging` (Fly, `lhr`) with its own small Postgres (`tortok-db-staging`), sharing `tortok-tracker` with production. Own `INSTANCE_DOMAIN`, and its own `JWT_SECRET` if staging exists before Unit 2.5C removes it.
+- `tortok-api-staging` (Fly, `lhr`) with its own small Postgres (`tortok-db-staging`), sharing `tortok-tracker` with production. Own `INSTANCE_DOMAIN`.
 - GitHub Actions: on push to `main`, build once, deploy to staging, run the WS2 smoke against staging.
 - Promotion to production redeploys **the same image** staging passed (`fly deploy --image registry.fly.io/tortok-api-staging@sha256:…` or a shared tag), never a rebuild, then runs the WS2 smoke against production with `--expect-sha`.
 - Write-path checks (login, publish a record) run against staging only, using the test account; sessions are reused because the account allows 10 logins/day.
@@ -88,7 +88,7 @@ One script, `scripts/smoke.mjs <base-url> [--expect-sha <sha>]`, that is read-on
 
 ### WS4 — Production monitoring and schema rehearsal
 
-**Status:** Scheduled smoke done 2026-11-11 (`.github/workflows/smoke.yml`, every 15 minutes; alerting is GitHub's failed-run email). It also fails when production is missing a backend commit that reached `main` over a day ago. Schema rehearsal not started. Required before public release.
+**Status:** Scheduled smoke done 2026-11-11 (`.github/workflows/smoke.yml`, every 15 minutes; alerting is GitHub's failed-run email and, since 2026-11-24, one issue for each incident). It also fails when production is missing a backend commit that reached `main` over a day ago. Schema rehearsal not started. Required before public release.
 
 **Deliverables:**
 
@@ -102,9 +102,9 @@ One script, `scripts/smoke.mjs <base-url> [--expect-sha <sha>]`, that is read-on
 
 ### WS5 — Tier 1 against staging
 
-**Status:** Not started; follows the tier-1 rig of [Decision 0014](../architecture/decisions/0014-device-testing-strategy.md).
+**Status:** Not started. Tier 1's Detox half runs today on GitHub-hosted runners against a throwaway local stack ([Decision 0021](../architecture/decisions/0021-e2e-on-hosted-runners.md)); what is left is a run pointed at staging.
 
-The self-hosted emulator gate runs the full app against **staging**, never production, after the WS2 smoke passes.
+The tier-1 gate runs the full app against **staging**, never production, after the WS2 smoke passes.
 
 **Exit criteria:**
 

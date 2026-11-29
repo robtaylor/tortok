@@ -2,8 +2,8 @@
 
 **Status:** Partly resolved. The Phase 3 requirement (how clients learn extra sources) is met by Decision 0022: each AppView lists extra webseeds and trackers per feed item. Mirrors vs seeders, the content key layout and piece size remain open.
 **Must resolve by:** Unit 3 of Phase 3 for the content key layout and piece size, because the first real records are published then and their magnets can't be changed afterwards. Phase 4 for choosing between seeders and mirrors.
-**Blocks:** publishing `app.tortok.video.post` records with production URLs (Phase 3); any third-party AppView serving tortok video reliably.
-**Related decision records:** Decision 0001 (WebTorrent end to end), Decision 0002 (AT Protocol), Decision 0008 (R2 origin and CDN), Decision 0010 (Bluesky bridge), Decision 0017 (the AppView's Postgres is a rebuildable index), Decision 0020 (torrent metadata as a PDS blob), Decision 0022 (clients learn extra sources from their AppView).
+**Blocks:** publishing real `app.tortok.video.post` records (Phase 3 Unit 3; the five test clips' records already carry production URLs and default 16 KB pieces); any third-party AppView serving tortok video reliably.
+**Related decision records:** Decision 0001 (WebTorrent end to end), Decision 0002 (AT Protocol), Decision 0008 (R2 origin and CDN), Decision 0010 (Bluesky bridge), Decision 0017 (the AppView's Postgres is a rebuildable index), Decision 0020 (torrent metadata as a PDS blob), Decision 0022 (clients learn extra sources from their AppView); also Decision 0009 (client seeding policy), Decision 0013 (moderation, for volunteer seeders), Decision 0018 (proposed: one MP4 per video, no origin seeder) and Decision 0027 (no TURN relay; it points here for posts with no usable webseed).
 **Related open problems:** `own-pds.md`.
 
 ## The problem
@@ -53,15 +53,14 @@ Cons: a volunteer re-hosting arbitrary video is exposed to whatever it contains.
 ## Constraints that apply whichever approach wins
 
 - **The content domain is permanent.** Production content is served from `content.tortok.net` (since 2026-11-08), the R2 bucket's custom domain behind Cloudflare's cache. It replaced the bucket's `r2.dev` URL, which Cloudflare rate-limits, doesn't cache, and describes as for development only. It is deliberately not on `tortok.app`, so that a blocklisting caused by uploaded content can't take down the app, API, OAuth or the Lexicon domain. All three tortok domains auto-renew at Gandi. A lapsed content domain would break every old post, and whoever registered it next would control those URLs.
-- **Key real content by infohash,** e.g. `/v/<infohash>/<file>`, so a mirror can copy the bucket path for path. The test clips use `test-content/<name>.mp4`.
+- **A key layout a mirror can copy path for path.** Keying real content by infohash, e.g. `/v/<infohash>/<file>`, is the leading candidate; the layout itself is still open (see the header). The test clips use `test-content/<name>.mp4`.
 - **No retention or deletion policy exists.** R2 storage grows without limit, and deleting a post's record doesn't delete its R2 objects. See also the deferred "R2 reliability and backup strategy" item in [`README.md`](README.md).
 - **Piece size is a webseed cost.** create-torrent's default gives 16 KB pieces for 3 MB clips, about 180 HTTP requests per clip, and request latency dominates webseed speed. Larger pieces cut that, but changing piece size changes the infohash, so it should be settled before real records are published.
 
 ## Spikes this needs
 
 - WebRTC seeder on Fly (UDP, ICE) — only if candidate 2 is chosen.
-- Runtime source discovery in the client: does WebTorrent accept webseeds and trackers added after `add()`, on both the Hermes and browser builds?
 
 ## What would resolve it
 
-A decision record that sets how clients learn extra sources (AppView-supplied, record-published, or both) and which of mirrors and seeders tortok runs at launch. The record also sets the content key layout and piece size for real uploads.
+A decision record that says which of mirrors and seeders tortok runs at launch, and sets the content key layout and piece size for real uploads. How clients learn extra sources is already settled (Decision 0022). Decision 0018, if accepted, answers the first part for v1: no origin peer and no community seeder.

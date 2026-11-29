@@ -25,8 +25,8 @@ leaves loses their followers. tortok aims to change that default.
   [Decision 0003](docs/architecture/decisions/0003-identity-dids.md))
 - **No one controls the index.** tortok's server is an AppView, an index
   built from the public record stream that anyone can rebuild. Anyone can run
-  their own AppView with their own moderation and ranking, and the app is
-  meant to let users choose which one they use.
+  their own AppView with their own moderation and ranking, and the app lets
+  a user point it at another one.
   ([Decision 0017](docs/architecture/decisions/0017-appview-postgres-is-a-rebuildable-index.md))
 - **Video gets cheaper as the audience grows.** On phones, a viewer seeds the
   videos it has just watched to other viewers over WebTorrent. It does this
@@ -41,9 +41,9 @@ leaves loses their followers. tortok aims to change that default.
   creators they choose. tortok takes no cut and holds no permanent balance of
   creator earnings.
   ([Decision 0011](docs/architecture/decisions/0011-monetization-architecture.md))
-- **The feed won't be empty on day one.** Video posts from Bluesky will be
-  bridged into the feed, so a new user arrives to a living community rather
-  than a blank page.
+- **The feed isn't empty on day one.** Video posts from Bluesky are bridged
+  into the feed, so a new user arrives to a living community rather than a
+  blank page.
   ([Decision 0010](docs/architecture/decisions/0010-bluesky-video-bridge.md))
 
 ## How it fits together
@@ -70,7 +70,7 @@ as it runs today, with every service and who talks to whom.
 
 tortok is pre-release, in development Phase 3 (atproto integration).
 
-- **Working:** sign-in with atproto OAuth; the AppView, which indexes video
+- **Working:** sign-in with atproto OAuth, verified on iOS so far; the AppView, which indexes video
   post records from the network and serves the feed; WebTorrent playback,
   prefetch and seeding on iOS and Android; Bluesky's video posts bridged into
   the feed and played over HLS; and choosing another AppView in the app. Web
@@ -99,7 +99,15 @@ the current plan.
 
 ## Quickstart (local development)
 
-You need Node and a Postgres server on `localhost:5432`.
+You need Node 22 and a Postgres server on `localhost:5432`. Once, before the
+first run:
+
+```sh
+createdb tortok
+for d in backend test-content tortok; do (cd "$d" && npm install); done
+```
+
+Then:
 
 ```sh
 scripts/dev-up.sh        # backend :8080, tracker :8000, content server :8090
@@ -107,7 +115,10 @@ cd tortok && npm start   # Metro; then open iOS, Android or web
 scripts/dev-down.sh      # stop the background services
 ```
 
-`dev-up.sh` writes logs to `/tmp/tortok-dev/`. The Android emulator also needs
+`dev-up.sh` writes logs to `/tmp/tortok-dev/`, and reports a service as
+started before it has finished starting, so look there if the feed doesn't
+load. A local backend's feed is empty until it has an account to index
+([backend](docs/architecture/backend.md#local-development)). The Android emulator also needs
 `npm run adb:ports`, which `npm run android` runs for you.
 
 ## Docs

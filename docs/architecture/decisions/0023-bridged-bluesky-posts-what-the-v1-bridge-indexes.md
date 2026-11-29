@@ -2,7 +2,7 @@
 
 **Status:** Accepted (partial) (2026-11-13). Built, and on in production since that day. How item 4's check repeats, and what item 5's ages count from, revised by [Decision 0024](0024-the-bridge-keeps-only-the-posts-it-still-re-reads.md) (2026-11-13). Revises, for bridged posts in v1, [Decision 0010](0010-bluesky-video-bridge.md) items 5 (opt-out) and 6 (labelers), and [Decision 0013](0013-moderation-strategy.md) items 1, 4 and 11 (labels annotate; the default labeler set; NSFW visibility). Both stay Accepted for everything else.
 
-**Current architecture:** [Federation](../federation.md).
+**Current architecture:** [Federation](../federation.md#bluesky-bridge); the rule is in [moderation](../moderation.md#what-keeps-a-bridged-post-out) and how it is built in [backend](../backend.md#bluesky-bridge).
 
 **TL;DR.** In the context of the 2.5D bridge, facing Bluesky video where about a fifth to over a quarter of posts are NSFW and a client with no label preferences or age gate, we chose to drop NSFW-labelled and opted-out bridged posts at the AppView while storing every label we see in a general `labels` table, to keep bridged supply safe now without closing off per-user label filtering and other labelers later, accepting that dropped posts can't be shown even if a user later opts in.
 

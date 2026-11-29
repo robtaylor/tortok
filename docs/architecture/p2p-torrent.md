@@ -256,6 +256,12 @@ where and how they run. Where each stands:
   at all is part of the transport open problem.
   Of the three device-testing tiers, only tier 1's Detox half runs
   ([Device testing](#device-testing)).
+- **Decided and not in effect:** three layers of Decision 0008. Its L1 stores
+  each video as an HLS playlist and segments, and the origin holds one MP4
+  for each video. Its L2 is the seeder destroyed on 2026-11-04. Its L4, a
+  seeder image for others to run, was never written.
+  [Decision 0018](decisions/0018-content-origin-mp4-webseeds.md) (proposed)
+  would record all three.
 - **Open:** where bytes come from once several deployments serve the same
   posts (mirrors or seeders), the content key layout and piece size; see
   [`open-problems/cross-deployment-transport.md`](open-problems/cross-deployment-transport.md).

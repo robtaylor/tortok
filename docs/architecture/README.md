@@ -23,7 +23,7 @@ A post's video bytes are in none of the atproto parts. A record names a torrent,
 
 | Area | Reference | Covers | Decisions behind it |
 |---|---|---|---|
-| P2P & torrent engine | [p2p-torrent](p2p-torrent.md) | The torrent engine in the app, the content origin, the tracker, NAT traversal, seeding, device testing | 0001, 0008, 0009, 0014, 0015, 0016, 0018, 0020, 0021, 0022, 0027 |
+| P2P & torrent engine | [p2p-torrent](p2p-torrent.md) | The torrent engine in the app, the content origin, the tracker, NAT traversal, seeding, device testing | 0001, 0008, 0009, 0014, 0015, 0016, 0018 (proposed), 0020, 0021, 0022, 0027 |
 | Federation (atproto) | [federation](federation.md) | Identity, the Lexicon, publishing, how the parts speak atproto, outside services | 0002, 0003, 0010, 0012, 0017, 0019, 0020, 0023, 0024, 0025 |
 | Client (Expo / React Native) | [client](client.md) | The app: build, screens, sign-in, feed and player, web, tests | 0004, 0007, 0009, 0010, 0016, 0017, 0019, 0021, 0022 |
 | Backend / AppView | [backend](backend.md) | The one backend process: routes, database, ingest, the Bluesky bridge, its deployment | 0005, 0006, 0007, 0017 |
