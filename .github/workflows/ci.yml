@@ -94,3 +94,6 @@ jobs:
       # the SVG says what it was rendered from), and no SVG lacks a source.
       # This doesn't render, so it needs no d2.
       - run: bash docs/scripts/render-diagrams.sh --check
+      # Every page has its place in the docs site's sidebar, docs/nav.toml.
+      # This doesn't build the site, so it needs no mdbook.
+      - run: uv run docs/scripts/build-book.py --check

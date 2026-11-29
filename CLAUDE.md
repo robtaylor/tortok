@@ -21,7 +21,7 @@ tortok-specific extension (`open-problems/`).
 | **Handoff** | `docs/handoffs/<topic>-handoff.md` | Ephemeral; folded into the others, then deleted | *What's in flight right now?* |
 | **Open problem** *(tortok extension)* | `docs/architecture/open-problems/<name>.md` | Until the forcing phase decides it; then becomes a decision and is deleted | *What must we decide, by which phase?* |
 
-The load-bearing rule: **information has exactly one home, and the
+The rule the rest depends on: **information has exactly one home, and the
 handoff is the only doc that gets deleted.** Everything that survives a
 session migrates from the handoff into an area doc / decision / spike /
 plan / open-problem / `CHANGELOG.md` *before* the handoff is removed.
@@ -66,10 +66,21 @@ diagram that wasn't rendered again. To understand a
 flow, read the `.d2` source, which is plain text. The index of diagrams is in
 `docs/architecture/README.md`.
 
+**Writing.** Follow `docs/prose-style.md`. Open with the subject and why the
+page exists, say where things stand and not how they got there, and use
+plain words, explaining a specialist term where it first appears
+(`docs/glossary.md` has the longer explanations). An area doc opens with a
+short intro and an `## In short` list before the detail. Those bullets are
+claims about the code too, so they move when it does.
+
 **Previews.** A pull request that changes the docs gets them published as a
 browsable site, linked from a comment on the pull request. `uv run
 docs/scripts/build-book.py` builds the same site locally (it needs `mdbook`)
-and fails on a link the site can't follow. How it works is in
+and fails on a link the site can't follow. The site's sidebar is a reading
+order kept in `docs/nav.toml`. A new decision, spike, plan, open problem or
+handoff needs no entry there; a new page anywhere else does. `uv run
+docs/scripts/build-book.py --check` fails until it has one, needs no
+`mdbook`, and runs in CI beside the linter. How it works is in
 `docs/architecture/infrastructure.md`, under "The docs as a site".
 
 ## Where things go

@@ -15,15 +15,23 @@ creator payout destinations.
 **Decision 0011 (monetization architecture)**, Decision 0012 (sets the payout
 records' NSIDs), Decision 0013 (moderation, DMCA).
 
+This page is about how creators on tortok get paid, and what part tortok
+plays in it. The approach is decided: tortok serves no ads and takes no
+cut, creators earn mostly outside the app, and tortok will run one pool
+that fans pay into and split among the creators they choose (Decision
+0011). Still open are the record in which a creator says where to be
+paid, and which payment system, called the rail below, the pool uses.
+
 ## The philosophy (decided)
 
 *This section was written before Decision 0011 and holds for everything
 except the first-party pool. Decision 0011 commits tortok to operating
 that pool (item 2), names Stripe with USDC on Base as the leading rail
-(item 4), which brings creator onboarding and KYC with it, and makes the
-US-incorporation question a prerequisite (item 6). So "does not custody
-creator money" and "does not store payout PII" below are true today, when
-nothing is built, and stop being true of the pool if that rail is chosen.
+(item 4), which brings creator onboarding and KYC identity checks with
+it, and makes the US-incorporation question a prerequisite (item 6). So
+"does not custody creator money" and "does not store payout PII" below
+are true today, when nothing is built, and stop being true of the pool
+if that rail is chosen.
 What the decision keeps is that tortok takes no cut and doesn't profit
 from holding creators' money.*
 
@@ -34,7 +42,7 @@ videos, merch drops, direct deals, Substack paid subscriptions.
 TorTok's job is to make those external deals viable by providing
 *trustworthy engagement numbers* creators can show to sponsors.
 
-This choice is load-bearing. It means TorTok:
+The rest of the design follows from this choice. It means TorTok:
 
 - **Does not serve ads.** No ad network integration, no header
   bidding, no tracking pixels, no third-party cookies. Ad-supported
@@ -393,16 +401,19 @@ own pool" (Sub-problem B) is V2.
   built on approach 6 of [`view-counting.md`](view-counting.md). Like
   premium features, it doesn't tax creators and involves no custody of
   creator money (Decision 0011). Three conditions keep it from
-  undermining the design. The verifier stays open source and anyone can
-  run the same service against the public token logs; tortok sells the
-  hosted convenience (reports, vetted trust tiers, fraud analysis, an API
-  with an SLA), not exclusive access to truth. The token issuer is a
-  separate service with its own published keys, and funders can choose to
-  count only tokens from issuers other than tortok's, which answers the
-  conflict of interest in tortok counting and auditing itself. It runs on
-  `tortok.org` or `tortok.app`, never `tortok.net`, which is reserved for
-  user content (see
-  [`cross-deployment-transport.md`](cross-deployment-transport.md)).
+  undermining the design:
+  - The verifier stays open source and anyone can run the same service
+    against the public token logs; tortok sells the hosted convenience
+    (reports, vetted trust tiers, fraud analysis, an API with an SLA),
+    not exclusive access to truth.
+  - The token issuer is a separate service with its own published keys,
+    and funders can choose to count only tokens from issuers other than
+    tortok's, which answers the conflict of interest in tortok counting
+    and auditing itself.
+  - It runs on `tortok.org` or `tortok.app`, never `tortok.net`, which
+    is reserved for user content (see
+    [`cross-deployment-transport.md`](cross-deployment-transport.md)).
+
   Comparable businesses: Social Blade, CreatorIQ, Nielsen. Can't exist
   before approach 6, and only worth building once funders pay against view
   counts, after Decision 0011's payout prerequisites.

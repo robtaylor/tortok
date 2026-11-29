@@ -6,14 +6,20 @@ cutover that once marked this landed early, on 2026-11-13.) Under the external-m
 `monetization.md`, this is *the* signal TorTok provides to creators
 so they can sell external sponsorships — weak view counts don't mean
 weak monetization, they mean no monetization, because creators can't
-sell deals on numbers nobody trusts. Treat this as load-bearing.
+sell deals on numbers nobody trusts. Treat this as something creators' income depends on.
 **Blocks:** any feed ranking that uses views; any creator's ability
 to negotiate external sponsorships using our numbers; any federated
 pool→payout formula that distributes by view share.
 **Related decision records:** Decision 0002 (AT Protocol federation), Decision 0005 (AppView), Decision 0003 and Decision 0019 (identity; no accounts or keys of tortok's own), Decision 0007 (spam prevention), Decision 0011 (monetization), Decision 0013 (moderation), Decision 0017 (the AppView's database is a rebuildable index).
 **Related open problems:** `monetization.md` (the central reason this
-problem is load-bearing); `signed-out-feed.md` (whether views can come
+problem matters); `signed-out-feed.md` (whether views can come
 from people who haven't signed in).
+
+This page is about how tortok could count a video's views in a way
+creators and sponsors can trust. Nothing counts views today. It's open
+because much of a video travels between viewers' phones, where no server
+can count it, and because tortok doesn't want a record of what each
+person watches.
 
 ## The problem
 
@@ -21,9 +27,9 @@ In a P2P video platform, view data flows peer-to-peer — not through
 a server that can count them. A trustworthy view count has to satisfy
 several adversarial constraints simultaneously:
 
-- **Fraud resistance.** Fake views, botting, Sybil attacks. If views
-  are load-bearing for ranking or payment, the incentive to cheat is
-  proportional to the reward.
+- **Fraud resistance.** Fake views, botting, and Sybil attacks, where
+  one person poses as many accounts. If ranking or payment depends on
+  views, the incentive to cheat is proportional to the reward.
 - **Privacy.** We should not reveal what individual users watch.
   "User X viewed video Y at timestamp Z" is not data we want to hold,
   and definitely not data we want to federate.
@@ -99,7 +105,8 @@ that's a view.
 
 **Pros.** Fully decentralized. No trusted counter.
 
-**Cons.** Sybil risk is load-bearing and unsolved. This approach is
+**Cons.** Everything here depends on resisting Sybil attacks, and
+that's unsolved. This approach is
 unsafe until we have a credible Sybil-resistance answer, which
 probably means tying peer identity to the atproto DID + rotation key,
 which means accounts whose keys their PDS holds, as on `bsky.social`,
@@ -340,4 +347,4 @@ A decision record that:
 - Answers the five attack vectors above
 - Either enables feed ranking on views, enables creator payments, or
   explicitly states "views are display-only for now and we'll revisit
-  before they become load-bearing"
+  before anything depends on them"

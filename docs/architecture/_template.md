@@ -1,6 +1,8 @@
 # <Area name>
 
-*Reference: the current design as it stands in the code. The why lives in the decision records linked from each section; the not-yet-built work is under [Implementation status](#implementation-status). Present tense means "true today". If a claim here is stale, the code moved and this doc didn't.*
+One to three sentences in plain words: what this part of tortok is and what it's for. Explain a specialist term in a few words the first time it appears.
+
+*This page describes the code as it is today. The reasons are in the [decisions](#decisions-behind-this) at the end, what isn't built yet is under [Implementation status](#implementation-status), and terms such as PDS and AppView are in the [glossary](../glossary.md).*
 
 <!--
 Rules for this doc:
@@ -8,13 +10,18 @@ Rules for this doc:
 - No rationale ("we chose X because Y"): link to the decision instead.
 - No dead history ("previously this used Z"): that's git log and decisions/archive/.
 - Keep each section self-contained. Restate the subject rather than "as above".
+- Overview first: "In short" gives the picture and the sections give the detail. See docs/prose-style.md.
+- A new page goes in the table in docs/architecture/README.md and in docs/nav.toml, the site's sidebar.
 -->
 
-One paragraph: what this area does and where it sits in the system. Rationale for the overall shape: [Decision NNNN](decisions/NNNN-<name>.md).
+## In short
+
+- **<A fact a newcomer needs before the detail>.** One or two plain sentences, with a link to the section that has the detail ([Component or concept](#component-or-concept)).
+- **<Another>.** Four to eight of these. They are claims about the code too, so they move when it does.
 
 ## <Component or concept>
 
-What it does today. File references where they help (`src/<path>`). A decision link wherever a reader will ask "why?".
+Lead with the main point, then what it does today. File references where they help (`src/<path>`). A decision link wherever a reader will ask "why?".
 
 ## <Component or concept>
 

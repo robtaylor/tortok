@@ -6,8 +6,8 @@ tortok is a short-form video app for iOS, Android and the web. It is designed
 so that no company sits between creators and their audiences:
 
 - You sign in with the Bluesky (AT Protocol) account you already have.
-- Your posts live in your own repository on your PDS, not in a tortok
-  database.
+- Your posts live in your own repository on your PDS, the server that holds
+  your account, not in a tortok database.
 - Video plays peer to peer. Viewers help deliver it to the next viewer, so
   the app gets cheaper to run as it grows.
 
@@ -123,13 +123,23 @@ load. A local backend's feed is empty until it has an account to index
 
 ## Docs
 
-Start with [`docs/architecture/README.md`](docs/architecture/README.md). It
-lists each area of the system with its current-state reference and the
-decisions behind it. Questions not yet decided live in
-[`docs/architecture/open-problems/`](docs/architecture/open-problems/README.md),
-such as how to count views that can be trusted without tracking viewers.
+The docs read from an overview down to the detail:
+
+1. [How tortok works](docs/architecture/README.md) shows the whole system on
+   one page and follows one video through it.
+2. The [glossary](docs/glossary.md) explains the AT Protocol and BitTorrent
+   terms.
+3. Each part of the system has a page of its own, linked from the overview.
+   Each opens with a short summary before the detail.
+4. The [decisions](docs/architecture/decisions/README.md) say why it's built
+   this way. The
+   [open problems](docs/architecture/open-problems/README.md) say what isn't
+   decided yet, such as how to count views that can be trusted without
+   tracking viewers.
+
 `uv run docs/scripts/build-book.py` builds the docs as a site to browse, if
-`mdbook` is installed.
+`mdbook` is installed. A pull request that changes the docs gets a preview of
+that site.
 
 ## Licence
 

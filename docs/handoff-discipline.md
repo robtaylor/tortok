@@ -1,6 +1,6 @@
 # Handoff discipline
 
-Handoffs in this project are **ephemeral working memory**, not historical record. They exist to bridge a single session boundary — when one Claude session stops and another (or a human) picks up — and they are deleted once the work they describe is resolved.
+A handoff is a note that one working session leaves for the next, saying what's in flight and what to do first. In this project handoffs are **ephemeral working memory**, not historical record. Each one bridges a single session boundary, when one Claude session stops and another session or a person picks up, and it's deleted once the work it describes is resolved.
 
 This document defines what a handoff is, what it isn't, when to write one, and exactly what to do when one is resolved.
 
@@ -15,10 +15,10 @@ Decision rationale, technical context, and project state all have natural homes:
 
 When that content lives in a handoff instead, two things go wrong:
 
-1. **It's not where contributors look.** A new contributor reading `CLAUDE.md` → the [architecture map](architecture/README.md) → the decision records shouldn't have to dig through a stack of resolved handoff docs to find load-bearing decisions or the current state of a phase.
+1. **It's not where contributors look.** A new contributor reading `CLAUDE.md` → the [architecture map](architecture/README.md) → the decision records shouldn't have to dig through a stack of resolved handoff docs to find the decisions the work depends on or the current state of a phase.
 2. **It rots out of sync with reality.** Handoffs are point-in-time snapshots. A "STATUS: RESOLVED" banner doesn't help when the thing referenced has moved or changed; the canonical doc is what should hold the current truth.
 
-The discipline closes this gap by **forcing migration before deletion**. Every load-bearing piece of a handoff lands in its proper home (decision record / open-problem / plan / release-plan / code comment) before the handoff file is removed.
+The discipline closes this gap by **forcing migration before deletion**. Everything in a handoff that needs to outlive it lands in its proper home (decision record / open-problem / plan / release-plan / code comment) before the handoff file is removed.
 
 ## What a handoff IS
 
@@ -51,9 +51,9 @@ If the session ended at a clean stopping point (everything merged, all decisions
 
 ## Resolution: fold, then delete
 
-The two-location split is deliberate: handoffs *live* at `docs/handoffs/<topic>-handoff.md` while in flight; their *content* migrates into the persistent docs (`docs/architecture/decisions/`, `docs/architecture/open-problems/`, `docs/plans/`, `docs/plans/release-plan.md`, code comments) at resolution. The handoff file then gets removed; nothing about the work is lost because everything load-bearing has a permanent home elsewhere.
+The two-location split is deliberate: handoffs *live* at `docs/handoffs/<topic>-handoff.md` while in flight; their *content* migrates into the persistent docs (`docs/architecture/decisions/`, `docs/architecture/open-problems/`, `docs/plans/`, `docs/plans/release-plan.md`, code comments) at resolution. The handoff file then gets removed; nothing about the work is lost because everything that matters has a permanent home elsewhere.
 
-When a handoff's work is done — whether in the next session or several sessions later — every load-bearing piece of it must be migrated to its proper home **before the handoff file is deleted**:
+When a handoff's work is done, whether in the next session or several sessions later, everything in it that needs to outlive it must be migrated to its proper home **before the handoff file is deleted**:
 
 | If the handoff says... | It belongs in... |
 |---|---|
@@ -91,6 +91,6 @@ Start from [`docs/handoffs/_template.md`](handoffs/_template.md), or scaffold on
 
 ## Tooling
 
-The `create_handoff` and `resume_handoff` skills (from various Claude Code orchestration toolkits) generate and consume handoffs. They're optional — the discipline above is the load-bearing artifact. A handoff written by hand following this template is just as valid.
+The `create_handoff` and `resume_handoff` skills (from various Claude Code orchestration toolkits) generate and consume handoffs. They're optional — what matters is the discipline above. A handoff written by hand following this template is just as valid.
 
 If you use one of those skills, expect them to default to YAML format under `thoughts/shared/handoffs/` with database indexing. **That doesn't apply to this project.** Override it: produce markdown at `docs/handoffs/<topic>-handoff.md` and skip the database step. The skill activation is informational; the project's convention takes precedence.

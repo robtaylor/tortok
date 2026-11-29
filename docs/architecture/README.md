@@ -1,8 +1,8 @@
-# Architecture
+# How tortok works
 
-The current design of tortok, by area. Each area is a **reference** doc: what the code does today, present tense, no rationale and no dead history. The *why* behind each choice lives in the [decision records](decisions/README.md), linked from the section it explains. The *not-yet-built* work lives in each doc's Implementation status section and in [plans](../plans/). Questions we have deliberately **not** decided yet live in [open problems](open-problems/) — a tortok-specific extension to the stock discipline, with phase-gated `Must resolve by` headers.
+tortok is a short-form video app with no platform in the middle. Accounts and posts live on the AT Protocol network, the one Bluesky runs on, and viewers' phones pass video to each other. This page shows the whole system on one screen, follows one video through it, and then points to the page that covers each part in depth.
 
-If you're an agent or a new reader, start here: this page shows the whole system, then maps every area to its current-state doc and the decisions behind it.
+The terms that come from the AT Protocol and from BitTorrent, such as PDS, AppView and webseed, are in the [glossary](../glossary.md).
 
 ## The system
 
@@ -12,29 +12,43 @@ If you're an agent or a new reader, start here: this page shows the whole system
 
 tortok is three things it builds and a network it joins.
 
-- **The app** (`tortok/`) signs a user in against their own PDS, reads a feed from an AppView, and plays it. A native post plays as a torrent, with pieces from the content origin and from other viewers. A post bridged from Bluesky plays Bluesky's own HLS stream.
+- **The app** (`tortok/`) signs a user in against their own PDS, the server that holds their account. It reads a feed from an AppView and plays it. A native post plays as a torrent, with pieces from the content origin and from other viewers. A post bridged from Bluesky plays Bluesky's own HLS stream.
 - **The AppView** (`backend/`) is an index, not a store. It reads every repo's commits from Jetstream, keeps the video posts in Postgres, and serves them as a read-only feed. It holds no accounts and no video.
 - **The delivery pieces** are a content origin on R2 and a tracker. tortok runs no TURN relay.
 - **The atproto network** holds everything a user owns: their identity, their records and their blobs, on a PDS tortok doesn't run.
 
 A post's video bytes are in none of the atproto parts. A record names a torrent, and the bytes come from the content origin and from peers.
 
-## Areas
+## One video, start to finish
 
-| Area | Reference | Covers | Decisions behind it |
-|---|---|---|---|
-| P2P & torrent engine | [p2p-torrent](p2p-torrent.md) | The torrent engine in the app, the content origin, the tracker, NAT traversal, seeding, device testing | 0001, 0008, 0009, 0014, 0015, 0016, 0018 (proposed), 0020, 0021, 0022, 0027 |
-| Federation (atproto) | [federation](federation.md) | Identity, the Lexicon, publishing, how the parts speak atproto, outside services | 0002, 0003, 0010, 0012, 0017, 0019, 0020, 0023, 0024, 0025 |
-| Client (Expo / React Native) | [client](client.md) | The app: build, screens, sign-in, feed and player, web, tests | 0004, 0007, 0009, 0010, 0016, 0017, 0019, 0021, 0022 |
-| Backend / AppView | [backend](backend.md) | The one backend process: routes, database, ingest, the Bluesky bridge, its deployment | 0005, 0006, 0007, 0017 |
-| Auth & signup | [auth-signup](auth-signup.md) | OAuth sign-in, sessions, the `tortok.app` site, what isn't gated | 0003, 0007, 0019, 0026 (proposed) |
-| Monetization | [monetization](monetization.md) | Nothing built; what is decided | 0011, 0012 |
-| Moderation | [moderation](moderation.md) | Labels, what keeps a bridged post out, what nothing moderates | 0013, 0023, 0024, 0025 |
-| Infrastructure & operations | [infrastructure](infrastructure.md) | What runs where, deploys, secrets, CI, the local stacks, the scripts, watching production | 0005, 0008, 0016, 0021, 0027 |
+This is the path of a native post, a video posted to tortok itself. Each step links to the page with the detail, and [federation](federation.md) draws the whole path as one diagram.
 
-Decision 0006 (migration from the Swift prototype) is mostly project history rather than an area of the live system; its phasing lives in the phases table in [`CLAUDE.md`](../../CLAUDE.md) and the [plans](../plans/), and [backend](backend.md) links it for the legacy-backend retirement it schedules.
+1. **It's published.** The video file goes to the content origin, and a record describing it goes into the author's own repository on their PDS. The record carries a magnet link, which names the video's torrent. Today a script does this for the test clips, and the app can't publish yet ([federation](federation.md#publishing)).
+2. **The AppView hears of it.** The backend follows Jetstream, a stream of every new record on the network. It checks the record, stores a row for it in its index, and looks up the author ([backend](backend.md#atproto-ingest)).
+3. **The app asks for the feed.** It calls the AppView's public API and gets the newest posts, each with what the app needs to play it ([backend](backend.md#videos-and-feed), [client](client.md#api-client)).
+4. **The video plays.** On a phone the app loads the torrent. Pieces come over HTTP from the content origin and, when other viewers have them, from those viewers. Every piece is checked against its hash, so a bad source can slow a video down and can't change it ([p2p-torrent](p2p-torrent.md#torrent-engine)).
+5. **The viewer passes it on.** While the app is open, a phone on Wi-Fi with enough battery keeps the videos it has just watched for a while and sends pieces of them to other viewers ([p2p-torrent](p2p-torrent.md#client-seeding-policy)).
 
-Every area doc is written in full, with each claim checked against the code when it was written. All of them were checked against the code again on 2026-11-28. `monetization` is short because none of it is built. Copy `_template.md` to start a new area.
+A video posted to Bluesky takes a shorter path. The bridge in the backend picks out Bluesky's square and portrait video posts and puts the ones with enough likes, reposts or followers in the feed. The app plays them from Bluesky's own video service, and tortok doesn't copy them ([backend](backend.md#bluesky-bridge)).
+
+## Each part in depth
+
+Each of these pages opens with a short summary and then goes into detail. They're in a reading order: the network a post is published to, the app, the index, delivery, and then what surrounds them.
+
+| Page | What it covers | Decisions behind it |
+|---|---|---|
+| [Federation (atproto)](federation.md) | Identity, the Lexicon, publishing, how the parts speak atproto, outside services | 0002, 0003, 0010, 0012, 0017, 0019, 0020, 0023, 0024, 0025 |
+| [Client (Expo / React Native)](client.md) | The app: build, screens, sign-in, feed and player, web, tests | 0004, 0007, 0009, 0010, 0016, 0017, 0019, 0021, 0022 |
+| [Backend / AppView](backend.md) | The one backend process: routes, database, ingest, the Bluesky bridge, its deployment | 0005, 0006, 0007, 0017 |
+| [P2P & torrent engine](p2p-torrent.md) | The torrent engine in the app, the content origin, the tracker, NAT traversal, seeding, device testing | 0001, 0008, 0009, 0014, 0015, 0016, 0018 (proposed), 0020, 0021, 0022, 0027 |
+| [Auth & signup](auth-signup.md) | OAuth sign-in, sessions, the `tortok.app` site, what isn't gated | 0003, 0007, 0019, 0026 (proposed) |
+| [Moderation](moderation.md) | Labels, what keeps a bridged post out, what nothing moderates | 0013, 0023, 0024, 0025 |
+| [Monetization](monetization.md) | Nothing built; what is decided | 0011, 0012 |
+| [Infrastructure and operations](infrastructure.md) | What runs where, deploys, secrets, CI, the local stacks, the scripts, watching production | 0005, 0008, 0016, 0021, 0027 |
+
+Decision 0006, the migration from the Swift prototype, is project history more than an area of the live system. Its phasing is in the phases table in [`CLAUDE.md`](../../CLAUDE.md) and the [plans](../plans/), and [backend](backend.md) links it for the legacy-backend retirement it schedules.
+
+Every page is written in full, with each claim checked against the code when it was written. All of them were checked against the code again on 2026-11-28. `monetization` is short because none of it is built.
 
 ## Where a question is answered
 
@@ -50,6 +64,17 @@ Every area doc is written in full, with each claim checked against the code when
 | What sign-in does, step by step | [auth-signup](auth-signup.md#sign-in) |
 | What is deployed where, and how to deploy it | [infrastructure](infrastructure.md#production) |
 | What a pull request runs, and what the end-to-end tests run against | [infrastructure](infrastructure.md#ci) |
+
+## How the docs are organised
+
+Each kind of question has one kind of page, so that a reader knows where to look and a writer knows where to put things.
+
+- **What does the code do today?** The pages listed above. They're written in the present tense, and each ends with what is decided and not built yet.
+- **Why was it built this way?** The [decision records](decisions/README.md). Each records one choice, the alternatives and the reasons, as they stood when it was made. Each page above links the decisions behind it.
+- **What hasn't been decided?** The [open problems](open-problems/README.md). Each names the development phase that forces an answer.
+- **What comes next?** The [plans](../plans/). The current one is [Phase 3](../plans/phase-3-atproto.md), and the [release plan](../plans/release-plan.md) covers the road to a public release.
+
+[`CLAUDE.md`](../../CLAUDE.md) has the rules for where each kind of writing goes. To start a new area page, run `uv run docs/scripts/doctool.py new area "<title>"`, which copies `_template.md`, and add the page to this table and to [`docs/nav.toml`](../nav.toml), the site's sidebar.
 
 ## Diagrams
 
@@ -84,10 +109,4 @@ Each rendered file ends with a stamp, a hash of the source it was rendered from,
 
 ## The docs as a site
 
-`uv run docs/scripts/build-book.py` builds these docs as a site with a sidebar and search. Every pull request that changes the docs gets that site published as a preview, linked from a comment on the pull request. [Infrastructure](infrastructure.md#the-docs-as-a-site) says how both work.
-
-## Follow-ups
-
-Open doc-maintenance threads from the [claude-project-discipline](https://robtaylor.github.io/claude-project-discipline/) adoption (PR #1):
-
-1. **Propose the `open-problem` kind upstream** — tortok keeps [`open-problems/`](open-problems/README.md) as an extension because stock claude-project-discipline has no phase-gated "forced decision" kind. Pitch it upstream (first-class kind, or a documented stock way to express it). Tracked in [`open-problems/README.md`](open-problems/README.md).
+`uv run docs/scripts/build-book.py` builds these docs as a site with a sidebar and search. Every pull request that changes the docs gets that site published as a preview, linked from a comment on the pull request. The sidebar follows the reading order in [`docs/nav.toml`](../nav.toml). [Infrastructure](infrastructure.md#the-docs-as-a-site) says how all of it works.

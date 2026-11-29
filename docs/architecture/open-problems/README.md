@@ -1,55 +1,61 @@
-# Open problems — tortok extension
+# Open problems
 
-This directory is a **tortok-specific extension** to the stock Claude Project
-Discipline. The stock discipline has five kinds (architecture reference,
-decision, spike, plan, handoff) and no first-class home for *"a decision we have
-deliberately not made yet, forced by a known future phase."* tortok's
-phase-gated development (see the phases table in [`CLAUDE.md`](../../../CLAUDE.md))
-leans on exactly that, so we keep it.
+An open problem is a design question tortok has deliberately not answered
+yet. Each one sets out the candidate answers and names the development phase
+that will force a choice. This page lists them, along with smaller decisions
+that are deferred and what is out of scope for the first version.
 
-Each file here is a real design problem with candidate approaches and a
-**`Must resolve by:`** header naming the phase that forces the decision. When one
-resolves, it becomes a [decision record](../decisions/README.md) and the file is
-deleted (the decision is the permanent home; this file is scaffolding). This
-index also tracks deferred decisions and explicit out-of-scope items that are
-lighter than a full open-problem file.
+Each problem has a file of its own, with a **`Must resolve by:`** header
+naming the phase that forces the decision. The phases are in the table in
+[`CLAUDE.md`](../../../CLAUDE.md). When a problem is resolved it becomes a
+[decision record](../decisions/README.md) and its file is deleted: the
+decision is the permanent home, and the file was scaffolding.
 
-> **Upstream follow-up:** propose this "open problem" kind (or a documented stock
-> way to express a phase-gated forced decision) to `claude-project-discipline`.
+> **This kind of doc is a tortok extension.** The stock Claude Project
+> Discipline has five kinds (architecture reference, decision, spike, plan,
+> handoff) and no home for a decision that is deliberately not made yet and is
+> forced by a known future phase. tortok's phased development depends on
+> exactly that, so it keeps one. **Upstream follow-up:** propose this "open
+> problem" kind, or a documented stock way to express a phase-gated forced
+> decision, to `claude-project-discipline`.
 
 ## Unresolved design problems
 
-Each has a `Must resolve by:` header stating the phase that forces it.
-
-- **[`view-counting.md`](view-counting.md)** — resolve by Phase 4 AppView
-  cutover, or earlier if feed ranking uses view counts. Under the external
+- **[View counting](view-counting.md): how to count views a creator can
+  trust, without tracking viewers.** Resolve by the Phase 4 AppView cutover,
+  or earlier if feed ranking uses view counts. Under the external
   monetization model (see `monetization.md`) this becomes the single most
-  important signal tortok provides to creators. Load-bearing.
-- **[`monetization.md`](monetization.md)** — philosophy decided; architecture
-  direction set in Decision 0011 (interface-first, first-party pool committed,
-  Stripe+USDC-on-Base leading V1 rail candidate). Two prerequisites remain open
-  before V1 rail commitment: Apple App Store Guideline 3.1.1 written position,
-  and the tortok US-incorporation decision. Sub-problem A (payout-destination
-  Lexicon) is unblocked and resolves by Phase 4, independently of the rail.
-- **[`cross-deployment-transport.md`](cross-deployment-transport.md)** — partly
-  resolved: runtime sources come from the AppView (Decision 0022). Key layout
-  and piece size resolve by Phase 3 Unit 3, before real records fix their
-  magnets; mirrors vs seeders by Phase 4. Also covers the permanent content
-  domain and durability.
-- **[`signed-out-feed.md`](signed-out-feed.md)** — resolve by Phase 4 with
-  `view-counting.md`, before public release at the latest. Whether people can
-  watch the feed before signing in: easier onboarding and sign-in-free
-  production smoke tests, against views with no account behind them.
-- **[`feed-ranking.md`](feed-ranking.md)** — resolve by Ramp graduation; the
-  client already records its local signals (`tortok/lib/watchHistory.ts`). How a user's feed adapts
-  to them. Leaning: everything personal (behaviour and context modes) stays on
-  the device, which ranks moderated candidates from the AppView with an
-  explainable, shareable recipe in a small bounded language.
-- **[`own-pds.md`](own-pds.md)** — parked. v1 uses users' existing atproto
-  identities (typically `bsky.social`); no tortok PDS is in scope. Documents
-  what a stock PDS covers and what running one would still cost, the risks
-  taken on, and the triggers that would force a revisit (and a new decision
-  record).
+  important signal tortok provides to creators.
+- **[Monetization](monetization.md): how creators get paid.** The philosophy
+  is decided, and Decision 0011 sets the architecture's direction:
+  interface-first, a first-party pool committed, and Stripe+USDC-on-Base the
+  leading candidate for the V1 rail. Two prerequisites remain open before a
+  V1 rail is committed: Apple's written position on App Store Guideline
+  3.1.1, and the tortok US-incorporation decision. Sub-problem A, the
+  payout-destination Lexicon, is unblocked and resolves by Phase 4,
+  independently of the rail.
+- **[Transport across deployments](cross-deployment-transport.md): where
+  video bytes come from once several deployments serve the same posts.**
+  Partly resolved: runtime sources come from the AppView (Decision 0022). Key
+  layout and piece size resolve by Phase 3 Unit 3, before real records fix
+  their magnets, and mirrors versus seeders by Phase 4. It also covers the
+  permanent content domain and durability.
+- **[The signed-out feed](signed-out-feed.md): whether people can watch
+  before signing in.** Resolve by Phase 4 with `view-counting.md`, before
+  public release at the latest. It weighs easier onboarding and sign-in-free
+  production smoke tests against views with no account behind them.
+- **[Feed ranking](feed-ranking.md): how a user's feed adapts to them.**
+  Resolve by Ramp graduation, a stage of the
+  [release plan](../../plans/release-plan.md). The client already records its
+  local signals (`tortok/lib/watchHistory.ts`). The leaning: everything
+  personal, meaning behaviour and context modes, stays on the device, which
+  ranks moderated candidates from the AppView with an explainable, shareable
+  recipe in a small bounded language.
+- **[tortok's own PDS](own-pds.md): whether tortok should run one.** Parked.
+  v1 uses users' existing atproto identities, typically on `bsky.social`, and
+  no tortok PDS is in scope. The file documents what a stock PDS covers, what
+  running one would still cost, the risks taken on, and the triggers that
+  would force a revisit and a new decision record.
 
 ## Execution risks
 

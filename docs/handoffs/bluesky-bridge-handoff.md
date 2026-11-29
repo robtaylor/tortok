@@ -5,12 +5,19 @@
 **Branch:** `main`
 
 <!--
-Reminder: a handoff is ephemeral. At resolution, every load-bearing piece
-below migrates into a docs/architecture/ (area doc, decision, spike) or
+Reminder: a handoff is ephemeral. At resolution, everything below that
+needs to outlive this file migrates into a docs/architecture/ (area doc, decision, spike) or
 docs/plans/ home, and this file is then `git rm`'d in the same commit as the migration.
 
 See docs/handoff-discipline.md for the migration table.
 -->
+
+This is the working note for the thread that built the Bluesky bridge,
+the part of the backend that brings Bluesky's video posts into tortok's
+feed, and switched it on in production. That work is finished and
+deployed. The note stays open for what it left behind: the follow-ups
+below, starting with the architecture docs and then Unit 3, publishing
+from the app.
 
 ## Goal & next-up
 

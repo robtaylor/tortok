@@ -11,10 +11,15 @@ signed-out onboarding design.
 (sign-in with an existing PDS through OAuth).
 **Related open problems:** `view-counting.md`.
 
+This page is about whether someone can watch tortok's feed before they sign
+in. It's open because the answer shapes a new user's first screen, how
+production can be tested, and whose views can be counted.
+
 ## The problem
 
 Today the app shows the login screen until someone has signed in: the root
-layout redirects to `/(auth)/login` whenever there's no DID
+layout redirects to `/(auth)/login` whenever there's no DID, the account
+identifier the app learns at sign-in
 (`tortok/app/_layout.tsx`). The backend doesn't need a session to serve the
 feed: `GET /videos/feed` takes no auth at all
 (`backend/src/routes/videos.ts`).
