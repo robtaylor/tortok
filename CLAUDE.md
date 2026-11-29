@@ -192,7 +192,8 @@ one:
   replacement set the old one's Status to `Superseded by Decision NNNN`
   and `doctool.py archive` it; for a partial revision (one aspect), keep
   the old record Accepted and cross-link (as 0015 ↔ 0014 do). Never a
-  dated amendment.
+  dated amendment. Add the arrow to the decision map
+  (`docs/architecture/diagrams/decision-map.d2`).
 - **Open problem resolved** → write the decision record, then *delete*
   the `open-problems/<name>.md` file and update
   `open-problems/README.md`.

@@ -79,6 +79,7 @@ Rendering needs `d2` (`brew install d2`). `diagrams/_style.d2` holds the shared 
 | `oauth-sign-in` | Sign-in on a phone, as a sequence | [auth-signup](auth-signup.md#sign-in) |
 | `deployment` | What runs where in production, and how it is deployed | [infrastructure](infrastructure.md#production) |
 | `e2e-stack` | The stack the end-to-end tests run against | [infrastructure](infrastructure.md#local-stacks) |
+| `decision-map` | Which decision records revise which | [decisions](decisions/README.md#how-the-records-relate) |
 
 ## Follow-ups
 
