@@ -70,10 +70,18 @@ Write all three in the same present tense and a reader can't tell *why we did it
 
 Forward-looking items that are **not yet decisions** — unresolved design problems, deferred decisions, and explicit out-of-scope — live in [`../open-problems/`](../open-problems/README.md), a tortok-specific extension to the stock discipline (each entry carries a phase-gated `Must resolve by` header). `uv run docs/scripts/doctool.py lint` checks this table against the decision files.
 
+## How the records relate
+
+Many records revise part of an earlier one, and the earlier record's body is never rewritten, so its Status line is the only place that says so. Read a record together with whatever points at it.
+
+![Which decision records revise which, grouped by area](../diagrams/decision-map.svg)
+
+*An arrow runs from the later record to the one it revises or builds on. A dashed box is still Proposed. Source: [`../diagrams/decision-map.d2`](../diagrams/decision-map.d2).*
+
 ## Adding a new decision
 
 ```sh
 uv run docs/scripts/doctool.py new decision "Short title"
 ```
 
-That copies `0000-template.md` to the next free number and adds the index row. The four-digit number is a stable ID, cited as "Decision NNNN" from docs, code, and commits. Never reuse or renumber it, including after a record moves to `archive/`. Then add the `**Current architecture:**` link to the area doc this decision shapes, and a link back from that area doc's "Decisions behind this" section.
+That copies `0000-template.md` to the next free number and adds the index row. The four-digit number is a stable ID, cited as "Decision NNNN" from docs, code, and commits. Never reuse or renumber it, including after a record moves to `archive/`. Then add the `**Current architecture:**` link to the area doc this decision shapes, and a link back from that area doc's "Decisions behind this" section. If it revises another record, say so on both Status lines and add the arrow to the decision map (`../diagrams/decision-map.d2`, then `bash docs/scripts/render-diagrams.sh`).
