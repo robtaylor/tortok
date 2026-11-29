@@ -13,6 +13,12 @@ scope), Decision 0007 (signup UX), Decision 0017 (the AppView reads the network,
 not one PDS) and Decision 0026 (proposed: a button that creates a Bluesky
 account).
 
+This page is about whether tortok should run its own PDS, the server
+that holds a person's atproto account and the records they publish.
+Today it runs none: people sign in with the account they already have.
+The question is parked, and this page records what running a PDS would
+cost and what would bring the question back.
+
 ## The question
 
 TorTok's v1 architecture uses whichever PDS the user is already on
@@ -20,7 +26,8 @@ TorTok's v1 architecture uses whichever PDS the user is already on
 own Lexicon (`app.tortok.video.post`), run our own AppView, and will write
 records into the user's existing repo (Phase 3 Unit 3; today only
 `scripts/seed-fixtures.mjs` writes any). We run no
-PDS, we do not run signup ourselves, and we do not hold rotation keys.
+PDS, we do not run signup ourselves, and we do not hold rotation keys,
+the keys that control an account's identity.
 
 This decision is reversible. The question is: **under what conditions
 would the cost of running our own PDS become worth it again?**

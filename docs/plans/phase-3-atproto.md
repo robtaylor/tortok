@@ -2,12 +2,19 @@
 
 **Status:** Active — the current phase (Decision 0006 Phase 3).
 
+This is the plan for Phase 3, which moves tortok onto the AT Protocol (atproto), the open network that Bluesky runs on. People sign in with the account they already have, a video post becomes a record in its author's own repository, and tortok's backend becomes an AppView, an index of those records. The plan lists the work as units and says which are done; Unit 3, publishing from the app, is next.
+
 ## Status (2026-11-28)
 
 - ✅ **Unit 0** — Decision 0012 (Lexicon namespace governance) merged; canonical NSID is **`app.tortok.*`** (reverse-DNS rooted at `tortok.app`); schema lives at `lexicons/app/tortok/video/post.json`; AppView+PDS cost note added to Deferred Decisions in [`open-problems/README.md`](../architecture/open-problems/README.md).
 - ✅ **Unit 1** — Standalone Node smoke test (`scripts/atproto-smoke-test.mjs`, since deleted) round-tripped an `app.tortok.video.post` record against `bsky.social` using app-password auth.
 - ✅ **Unit 2** — OAuth round-trip verified end to end on the iOS simulator (2026-05-02). Android and web haven't been verified. `tortok.app` is live on Cloudflare Pages, `@atproto/oauth-client-expo` is integrated, the Hermes polyfills are in `tortok/lib/polyfills.ts`, the login screen pre-fills the last handle, and the auth store has 7 unit tests.
-- ✅ **Unit 2.5** — done 2026-11-13, after a failed first attempt (replanned 2026-05-02, rescoped 2026-11-09). The AppView ingests `app.tortok.video.post` records from Jetstream (2.5A, deployed 2026-11-11) and the feed reads them, with a blob route and runtime sources (2.5B, 2026-11-11). Production runs no legacy auth, write routes or seeder, its legacy tables are dropped, and the app reaches the AppView at `appview.tortok.app`, a setting users can change (2.5C, 2026-11-12). The Bluesky bridge is built, tested, and on in production (2.5D, 2026-11-13), and the final checks passed (2.5E, 2026-11-13). Its sub-phases ran 2.5-0 → 2.5A ingest → 2.5B feed cutover → 2.5C retire legacy → 2.5D Bluesky bridge → 2.5E final checks. It absorbed Units 5 and 6 and most of Unit 4. The question it left open, when the bridge re-reads an author, was settled by Decision 0024 and built on 2026-11-13 (the note under 2.5D step 22).
+- ✅ **Unit 2.5** — done 2026-11-13, after a failed first attempt (replanned 2026-05-02, rescoped 2026-11-09). Its sub-phases ran 2.5-0 → 2.5A ingest → 2.5B feed cutover → 2.5C retire legacy → 2.5D Bluesky bridge → 2.5E final checks. It absorbed Units 5 and 6 and most of Unit 4. The question it left open, when the bridge re-reads an author, was settled by Decision 0024 and built on 2026-11-13 (the note under 2.5D step 22).
+  - **2.5A** (deployed 2026-11-11): the AppView ingests `app.tortok.video.post` records from Jetstream.
+  - **2.5B** (2026-11-11): the feed reads them, with a blob route and runtime sources.
+  - **2.5C** (2026-11-12): production runs no legacy auth, write routes or seeder, its legacy tables are dropped, and the app reaches the AppView at `appview.tortok.app`, a setting users can change.
+  - **2.5D** (2026-11-13): the Bluesky bridge is built, tested, and on in production.
+  - **2.5E** (2026-11-13): the final checks passed.
 - ➡️ **Unit 3** — next; the client publishes `app.tortok.video.post` via the user's PDS. Paused on 2026-11-28 with its scope unsettled: the unit as written covers the record and its blobs, and four things publishing needs are in no unit (see Unit 3).
 - **Unit 4** — not started. Jetstream ingest (2.5A) did most of it; known accounts on sign-in, a check against a PDS other than `bsky.social`, and dead magnets remain.
 - ✅ **Units 5 and 6** — absorbed into 2.5C.
@@ -88,7 +95,7 @@ the same round trip, with the current record shape.
   (header `ratelimit-policy: 10;w=86400`). Iterative OAuth dev will
   hit this fast — plan to cache sessions, or have a second test handle.
 - Blob upload was deferred (the smoke test creates a record without
-  a thumbnail blob); blob-size sanity check rolls into Unit 3.
+  a thumbnail blob); the blob-size check rolls into Unit 3.
 
 
 ### Unit 2 — Client OAuth login *(~2–3 days; revised 2026-05-01)* ✅ DONE 2026-05-02 (iOS)
@@ -204,7 +211,7 @@ at the end of this unit, and the steps below already reflect them.
   dev machine, and shows why sources baked into signed records matter.
 - **The client is broken by the half-done cutover** (see
   [`client.md`](../architecture/client.md#implementation-status)): after
-  OAuth login the feed never loads, Like is a no-op, Profile is blank
+  OAuth login the feed never loads, Like does nothing, Profile is blank
   (hiding sign-out), and the Detox login helper targets fields that no
   longer exist. 2.5B and 2.5C fix this.
 - **Content** is served from `content.tortok.net`; production's feed is the
@@ -534,7 +541,9 @@ from the
 
     The hour brought 200,754 events and 167 MB, 3,619 video posts (1.8%),
     1,857 of them portrait and 220 self-labelled NSFW, with no
-    reconnects. A `shared-cpu-1x` is guaranteed 6.25% of a core and
+    reconnects.
+
+    A `shared-cpu-1x` is guaranteed 6.25% of a core and
     bursts above that from a balance that refills while it stays under
     ([Fly: CPU performance](https://fly.io/docs/machines/cpu-performance/)),
     so the stream takes about 30% of that baseline, 42% at its busiest
@@ -542,7 +551,9 @@ from the
     available, so memory is no constraint either: RSS stayed flat, and
     most of the 75 MB is Node itself, which an in-process bridge shares
     with the backend. Loop lag sat at the monitor's 10 ms resolution,
-    so the stream adds none worth measuring. Not measured: the AppView
+    so the stream adds none worth measuring.
+
+    Not measured: the AppView
     `getPosts` lookups (about 145 batched calls an hour at this rate) and
     the database writes, both small beside parsing every event. Run the
     bridge in the backend process; re-measure if Jetstream's rate
@@ -569,6 +580,7 @@ from the
     new author's posts stay out of the feed until it has seen them.
     An update event with a new record CID clears `bridge_qualified_at`,
     so an edited post waits for the poller again.
+
     Landed on its own Jetstream socket and cursor; the socket, backoff,
     ordered queue and cursor are now `services/jetstream.ts`, shared with
     native ingest. Not booted until step 21. A minute against live
@@ -582,11 +594,14 @@ from the
     after 7 days unqualified), all configurable. It writes the labels
     first and then judges from `labels` for the post and its author, not
     from the response alone, so labels from any other writer count.
+
     Landed with a decaying schedule (`bridge_next_check_at`: half the
     post's age, 15 minutes to 24 hours, ending for qualified posts at
     `BRIDGE_RECHECK_DAYS`) instead of attempt 1's fixed 30 minutes, which
     at about 1,800 candidates an hour would have been several `getPosts`
-    calls a second. Authors go in a new `bridge_authors` table (from
+    calls a second.
+
+    Authors go in a new `bridge_authors` table (from
     `getProfiles`, refreshed daily) rather than `profiles`, so the bridge
     can't overwrite a native author's PDS-verified row; its `nobridge`
     records `#nobridge`, and the firehose and poller share one exclusion
@@ -600,6 +615,7 @@ from the
     `record_created_at`. Authors with a `contentVisibilityDeclaration`
     asking to be left out of algorithmic feeds are excluded from any
     ranked feed (none yet; the feed is chronological).
+
     Landed with `playback: { kind: 'hls', url }` and Bluesky's thumbnail as
     the poster, both built from the video CID, and `idx_posts_feed`, a
     partial index of servable rows in feed order, so a page never reads
@@ -632,6 +648,7 @@ from the
     re-label, the opt-out signals (`release-plan.md` makes opt-out
     tested in CI a Beta criterion), thresholds, and Bluesky-side
     deletion, against stubbed Jetstream and `getPosts`.
+
     Landed as `backend/src/__tests__/bskyBridge.test.ts`. The firehose
     and poller tests already covered each rule on its own service, so
     this one runs them together: commits arrive as Jetstream messages,
@@ -778,7 +795,9 @@ All preserved on the `unit-2.5-attempt-1` tag. Checked against `main` on
 3. **Detox: dev-only app-password sign-in.** A sign-in path compiled
    only into dev and e2e builds creates a session for `tortok-dev` from
    its app password, cached to respect the 10 logins/day limit; release
-   builds don't contain it. The real OAuth flow gets its own small suite
+   builds don't contain it.
+
+   The real OAuth flow gets its own small suite
    per platform later, using a tool that can drive system dialogs and web
    content (Maestro or Appium), run nightly or by hand. Driving the auth
    browser from the main suite was rejected as fragile: the sheet runs out

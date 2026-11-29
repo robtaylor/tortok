@@ -25,6 +25,9 @@ no-section-label = true
 [output.html.print]
 enable = false
 
+# The sidebar opens with every directory folded, one line each until a reader
+# opens it, so the whole sidebar fits on a screen. docs/nav.toml gives its
+# parts and their order.
 [output.html.fold]
 enable = true
-level = 1
+level = 0

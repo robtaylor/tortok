@@ -1,6 +1,8 @@
 # Release process
 
-Lightweight by design. tortok is an application, not a published package: an Expo (React Native) client for iOS / Android / web, a Node + TypeScript backend that is an atproto AppView, and a tracker on Fly.io. A "release" is a client build submitted to the app stores (and the web deploy) together with the backend/infra deploy that supports it, tagged with a `CHANGELOG` entry — not a crates.io / npm / PyPI publication. The operational launch plan and its gating criteria live in [`docs/plans/release-plan.md`](plans/release-plan.md).
+How a tortok release is made: when to cut one, how versions are numbered, and the steps a maintainer follows. The process is lightweight by design.
+
+tortok is an application, not a published package: an Expo (React Native) client for iOS / Android / web, a Node + TypeScript backend that is an atproto AppView, and a tracker on Fly.io. A "release" is a client build submitted to the app stores (and the web deploy) together with the backend/infra deploy that supports it, tagged with a `CHANGELOG` entry — not a crates.io / npm / PyPI publication. The operational launch plan and its gating criteria live in [`docs/plans/release-plan.md`](plans/release-plan.md).
 
 ## When to release
 
@@ -36,7 +38,7 @@ For maintainers cutting a release:
 
 3. **Bump `version`** in `tortok/package.json`, `tortok/app.json` (`expo.version`) and `backend/package.json`, then run `npm install` in each to update the lockfiles.
 
-4. **Commit:** `chore: release v<X.Y.Z>` with whatever attribution conventions your project uses.
+4. **Commit:** `chore: release v<X.Y.Z>` with the attribution trailers this project's commits carry.
 
 5. **Tag:** `git tag -a v<X.Y.Z> -m "v<X.Y.Z>"` then `git push --tags`.
 

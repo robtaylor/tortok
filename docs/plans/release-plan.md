@@ -2,15 +2,18 @@
 
 **Status:** Active — launch plan, first dated 2026-04-17.
 
-This document is the operational launch plan for tortok. It sits
-underneath the architecture decisions in [`../architecture/decisions/README.md`](../architecture/decisions/README.md)
-and consumes them; if a release-plan choice contradicts a decision record, the
+This is the plan for launching tortok: the public story, the three
+release stages (Beta, Ramp and 1.0) and what must be true before Beta
+opens, and the five tracks of work that run alongside, from creator
+outreach to monetization. It builds on the architecture decisions in
+[`../architecture/decisions/README.md`](../architecture/decisions/README.md);
+if a release-plan choice contradicts a decision record, the
 decision record wins or gets superseded.
 
 Companion documents:
 - [`../architecture/README.md`](../architecture/README.md) — the architecture this plan launches.
 - [Decision 0010](../architecture/decisions/0010-bluesky-video-bridge.md) — the inbound Bluesky bridge,
-  load-bearing for the cold-start solution below.
+  which the cold-start solution below depends on.
 - `../architecture/open-problems/monetization.md` — the monetization
   philosophy and the in-progress first-party pool design.
 
@@ -200,7 +203,7 @@ Explicitly **not** doing:
 
 ### Track 3 — Federation strategy (cross-cutting)
 
-Two directions, both load-bearing.
+Two directions, and the plan depends on both.
 
 **Inbound (Decision 0010, Phase 3 Unit 2.5D):** Bluesky video posts render natively
 in the tortok feed. This is the cold-start solution — a new tortok
@@ -363,7 +366,7 @@ Key properties:
 - **Cost floor verification.** Need an actual infra cost audit at
   current zero-traffic state to confirm the ~$50/mo target.
 - **Substack essay outline.** Topic: ownership on the open web. Author
-  voice / pitching strategy TBD.
+  voice / pitching strategy not decided yet.
 - **App Review pre-clearance.** Worth a low-stakes inquiry before
   1.0 — ask Apple Developer Relations whether bridged-content
   rendering raises any §5.2 IP flags. Battery is a second review risk:

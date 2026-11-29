@@ -6,11 +6,13 @@
 **Related decision records:** Decision 0001 (WebTorrent end to end), Decision 0002 (AT Protocol), Decision 0008 (R2 origin and CDN), Decision 0010 (Bluesky bridge), Decision 0017 (the AppView's Postgres is a rebuildable index), Decision 0020 (torrent metadata as a PDS blob), Decision 0022 (clients learn extra sources from their AppView); also Decision 0009 (client seeding policy), Decision 0013 (moderation, for volunteer seeders), Decision 0018 (proposed: one MP4 per video, no origin seeder) and Decision 0027 (no TURN relay; it points here for posts with no usable webseed).
 **Related open problems:** `own-pds.md`.
 
+This page is about where a post's video comes from once more than one group runs tortok's software. A post's signed record names where its video can be fetched, and whoever published the post chose those sources for good. How an app learns of extra sources is settled (Decision 0022); still open are who provides them, and the path layout and piece size of tortok's own content, which the first real posts will fix for good.
+
 ## The problem
 
-A tortok post's video is reached through the magnet URI in its signed record. The magnet names a tracker and a BEP-19 webseed. Both were fixed by whoever published the post, and the record can't be edited without the author re-signing it.
+A tortok post's video is reached through the magnet URI in its signed record. The magnet names a tracker, the server through which viewers' apps find each other, and a BEP-19 webseed, a copy of the file served over HTTP. Both were fixed by whoever published the post, and the record can't be edited without the author re-signing it.
 
-That works while there is one deployment. Once anyone can run an AppView (Decision 0017), the magnet causes four problems.
+That works while there is one deployment. Once anyone can run an AppView, the server that indexes posts and serves the feed (Decision 0017), the magnet causes four problems.
 
 - The publishing deployment pays for its posts' bytes forever, including when users of another AppView watch them. R2 egress is free (Decision 0008), so the cost is storage and requests, but the dependency is permanent.
 - If a deployment shuts down, every post it published loses its webseed. Anyone still holding the pieces can keep it alive, but phones hold a video for at most 30 minutes (Decision 0009).

@@ -1,40 +1,28 @@
 # Decisions
 
-A decision record captures a choice worth understanding later: the context, the options considered, and the rationale for the one taken. It's the *why* behind a piece of the architecture. The *what the code does now* lives in the [architecture reference](../README.md), one doc per area. Each decision links forward to the area doc it shaped, and each area doc links back to the decisions behind it.
+A decision record captures one choice worth understanding later: the situation, the options considered, and the reasons for the one taken. It's the *why* behind a piece of tortok. What the code does now is in the [architecture pages](../README.md), one per area. Each decision links forward to the page it shaped, and each page links back to the decisions behind it.
 
-For the full convention, see [Claude Project Discipline — Decision records](https://robtaylor.github.io/claude-project-discipline/decisions.html).
+## Where to start
 
-## The rule: immutable and past-tense
+Five records explain most of tortok's shape:
 
-A decision record is a record of a choice at the moment it was made, not a description of the system now. Its body is **never rewritten** when the code moves; edit the area doc instead. Only two lines change after acceptance: the `**Status:**` line and the `**Current architecture:**` forward-link.
+- [0002](0002-atproto-federation.md): why accounts and posts live on the AT Protocol.
+- [0001](0001-webtorrent-end-to-end.md): why video moves as WebTorrent torrents.
+- [0017](0017-appview-postgres-is-a-rebuildable-index.md): why the backend is an index anyone could rebuild, and not a store.
+- [0009](0009-client-seeding-policy.md): when a phone passes video on to other viewers.
+- [0011](0011-monetization-architecture.md): how creators are to be paid.
 
-When a decision itself changes, **write a new record that supersedes the old one**. Set the old one's status to `Superseded by Decision NNNN (YYYY-MM-DD)` and move it to [`archive/`](archive/):
+After those, each architecture page lists the decisions behind it, and [the map below](#how-the-records-relate) shows which records revise which.
 
-```sh
-uv run docs/scripts/doctool.py archive docs/architecture/decisions/NNNN-<name>.md
-```
+## How to read one
 
-No dated `## Amendment` blocks. A change to *what the code does* is an area-doc edit; a change to *why* is a new decision.
+A record describes a choice at the moment it was made, in the past tense. It isn't a description of the system now, and its body is never rewritten when the code moves. So read a record together with its **Status** line, which says where it stands today:
 
-## Three kinds of claim, aged differently
-
-1. **Why the decision was made.** Past tense, as the state at decision time. Lives here, never rewritten.
-2. **What the current architecture is.** Present tense, kept in step with the code. Lives in the area doc.
-3. **What's decided but not built yet.** Lives in the area doc's `## Implementation status`, with a plan or issue, and drains into (2) as each piece lands.
-
-Write all three in the same present tense and a reader can't tell *why we did it* from *what the code does* from *what we still intend*.
-
-## Status legend
-
-- **Proposed** — drafted, not yet ratified. Open the body with what the code does today, so the proposal can't be mistaken for reality.
-- **Accepted (YYYY-MM-DD)** — the decision is in effect in the code.
-- **Accepted (partial) (YYYY-MM-DD)** — ratified and partly built; the area doc's Implementation status says which parts.
-- **Superseded by Decision NNNN (YYYY-MM-DD)** — replaced; lives in `archive/`.
-- **Withdrawn (YYYY-MM-DD)** — abandoned without replacement; lives in `archive/`.
-
-**Status must match the code.** A Status line is a claim about the codebase. Verify it against the implementation before setting it; don't trust the previous status or that a feature "shipped". Don't bump Proposed → Accepted just because a design merged.
-
-**A Status line stays short.** It gives the record's state, its date, and the records that revise it or that it revises. What is and isn't built is listed in the area doc's Implementation status, so that it has one home and a record isn't edited each time the code moves.
+- **Proposed**: drafted, not yet ratified. Its body opens with what the code does today, so the proposal can't be mistaken for reality.
+- **Accepted (YYYY-MM-DD)**: the decision is in effect in the code.
+- **Accepted (partial) (YYYY-MM-DD)**: ratified and partly built. The architecture page's Implementation status says which parts.
+- **Superseded by Decision NNNN (YYYY-MM-DD)**: replaced. The record lives in `archive/`.
+- **Withdrawn (YYYY-MM-DD)**: abandoned without replacement. The record lives in `archive/`.
 
 ## Index
 
@@ -68,7 +56,9 @@ Write all three in the same present tense and a reader can't tell *why we did it
 | [0026](0026-the-sign-in-screen-offers-to-create-a-bluesky-account.md) | The sign-in screen offers to create a Bluesky account | Proposed |
 | [0027](0027-tortok-runs-no-turn-relay.md) | tortok runs no TURN relay | Accepted (partial) |
 
-Forward-looking items that are **not yet decisions** — unresolved design problems, deferred decisions, and explicit out-of-scope — live in [`../open-problems/`](../open-problems/README.md), a tortok-specific extension to the stock discipline (each entry carries a phase-gated `Must resolve by` header). `uv run docs/scripts/doctool.py lint` checks this table against the decision files.
+`uv run docs/scripts/doctool.py lint` checks this table against the decision files.
+
+Questions that are **not yet decisions** live in [`../open-problems/`](../open-problems/README.md): unresolved design problems, deferred decisions, and what is explicitly out of scope. Each names the phase that forces an answer.
 
 ## How the records relate
 
@@ -78,10 +68,42 @@ Many records revise part of an earlier one, and the earlier record's body is nev
 
 *An arrow runs from the later record to the one it revises or builds on. A dashed box is still Proposed. Source: [`../diagrams/decision-map.d2`](../diagrams/decision-map.d2).*
 
-## Adding a new decision
+## Writing and changing decisions
+
+The rest of this page is for whoever writes a record. The full convention is in [Claude Project Discipline — Decision records](https://robtaylor.github.io/claude-project-discipline/decisions.html).
+
+### The rule: immutable and past-tense
+
+A record's body is **never rewritten** when the code moves. Edit the architecture page instead. Only two lines change after acceptance: the `**Status:**` line and the `**Current architecture:**` forward-link.
+
+When a decision itself changes, **write a new record that supersedes the old one**. Set the old one's status to `Superseded by Decision NNNN (YYYY-MM-DD)` and move it to [`archive/`](archive/):
+
+```sh
+uv run docs/scripts/doctool.py archive docs/architecture/decisions/NNNN-<name>.md
+```
+
+No dated `## Amendment` blocks. A change to *what the code does* is an edit to an architecture page. A change to *why* is a new decision.
+
+### Three kinds of claim, aged differently
+
+1. **Why the decision was made.** Past tense, as the state at decision time. Lives here, never rewritten.
+2. **What the current architecture is.** Present tense, kept in step with the code. Lives in the architecture page.
+3. **What's decided but not built yet.** Lives in the architecture page's `## Implementation status`, with a plan or issue, and moves into (2) as each piece lands.
+
+Write all three in the same present tense and a reader can't tell *why we did it* from *what the code does* from *what we still intend*.
+
+### Status must match the code
+
+A Status line is a claim about the codebase. Verify it against the implementation before setting it. Don't trust the previous status, or that a feature "shipped", and don't move a record from Proposed to Accepted just because a design merged.
+
+Keep the line short: the record's state, its date, and the records that revise it or that it revises. What is and isn't built is listed in the architecture page's Implementation status. That gives it one home, and a record isn't edited each time the code moves.
+
+### Adding a new decision
 
 ```sh
 uv run docs/scripts/doctool.py new decision "Short title"
 ```
 
-That copies `0000-template.md` to the next free number and adds the index row. The four-digit number is a stable ID, cited as "Decision NNNN" from docs, code, and commits. Never reuse or renumber it, including after a record moves to `archive/`. Then add the `**Current architecture:**` link to the area doc this decision shapes, and a link back from that area doc's "Decisions behind this" section. If it revises another record, say so on both Status lines and add the arrow to the decision map (`../diagrams/decision-map.d2`, then `bash docs/scripts/render-diagrams.sh`).
+That copies `0000-template.md` to the next free number and adds the index row. The four-digit number is a stable ID, cited as "Decision NNNN" from docs, code, and commits. Never reuse or renumber it, including after a record moves to `archive/`.
+
+Then add the `**Current architecture:**` link to the architecture page this decision shapes, and a link back from that page's "Decisions behind this" section. If it revises another record, say so on both Status lines and add the arrow to the decision map (`../diagrams/decision-map.d2`, then `bash docs/scripts/render-diagrams.sh`).

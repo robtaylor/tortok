@@ -6,6 +6,8 @@
 **Related decision records:** Decision 0010 (the bridge), Decision 0013 (moderation), Decision 0017 (the AppView's database is a rebuildable index), Decision 0022 (clients learn sources from their AppView), Decision 0023 (what the bridge indexes).
 **Related open problems:** `view-counting.md` (the signals, and what tortok may hold); `signed-out-feed.md` (what signed-out users get).
 
+This page is about how a viewer's feed could come to fit what they like to watch. Today everyone sees the same feed, newest first. It's open because tortok wants that fit without a server collecting what each person watches, and no decision yet says how.
+
 ## The problem
 
 Today's feed is the same for everyone, newest first (`backend/src/services/feedView.ts`): every playable native post, and the bridged Bluesky posts that passed an engagement threshold and are still being re-checked. That is curation by popularity, not personalisation. The phases table in `CLAUDE.md` gives Phase 4 "feed ranking" without saying what it is, and no decision says how a user's feed should respond to what they watch.

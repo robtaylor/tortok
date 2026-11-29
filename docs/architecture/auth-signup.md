@@ -1,18 +1,32 @@
 # Auth & signup
 
-*Reference: the current design as it stands in the code. The why lives in the decision records linked from each section; the not-yet-built work is under [Implementation status](#implementation-status). Present tense means "true today". If a claim here is stale, the code moved and this doc didn't.*
+tortok has no accounts of its own. A person signs in with the atproto account they already have, usually a Bluesky one, on the server that holds it, and the app never sees their password. This page covers that sign-in, what the app keeps from it, and what tortok doesn't check.
 
-tortok has no accounts of its own. A user signs in with the atproto account they already have, by OAuth against their own PDS, and the app learns their DID ([Decision 0019](decisions/0019-v1-uses-existing-pds-via-oauth.md)). Sign-in lives entirely in the client. The backend has no auth at all.
+*This page describes the code as it is today. The reasons are in the [decisions](#decisions-behind-this) at the end, what isn't built yet is under [Implementation status](#implementation-status), and terms such as PDS and AppView are in the [glossary](../glossary.md).*
+
+## In short
+
+- **Sign-in is OAuth against the user's own PDS**, the server that holds their account. It runs entirely in the app, and what the app learns is the account's permanent ID, its DID ([Sign-in](#sign-in); [Decision 0019](decisions/0019-v1-uses-existing-pds-via-oauth.md)).
+- **Sign-in depends on a file served at `tortok.app`.** The user's PDS fetches it at every sign-in ([The tortok.app site](#the-tortokapp-site)).
+- **There is no sign-up.** An account is created on a PDS, not in tortok, and any atproto account can sign in ([Signup](#signup)).
+- **Today, signing in only decides which screens the app shows.** The feed is public, and the app writes nothing to the user's account yet ([Sessions](#sessions)).
+- **The backend has no auth at all.** Every route is public and read-only ([Backend](#backend)).
+- **The automated tests don't go through OAuth.** A test build signs in to a throwaway server with an app password ([Test sign-in](#test-sign-in)).
+- **tortok has no spam prevention of its own** ([Spam prevention](#spam-prevention)).
 
 ## Sign-in
 
-The login screen (`tortok/app/(auth)/login.tsx`) asks for a Bluesky handle and has one button, "Sign in with Bluesky". The client resolves the handle through `https://bsky.social`, opens the system auth browser on the user's PDS, and receives the redirect at `app.tortok:/auth/callback`. The flow is atproto OAuth with PAR and DPoP, run by `@atproto/oauth-client-expo` (`tortok/lib/atproto/oauth.ts`). Its mechanics are in [client](client.md#authentication).
+The login screen (`tortok/app/(auth)/login.tsx`) asks for a Bluesky handle and has one button, "Sign in with Bluesky". The client resolves the handle through `https://bsky.social`, opens the system auth browser on the user's PDS, and receives the redirect at `app.tortok:/auth/callback`.
+
+The flow is atproto OAuth with PAR and DPoP, run by `@atproto/oauth-client-expo` (`tortok/lib/atproto/oauth.ts`). PAR and DPoP are parts of the OAuth standard that atproto requires: the first sends the sign-in request to the server before the browser opens, and the second ties each token to a key the app holds. The mechanics are in [client](client.md#authentication).
 
 ![Signing in on a phone: the app, the handle resolver, the system browser, the user's PDS and tortok.app](diagrams/oauth-sign-in.svg)
 
 *Signing in on iOS or Android. The protocol steps are the OAuth package's; tortok's code is the first step and the last three. Source: [`diagrams/oauth-sign-in.d2`](diagrams/oauth-sign-in.d2).*
 
-tortok is a public OAuth client. Its `client_id` is the URL of its metadata document, `https://tortok.app/.well-known/oauth-client-metadata.json`, whose source is `web/public/.well-known/`. The app bundles a copy at `tortok/assets/oauth-client-metadata.json`. The document requests the scope `atproto transition:generic` and registers two redirect URIs: the app scheme, and `https://tortok.app/auth/callback` for web, served from `web/public/auth/callback.html`.
+tortok is a public OAuth client, meaning one that holds no secret. Its `client_id` is the URL of its metadata document, `https://tortok.app/.well-known/oauth-client-metadata.json`, whose source is `web/public/.well-known/`. The app bundles a copy at `tortok/assets/oauth-client-metadata.json`.
+
+The document requests the scope `atproto transition:generic` and registers two redirect URIs: the app scheme, and `https://tortok.app/auth/callback` for web, served from `web/public/auth/callback.html`.
 
 What the app keeps from a sign-in is the DID and the handle the user typed. The handle is the text as typed, not one read back from the session.
 
@@ -30,7 +44,14 @@ There is none. The app creates no accounts and has no sign-up link: an account i
 
 ## Sessions
 
-The auth store (`tortok/stores/auth.ts`) holds the DID and the last handle. They persist in `expo-secure-store` on native and in `localStorage` on web. The OAuth client keeps the tokens and DPoP keys in its own store: MMKV on iOS and Android, opened with no encryption key, and IndexedDB on web. So on a phone the public DID is in the keychain and the tokens are not. On launch the store restores the DID and warms the OAuth session in the background. The root layout shows the tabs when there is a DID and the login screen when there isn't ([client](client.md#navigation-and-session-gating)). A perf build is the exception: it shows the tabs with nobody signed in ([client](client.md#testing)).
+Two stores hold what a sign-in leaves on the device:
+
+- **The auth store** (`tortok/stores/auth.ts`) holds the DID and the last handle. They persist in `expo-secure-store` on native and in `localStorage` on web.
+- **The OAuth client's own store** holds the tokens and DPoP keys: MMKV on iOS and Android, opened with no encryption key, and IndexedDB on web.
+
+So on a phone the public DID is in the keychain and the tokens are not.
+
+On launch the auth store restores the DID and warms the OAuth session in the background. The root layout shows the tabs when there is a DID and the login screen when there isn't ([client](client.md#navigation-and-session-gating)). A perf build is the exception: it shows the tabs with nobody signed in ([client](client.md#testing)).
 
 Signing out revokes the OAuth session and clears the DID. A failed revoke is logged and the sign-out goes ahead. The last handle stays, to pre-fill the login field.
 

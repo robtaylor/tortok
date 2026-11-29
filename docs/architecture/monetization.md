@@ -1,8 +1,14 @@
 # Monetization
 
-*Reference: the current design as it stands in the code. The why lives in the decision records linked from each section; the not-yet-built work is under [Implementation status](#implementation-status). Present tense means "true today". If a claim here is stale, the code moved and this doc didn't.*
+Monetization is how creators get paid. None of it is built: tortok serves no ads, takes no payments and holds nobody's money, and nothing in the code lets a creator say where they want to be paid. This page says what the code has today that bears on it, and what has been decided.
 
-None of monetization is built. tortok serves no ads, takes no payments and holds nobody's money, and nothing in the code lets a creator say where they want to be paid. The direction is [Decision 0011](decisions/0011-monetization-architecture.md): payout sits behind an interface, and tortok commits to a first-party "support open content" pool whose payment rail isn't chosen. What is still undecided is in [`open-problems/monetization.md`](open-problems/monetization.md).
+*This page describes the code as it is today. The reasons are in the [decisions](#decisions-behind-this) at the end, what isn't built yet is under [Implementation status](#implementation-status), and terms such as PDS and AppView are in the [glossary](../glossary.md).*
+
+## In short
+
+- **Nothing is built**, and the code has little for it to build on yet ([What the code has today](#what-the-code-has-today)).
+- **The direction is decided.** [Decision 0011](decisions/0011-monetization-architecture.md) puts payout behind an interface, and commits tortok to a first-party "support open content" pool whose payment rail, the service that moves the money, isn't chosen. tortok takes no cut ([What the decision fixes](#what-the-decision-fixes)).
+- **What is still undecided** is in [`open-problems/monetization.md`](open-problems/monetization.md).
 
 ## What the code has today
 

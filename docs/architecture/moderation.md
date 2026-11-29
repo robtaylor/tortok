@@ -1,8 +1,19 @@
 # Moderation
 
-*Reference: the current design as it stands in the code. The why lives in the decision records linked from each section; the not-yet-built work is under [Implementation status](#implementation-status). Present tense means "true today". If a claim here is stale, the code moved and this doc didn't.*
+Moderation is what keeps a post out of the feed. tortok moderates at the AppView, its index of the network: it can decline to index a record or drop a row it holds, and it can't delete anything from the PDS, the server that holds an author's account. Today the only moderation in the code belongs to the Bluesky bridge, so this page is mostly about bridged posts, and about what nothing moderates yet.
 
-tortok moderates at the AppView. It can decline to index a record or drop a row it holds, and it can't delete anything from a PDS. Today the only moderation in the code belongs to the Bluesky bridge: it stores atproto labels, and it keeps out bridged posts that are labelled adult or graphic or whose author has opted out. Native `app.tortok.video.post` records aren't moderated at all, and the app has no moderation controls. The strategy is [Decision 0013](decisions/0013-moderation-strategy.md); for bridged posts in v1, [Decision 0023](decisions/0023-bridged-bluesky-posts-what-the-v1-bridge-indexes.md) revises it.
+*This page describes the code as it is today. The reasons are in the [decisions](#decisions-behind-this) at the end, what isn't built yet is under [Implementation status](#implementation-status), and terms such as PDS and AppView are in the [glossary](../glossary.md).*
+
+## In short
+
+- **Bridged posts are filtered by label.** A label is a tag such as `porn` or `!hide`, put on a post or an account by Bluesky's moderation service or by the author. The bridge stores the labels it reads, and keeps out posts labelled adult or graphic ([Labels](#labels), [What keeps a bridged post out](#what-keeps-a-bridged-post-out)).
+- **An author can opt out of the bridge**, with `#nobridge` in their bio or display name, or with the `!no-unauthenticated` label ([What keeps a bridged post out](#what-keeps-a-bridged-post-out)).
+- **A label or opt-out added later takes effect within a day or two**, because every bridged post is checked again at least daily.
+- **Native posts aren't moderated at all.** The backend indexes every valid `app.tortok.video.post` record from any account, and an operator has no way to keep one out ([Native posts](#native-posts)).
+- **The app has no moderation controls**: no report, block or mute ([The app](#the-app)).
+- **Most of the moderation strategy isn't built**, including what must hold before sign-up opens beyond the team ([Implementation status](#implementation-status)).
+
+The strategy is [Decision 0013](decisions/0013-moderation-strategy.md). For bridged posts in v1, [Decision 0023](decisions/0023-bridged-bluesky-posts-what-the-v1-bridge-indexes.md) revises it.
 
 ## Labels
 

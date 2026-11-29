@@ -4,7 +4,7 @@
 
 ## Goal
 
-Give tortok two backend environments, staging and production, a single smoke script that checks both, and a deploy path where production only ever runs an image staging has already passed. This implements the Environments section of [Decision 0016](../architecture/decisions/0016-testing-strategy-where-each-kind-of-test-lives.md). Until public release, production may still be deployed directly (there are no users); WS3 and WS4 are what change that.
+Give tortok two backend environments, staging and production, a single smoke script that checks both, and a deploy path where production only ever runs an image staging has already passed. This implements the Environments section of [Decision 0016](../architecture/decisions/0016-testing-strategy-where-each-kind-of-test-lives.md). Until public release, production may still be deployed directly (there are no users); workstreams 3 and 4 below (WS3 and WS4) are what change that.
 
 ## Prerequisites
 

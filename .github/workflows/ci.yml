@@ -90,3 +90,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: uv run docs/scripts/doctool.py lint
+      # Every page has its place in the docs site's sidebar, docs/nav.toml.
+      # This doesn't build the site, so it needs neither mdbook nor d2.
+      - run: uv run docs/scripts/build-book.py --check
