@@ -61,9 +61,17 @@ hand); `new decision|spike|plan|handoff|area "<title>"` scaffolds a new doc.
 `docs/architecture/diagrams/<name>.d2`. A diagram is a set of claims about
 the code, like the prose beside it: when the code moves, edit the `.d2` in
 the same change. The `.svg` a page embeds is rendered from that source and
-is not committed; `bash docs/scripts/render-diagrams.sh` makes them all, and
-needs `d2`. To understand a flow, read the `.d2` source, which is plain
-text. The index of diagrams is in `docs/architecture/README.md`.
+is not committed: the docs site's build renders them, and
+`bash docs/scripts/render-diagrams.sh` does it by hand (it needs `d2`). To
+understand a flow, read the `.d2` source, which is plain text. The index of
+diagrams is in `docs/architecture/README.md`.
+
+**The docs site.** `main`'s docs are published as a browsable site at
+<https://robtaylor.github.io/tortok/>, with the diagrams rendered. A pull request
+that changes the docs gets a preview of its own, linked from a comment on the
+pull request. `uv run docs/scripts/build-book.py` builds the same site locally
+(it needs `mdbook` and `d2`) and fails on a link the site can't follow. How it
+works is in `docs/architecture/infrastructure.md`, under "The docs as a site".
 
 ## Where things go
 

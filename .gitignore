@@ -8,6 +8,8 @@ node_modules/
 .claude/
 .tldr/
 .tldrignore
+.book/
+__pycache__/
 .xcodebuildmcp/
 # Rendered from the .d2 beside each one, by docs/scripts/render-diagrams.sh.
 docs/architecture/diagrams/*.svg

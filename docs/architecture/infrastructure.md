@@ -6,7 +6,7 @@ This doc maps what tortok runs and where: production, the stacks used for develo
 
 ## Production
 
-There is one environment, production. Every piece of it is deployed by hand from a developer's checkout, and no workflow deploys anything.
+There is one environment, production. Every piece of it is deployed by hand from a developer's checkout, and no workflow deploys any of it.
 
 ![Production: a developer's checkout and GitHub Actions on the left, Cloudflare in the middle, Fly.io on the right](diagrams/deployment.svg)
 
@@ -49,12 +49,38 @@ The secret names are as `fly secrets list` gave them on 2026-11-28. The three `.
 
 | Workflow | Runs | What it does | Detail |
 |---|---|---|---|
-| `ci.yml` | Every pull request and every push to `main` | Four jobs. `backend`: typecheck and Jest against a Postgres 17 service. `client`: typecheck and Jest. `scripts`: the tests of the smoke check and the playback report. `docs`: the doc linter | [backend](backend.md#constraints), [client](client.md#testing) |
+| `ci.yml` | Every pull request and every push to `main` | Four jobs. `backend`: typecheck and Jest against a Postgres 17 service. `client`: typecheck and Jest. `scripts`: the tests of the smoke check, the playback report and the site publisher. `docs`: the doc linter | [backend](backend.md#constraints), [client](client.md#testing) |
 | `e2e.yml` | Pull requests and pushes to `main` that change the app, the backend, the test stack or its scripts; on demand | The Detox suite on an iOS simulator (`macos-26`) and an Android emulator (`ubuntu-latest` with KVM), each against its own [end-to-end stack](#local-stacks). A third job prunes `main`'s Gradle caches | [client](client.md#testing) |
 | `smoke.yml` | Every 15 minutes; on demand | The read-only smoke check of production, and the check that production isn't behind `main`. Opens one issue for a failure and closes it after four passes | [backend](backend.md#deployment-and-configuration) |
 | `perf-apk.yml` | On demand | Builds the perf APK and keeps it for 14 days | [client](client.md#testing) |
+| `docs-site.yml` | Every pull request, again when it closes, and every push to `main` | Builds the docs as a site. Publishes `main`'s as the site, and a pull request's as a preview when it changes the docs, removing the preview otherwise | [The docs as a site](#the-docs-as-a-site) |
 
-Nothing in CI builds or tests `tracker/`, `web/` or the app's web build. A pull request that changes only docs runs `ci.yml` alone.
+Nothing in CI builds or tests `tracker/`, `web/` or the app's web build. A pull request that changes only docs runs `ci.yml` and `docs-site.yml`.
+
+## The docs as a site
+
+`uv run docs/scripts/build-book.py` builds the docs as a site with [mdBook](https://rust-lang.github.io/mdBook/). It renders the diagrams first, with [d2](https://d2lang.com), because their SVGs aren't committed ([README](README.md#diagrams)). Both tools have to be installed. The site is `docs/` and three root files, `README.md`, `CLAUDE.md` and `CHANGELOG.md`, laid out as they are in the repo, with a sidebar made from the directory tree. The templates that `doctool.py new` copies are left out. The script writes the source mdBook reads to `.book/src` and the site to `.book/html`. `book.toml` names both, and both are gitignored.
+
+The markdown is written to be read on GitHub, and two things make it work as a site unchanged:
+
+- **`book.toml` turns mdBook's default preprocessors off.** With them, mdBook renders a `README.md` as `index.html` and leaves every link to one pointing at `README.html`. Without them a `README.md` is `README.html`, and the links hold as written.
+- **The script gives a link that leaves the site somewhere to go.** A link to a directory goes to that directory's `README.md` when the site has it. Any other link to something the site doesn't hold, such as `LICENSE` or a script, goes to that file on GitHub. It finds links with `doctool.py`'s own functions, so the site and the linter read a link the same way.
+
+After the build the script checks that every page was rendered and that every relative link in the site leads to a file. Either failing fails the build.
+
+**Publishing.** `docs-site.yml` builds the site, and `docs/scripts/publish-site.sh` puts it on the `gh-pages` branch, which GitHub Pages serves at <https://robtaylor.github.io/tortok/>.
+
+- **`main`'s docs are the site.** Every push to `main` builds them, and the site is the place to read the docs with their diagrams.
+- **A pull request that changes `docs/`, `book.toml` or the workflow gets a preview**, at `https://robtaylor.github.io/tortok/pr-preview/pr-<number>/`. One comment on the pull request carries the link, and the header of every page names the pull request. The preview is removed when the pull request closes, and when a later push leaves it changing no docs.
+- **A preview is built from the pull request merged into its base**, as every `pull_request` workflow's checkout is. Its links out to GitHub go to the pull request's branch.
+- **A push that changes no docs publishes nothing**, to a pull request or to `main`. The build is the same, byte for byte, so the branch is left alone and Pages builds nothing. Pages serves a push that does change them a minute or so later.
+- **The `gh-pages` branch is one commit.** Each publish replaces the branch, so it holds the site, the open previews and no history. When two runs publish at once, the push that lost is refused, and its run tries again on the newer branch.
+- **Every run also removes the previews of closed pull requests**, the hundred most recently updated. A preview whose own removal failed, or never ran, goes with the next run.
+- **A pull request from a fork gets no preview**, because its token can't push. Its site is still built, so a diagram that doesn't compile fails its run.
+- **Serving the branch is a setting on the repository, not a file in it.** It was made on 2026-11-29, once the branch existed: `gh api -X POST repos/robtaylor/tortok/pages -f 'source[branch]=gh-pages' -f 'source[path]=/'`. Without it a preview's run fails saying so.
+- **The workflow names the mdBook and d2 releases it downloads, and each file's checksum.** Moving to a newer one means changing its version and its checksum.
+
+`docs/scripts/publish-site.test.mjs` tests the publishing against a bare repository in a temporary directory, with the colliding pushes among its cases. `npm run test:scripts` runs it, in CI's `scripts` job.
 
 ## Local stacks
 
@@ -101,7 +127,7 @@ Everything under `scripts/`, and the two generators in `test-content/`. The `npm
 | `test-content/make-test-clips.sh` | | Cuts the five 20-second portrait clips from Big Buck Bunny |
 | `test-content/make-hls-fixture.sh` | | Makes the HLS stream that stands in for a bridged Bluesky video |
 
-The docs' own tools are `docs/scripts/doctool.py` and `docs/scripts/render-diagrams.sh` ([README](README.md#diagrams)).
+The docs' own tools are in `docs/scripts/`: `doctool.py` and `render-diagrams.sh` ([README](README.md#diagrams)), and `build-book.py`, `publish-site.sh` and its tests ([The docs as a site](#the-docs-as-a-site)).
 
 ## Watching production
 
@@ -133,6 +159,7 @@ Only the AppView is watched. Nothing checks the tracker beyond Fly's own `/stats
 | CI on every pull request; end-to-end tests on both platforms | `.github/workflows/ci.yml`, `.github/workflows/e2e.yml` |
 | The scheduled smoke check of production | `.github/workflows/smoke.yml`, `scripts/smoke.mjs` |
 | Development and end-to-end stacks | `scripts/dev-up.sh`, `scripts/e2e-up.sh`, `test-network/`, `test-content/` |
+| The docs as a site, and a preview for each pull request that changes them | `.github/workflows/docs-site.yml`, `docs/scripts/build-book.py`, `docs/scripts/render-diagrams.sh`, `docs/scripts/publish-site.sh`, `book.toml`; `docs/scripts/publish-site.test.mjs` |
 
 **Deferred:**
 

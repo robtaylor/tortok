@@ -57,7 +57,7 @@ A diagram is a set of present-tense claims about the code, like the prose beside
 
 Each one is written in [D2](https://d2lang.com) at `diagrams/<name>.d2`. The `.d2` source is plain text and is the better thing for an agent to read: it names every part and every arrow. Each embedded diagram links to its source.
 
-The picture a page embeds, `diagrams/<name>.svg`, is rendered from the source and is not committed. GitHub's view of a page shows only the diagram's description in its place. To see the diagrams in an editor's preview, render them:
+The picture a page embeds, `diagrams/<name>.svg`, is rendered from the source and is not committed. The [docs site](https://robtaylor.github.io/tortok/) renders them when it is built, and is where to see them. GitHub's view of a page shows only the diagram's description in its place. To see the diagrams in an editor's preview, render them yourself:
 
 ```sh
 bash docs/scripts/render-diagrams.sh
@@ -80,6 +80,10 @@ Rendering needs `d2` (`brew install d2`). `diagrams/_style.d2` holds the shared 
 | `deployment` | What runs where in production, and how it is deployed | [infrastructure](infrastructure.md#production) |
 | `e2e-stack` | The stack the end-to-end tests run against | [infrastructure](infrastructure.md#local-stacks) |
 | `decision-map` | Which decision records revise which | [decisions](decisions/README.md#how-the-records-relate) |
+
+## The docs as a site
+
+`uv run docs/scripts/build-book.py` builds these docs as a site with a sidebar and search. Every pull request that changes the docs gets that site published as a preview, linked from a comment on the pull request. [Infrastructure](infrastructure.md#the-docs-as-a-site) says how both work.
 
 ## Follow-ups
 

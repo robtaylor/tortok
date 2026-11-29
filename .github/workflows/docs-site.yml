@@ -1,0 +1,173 @@
+# The docs as a site on GitHub Pages: main's docs at the site's root, and a
+# copy for each pull request that changes the docs, under
+# pr-preview/pr-<number>/. docs/scripts/build-book.py builds the site with
+# mdBook, rendering the diagrams with d2 first, and
+# docs/scripts/publish-site.sh puts it on the gh-pages branch. One comment on
+# a pull request carries the link to its preview. The preview is removed when
+# the pull request closes, or stops changing the docs.
+#
+# Serving the gh-pages branch is a repository setting made once by hand:
+# "The docs as a site" in docs/architecture/infrastructure.md.
+#
+# This runs on every pull request so that it can also remove a preview; the
+# first step decides what there is to do. A pull request from a fork gets no
+# preview, because its token can't push; its site is still built, which shows
+# that its diagrams compile. It runs on every push to main too, and a push
+# that changes no docs builds the same site and publishes nothing.
+
+name: docs site
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+  push:
+    branches: [main]
+
+concurrency:
+  # One run at a time for each pull request, and one for main.
+  group: docs-site-${{ github.event.pull_request.number || github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write # to push the gh-pages branch
+  pull-requests: write # to comment on the pull request
+  pages: read # to read the site's address
+
+defaults:
+  run:
+    # Named, this is bash with pipefail; the default shell leaves it off.
+    shell: bash
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # Empty on a push to main.
+      PR: ${{ github.event.pull_request.number }}
+      # False for a pull request from a fork, whose token can't push.
+      CAN_PUBLISH: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: What is there to publish?
+        env:
+          ACTION: ${{ github.event.action }}
+        run: |
+          # site: main's docs. preview: this pull request's. remove: its
+          # preview, if it has one.
+          mode=remove
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            mode=site
+          elif [[ "$ACTION" != closed ]]; then
+            # A file moved out of docs/ is listed under its new name, with the old one beside it.
+            # Assigned on its own line so that a failed request stops the step.
+            changed="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --paginate \
+              --jq '.[] | .filename, (.previous_filename // empty)')"
+            if grep -qE '^(docs/|book\.toml$|\.github/workflows/docs-site\.yml$)' <<<"$changed"; then
+              mode=preview
+            fi
+          fi
+          echo "MODE=$mode" >> "$GITHUB_ENV"
+      - name: Install mdBook and d2
+        if: env.MODE != 'remove'
+        env:
+          MDBOOK_VERSION: 0.5.4
+          MDBOOK_SHA256: 3f28de05dafca9d0f2eab99c662116b0e37b89b1d96a08f8f430b9eeae958cd7
+          # The version the diagrams were written against.
+          D2_VERSION: 0.9.0
+          D2_SHA256: 5669ddc46b99e942cc96078f4a4e36d5e62103348f4c05179ede27802fdd87a9
+        # A release server now and then answers with an error, so each
+        # download is tried again. The checksums cover whatever arrives.
+        run: |
+          fetch() { curl --proto '=https' --tlsv1.2 -LsSf --retry 3 --retry-all-errors -o "$2" "$1"; }
+          fetch "https://github.com/rust-lang/mdBook/releases/download/v${MDBOOK_VERSION}/mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
+            "$RUNNER_TEMP/mdbook.tar.gz"
+          fetch "https://github.com/terrastruct/d2/releases/download/v${D2_VERSION}/d2-v${D2_VERSION}-linux-amd64.tar.gz" \
+            "$RUNNER_TEMP/d2.tar.gz"
+          echo "$MDBOOK_SHA256  $RUNNER_TEMP/mdbook.tar.gz" | sha256sum --check
+          echo "$D2_SHA256  $RUNNER_TEMP/d2.tar.gz" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$RUNNER_TEMP/mdbook.tar.gz" -C "$RUNNER_TEMP/bin"
+          # d2's archive holds the program at d2-v<version>/bin/d2.
+          tar -xzf "$RUNNER_TEMP/d2.tar.gz" -C "$RUNNER_TEMP/bin" --strip-components=2 "d2-v${D2_VERSION}/bin/d2"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - uses: astral-sh/setup-uv@v6
+        if: env.MODE != 'remove'
+      - name: Build the site
+        if: env.MODE != 'remove'
+        env:
+          # Links out of the site, to code on GitHub, point at this branch.
+          REF: ${{ github.event.pull_request.head.ref || github.ref_name }}
+        run: |
+          if [[ "$MODE" == preview ]]; then
+            # mdBook takes the title from here over book.toml's. Nothing in the
+            # build names the commit, so a push that changes no docs builds the
+            # same site again and publishes nothing.
+            export MDBOOK_BOOK__TITLE="tortok (pull request $PR)"
+          fi
+          uv run docs/scripts/build-book.py --ref "$REF"
+      - name: Publish the site or the preview, or remove the preview
+        if: env.CAN_PUBLISH == 'true'
+        env:
+          # A commit needs an author, and a runner has none configured.
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          # A pull request's removal gets one run, and that run can fail or
+          # never start. So every run also takes away whatever previews the
+          # most recently closed pull requests still have.
+          PREVIEW_CLOSED="$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=closed&sort=updated&direction=desc&per_page=100" \
+            --jq '[.[].number] | join(" ")')"
+          export PREVIEW_CLOSED
+          case "$MODE" in
+            site) bash docs/scripts/publish-site.sh site .book/html ;;
+            preview) bash docs/scripts/publish-site.sh preview "$PR" .book/html ;;
+            remove) bash docs/scripts/publish-site.sh remove "$PR" ;;
+          esac
+      - name: Say so on the pull request
+        if: github.event_name == 'pull_request' && env.CAN_PUBLISH == 'true'
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          marker='<!-- docs-preview -->'
+          comments="$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" --paginate \
+            --jq ".[] | select(.body | startswith(\"$marker\")) | .id")"
+          comment="${comments%%$'\n'*}"
+          if [[ "$MODE" == preview ]]; then
+            if ! site="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)"; then
+              echo "::error::GitHub Pages isn't serving this repository's gh-pages branch; docs/architecture/infrastructure.md says how to turn it on"
+              exit 1
+            fi
+            url="${site%/}/pr-preview/pr-$PR/"
+            if [[ -z "$comment" ]]; then
+              # The first preview: its address answers 404 until Pages has
+              # served the push, a minute or so. A later one replaces a page
+              # that is already there, so nothing waits for it.
+              served=no
+              for attempt in $(seq 60); do
+                if curl -fsS --max-time 10 -o /dev/null "$url?$attempt" 2>/dev/null; then
+                  served=yes
+                  break
+                fi
+                sleep 5
+              done
+              if [[ "$served" == no ]]; then
+                echo "::error::the preview is on the gh-pages branch, but GitHub Pages wasn't serving $url after five minutes"
+                exit 1
+              fi
+            fi
+            body="$(printf '%s\n**Docs preview:** %s\n\nIt shows the docs as of %s, a minute or so after each push, and is removed when the pull request closes.' \
+              "$marker" "$url" "${HEAD_SHA:0:7}")"
+          elif [[ -n "$comment" ]]; then
+            body="$(printf '%s\n**Docs preview:** removed. The pull request closed, or no longer changes the docs.' "$marker")"
+          else
+            exit 0
+          fi
+          if [[ -n "$comment" ]]; then
+            gh api --silent -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment" -f body="$body"
+          else
+            gh api --silent "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="$body"
+          fi

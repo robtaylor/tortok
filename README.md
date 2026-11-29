@@ -123,11 +123,17 @@ load. A local backend's feed is empty until it has an account to index
 
 ## Docs
 
+The docs are published as a site at <https://robtaylor.github.io/tortok/>. That
+is the best place to read them: it has the diagrams, which GitHub's view of
+the files doesn't show.
+
 Start with [`docs/architecture/README.md`](docs/architecture/README.md). It
 lists each area of the system with its current-state reference and the
 decisions behind it. Questions not yet decided live in
 [`docs/architecture/open-problems/`](docs/architecture/open-problems/README.md),
 such as how to count views that can be trusted without tracking viewers.
+`uv run docs/scripts/build-book.py` builds the same site locally, if `mdbook`
+and `d2` are installed.
 
 ## Licence
 

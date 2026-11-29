@@ -5,11 +5,12 @@
 #
 #   bash docs/scripts/render-diagrams.sh
 #
-# The SVGs are not committed (.gitignore names them). They are made from the
-# sources wherever they are wanted, so run this to see a diagram in a page.
+# The SVGs are not committed (.gitignore names them). The docs site's build
+# runs this (docs/scripts/build-book.py), which is where the diagrams are
+# meant to be seen. Run it by hand to see one in an editor's preview.
 #
-# Rendering needs d2 (https://d2lang.com; `brew install d2`). The diagrams were
-# written against d2 0.9.0.
+# Rendering needs d2 (https://d2lang.com; `brew install d2`). The site is built
+# with the release .github/workflows/docs-site.yml names.
 
 set -euo pipefail
 shopt -s nullglob
