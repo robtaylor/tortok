@@ -34,19 +34,21 @@ Write all three in the same present tense and a reader can't tell *why we did it
 
 **Status must match the code.** A Status line is a claim about the codebase. Verify it against the implementation before setting it; don't trust the previous status or that a feature "shipped". Don't bump Proposed → Accepted just because a design merged.
 
+**A Status line stays short.** It gives the record's state, its date, and the records that revise it or that it revises. What is and isn't built is listed in the area doc's Implementation status, so that it has one home and a record isn't edited each time the code moves.
+
 ## Index
 
 | # | Title | Status |
 |---|---|---|
 | [0001](0001-webtorrent-end-to-end.md) | Torrent engine is WebTorrent, end to end | Accepted (partial) |
 | [0002](0002-atproto-federation.md) | Federation protocol is AT Protocol | Accepted (partial) |
-| [0003](0003-identity-dids.md) | Identity uses DIDs — `did:plc` default, `did:web` opt-in | Accepted |
+| [0003](0003-identity-dids.md) | Identity uses DIDs — `did:plc` default, `did:web` opt-in | Accepted (partial) |
 | [0004](0004-client-expo-react-native.md) | Client is Expo + React Native + TypeScript | Accepted |
 | [0005](0005-backend-node-appview.md) | Backend stays Node + TypeScript; evolves into an AppView | Accepted (partial) |
 | [0006](0006-migration-from-swift.md) | Migration path from the Swift prototype | Accepted |
-| [0007](0007-signup-and-spam-prevention.md) | Signup UX and spam prevention | Accepted |
-| [0008](0008-seeder-storage-cdn.md) | Seeder, storage, and CDN infrastructure | Accepted |
-| [0009](0009-client-seeding-policy.md) | Phase 2 client seeding scope and policy | Accepted |
+| [0007](0007-signup-and-spam-prevention.md) | Signup UX and spam prevention | Accepted (partial) |
+| [0008](0008-seeder-storage-cdn.md) | Seeder, storage, and CDN infrastructure | Accepted (partial) |
+| [0009](0009-client-seeding-policy.md) | Phase 2 client seeding scope and policy | Accepted (partial) |
 | [0010](0010-bluesky-video-bridge.md) | Bridge Bluesky video posts into the tortok feed (inbound federation) | Accepted (partial) |
 | [0011](0011-monetization-architecture.md) | Monetization architecture — interface-first payout, first-party pool committed, V1 rail gated on Apple + US-incorporation prerequisites | Accepted (partial) |
 | [0012](0012-lexicon-namespace.md) | Lexicon namespace governance | Accepted |

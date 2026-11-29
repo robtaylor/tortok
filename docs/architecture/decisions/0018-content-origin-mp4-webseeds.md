@@ -8,7 +8,7 @@
 
 ## Context
 
-What the code did on 2026-11-10: native clients play each video through WebTorrent, with the torrent's webseed pointing at a single MP4 under `content.tortok.net`, the R2 bucket's custom domain. Web clients play the same MP4 over plain HTTP. The backend still runs an in-process `SeederService`, and `backend/fly.toml` keeps its machine always on (`auto_stop_machines = "off"`) so that seeder stays alive.
+What the code does on 2026-11-28: native clients play each video through WebTorrent, with the torrent's webseed pointing at a single MP4 under `content.tortok.net`, the R2 bucket's custom domain. Web clients play the same MP4 over plain HTTP. No seeder runs. The backend's in-process `SeederService` was removed on 2026-11-12, in Phase 3 Unit 2.5C. When this record was drafted, on 2026-11-10, that seeder still ran, and `backend/fly.toml` kept its machine always on for it.
 
 Decision 0008 set four layers before any of this was built:
 
@@ -26,15 +26,15 @@ The design moved away from three of those without a record saying so:
 
 R2 egress is free (Decision 0008), so an origin peer saves request costs at most, not bandwidth. Phones and browsers reach peers only over WebRTC, so a server-side peer must be reachable over UDP. On Fly that means `fly-global-services` and probably a dedicated IPv4, which tortok had never tested.
 
-On 2026-11-09 the user chose, in the Phase 3 Unit 2.5 rescope, to remove `SeederService` and to keep [Decision 0010](0010-bluesky-video-bridge.md)'s plan of playing bridged Bluesky posts from Bluesky's own HLS rather than re-hosting them.
+On 2026-11-09, in the Phase 3 Unit 2.5 rescope, the project chose to remove `SeederService` and to keep [Decision 0010](0010-bluesky-video-bridge.md)'s plan of playing bridged Bluesky posts from Bluesky's own HLS rather than re-hosting them.
 
 ## Decision
 
 1. **One MP4 per video in R2.** Each tortok video is stored as a single MP4 file, served from `content.tortok.net` behind Cloudflare's cache. tortok encodes no HLS ladder for its own content. Bridged Bluesky posts still play from Bluesky's HLS (Decision 0010); that is playback of someone else's origin, not a tortok format.
 2. **The MP4 is the torrent's webseed.** Every torrent carries the R2 URL in its `urlList` (BEP-19): the file URL for a single-file torrent, the parent directory for a multi-file one. A video with no peers plays entirely from the webseed.
-3. **No always-on origin peer.** The standalone seeder (L2) is not rebuilt, and the backend's `SeederService` is removed in Phase 3 Unit 2.5C. The swarm is the viewers seeding under Decision 0009's policy.
+3. **No always-on origin peer.** The standalone seeder (L2) is not rebuilt, and the backend's `SeederService` is removed, which Phase 3 Unit 2.5C did. The swarm is the viewers seeding under Decision 0009's policy.
 4. **No community seeder in v1.** No seeder image or self-hosting guide ships (L4). Whether tortok later runs seeders, accepts volunteer seeders or adds HTTP mirrors is the [cross-deployment transport open problem](../open-problems/cross-deployment-transport.md).
-5. **Unchanged:** R2 with Cloudflare as the origin and CDN (L1's provider choice), our own WSS trackers (L3), and the self-hosted TURN relay.
+5. **Unchanged:** R2 with Cloudflare as the origin and CDN (L1's provider choice), and our own WSS trackers (L3). The TURN relay is the subject of [Decision 0027](0027-tortok-runs-no-turn-relay.md), not of this record.
 
 ## Alternatives considered
 
@@ -47,7 +47,7 @@ On 2026-11-09 the user chose, in the Phase 3 Unit 2.5 rescope, to remove `Seeder
 
 - One stored file per video, with no transcoding to a segment ladder and no seeder fleet to run.
 - P2P offload comes only from viewers. A cold video is served entirely by R2, so durability is R2's durability, and the transport open problem's mirror and seeder candidates are the way to change that.
-- Once `SeederService` is gone, nothing in the backend needs the machine always on, so `auto_stop_machines` can be revisited.
+- Removing `SeederService` doesn't free the backend's machine to stop when idle. atproto ingest's Jetstream subscriber runs in the same process and needs it always on (Decision 0017).
 - The self-hosted-seeder story from Decision 0008 L4 is out of v1, along with its draw for the self-hosting community.
 - Piece size is now a webseed cost: every piece is an HTTP range request. It's tracked in the transport open problem, because changing it changes the infohash.
 

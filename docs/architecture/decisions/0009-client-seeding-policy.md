@@ -1,8 +1,8 @@
 # Decision 0009: Phase 2 client seeding scope and policy
 
-**Current architecture:** [P2P & torrent engine](../p2p-torrent.md)
+**Current architecture:** [P2P & torrent engine](../p2p-torrent.md#client-seeding-policy)
 
-**Status:** Accepted (2026-04-14). The 2026-04-19 "Drop HLS, webseed-only" amendment below is restated in [Decision 0018](0018-content-origin-mp4-webseeds.md) (proposed).
+**Status:** Accepted (partial) (2026-04-14). The 2026-04-19 "Drop HLS, webseed-only" amendment below is restated in [Decision 0018](0018-content-origin-mp4-webseeds.md) (proposed). [Decision 0027](0027-tortok-runs-no-turn-relay.md) (2026-11-28) removed the relay whose cost was this record's reason for the Wi-Fi gate; the gate itself is unchanged.
 
 **Context.** Phase 2 integrates WebTorrent into the Expo client and
 measures P2P offload for the first time. Two things have to be

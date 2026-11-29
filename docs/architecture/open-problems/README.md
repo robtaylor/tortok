@@ -41,7 +41,7 @@ Each has a `Must resolve by:` header stating the phase that forces it.
   watch the feed before signing in: easier onboarding and sign-in-free
   production smoke tests, against views with no account behind them.
 - **[`feed-ranking.md`](feed-ranking.md)** — resolve by Ramp graduation; the
-  client's local signal recording starts in Unit 2.5D. How a user's feed adapts
+  client already records its local signals (`tortok/lib/watchHistory.ts`). How a user's feed adapts
   to them. Leaning: everything personal (behaviour and context modes) stays on
   the device, which ranks moderated candidates from the AppView with an
   explainable, shareable recipe in a small bounded language.
@@ -65,8 +65,9 @@ three sit in now-completed phases (0–2); kept for the record with their outcom
    Phase 1** — the Expo feed shipped with `expo-video`.
 3. **P2P offload ratio in practice.** Decision 0008's cost envelope assumed ~50%
    of bytes peer-to-peer. **Measured in Phase 2** at 89–91% between two
-   simulators on a local swarm; the real-device tiers (Decisions 0014/0015)
-   validate the number survives real NAT and playback.
+   simulators on a local swarm. Whether the number survives real NAT and
+   playback is for the real-device tiers (Decisions 0014/0015), which haven't
+   run for P2P.
 
 ## Deferred decisions
 
@@ -90,7 +91,9 @@ not forgotten; each gets a real record when the phase that forces it arrives.
   1.0.
 - **AppView running-cost estimate** (back-of-envelope, 2026-04-29). Indexing and
   feed generation add a small fixed cost on top of the Decision 0008 envelope;
-  v1 uses users' existing PDSes so PDS storage and blob egress are zero to us.
+  v1 uses users' existing PDSes, so PDS storage costs us nothing; the AppView
+  does serve posters, avatars and `.torrent` files through its blob route,
+  behind Cloudflare's cache.
   ~$41/mo at 1k DAU, ~$100/mo at 10k, ~$515/mo at 100k. Detailed estimate is
   Phase 4 when real ingest rates are measured.
 - **AppView ingest scale.** Decision 0017 settled the source: the AppView
@@ -100,10 +103,6 @@ not forgotten; each gets a real record when the phase that forces it arrives.
 - **`did:web` migration UX.** In-app flow (DNS verification, PLC op, account
   migration) for power users moving off a `bsky.social`-managed `did:plc` (per
   Decision 0003). Not blocking v1; prototype before promising it.
-- **Legacy account migration.** Phase 1 shipped against the legacy email/password
-  backend; Phase 3 retires the `users` table and affected test/team accounts
-  re-onboard via atproto OAuth. Coordinated with Unit 2.5C of the
-  Phase 3 plan.
 - **R2 reliability and backup strategy.** Weekly backup to Backblaze B2
   (~$5/mo) once the catalog warrants it. Revisit after Phase 4.
 - **Fly.io reliability tolerance trigger.** Define a concrete migration trigger
@@ -113,15 +112,18 @@ not forgotten; each gets a real record when the phase that forces it arrives.
 
 ## Explicitly out of scope (v1)
 
-- **Recording / upload UX.** The `Record` tab is a stub; camera capture is a
-  separate concern. The Android camera and microphone permissions are blocked
-  in `app.json` until then; see [`client.md`](../client.md#implementation-status)
-  for what recording must re-enable.
+- **Camera capture.** The `Record` tab is a stub, and the Android camera and
+  microphone permissions are blocked in `app.json`; see
+  [`client.md`](../client.md#implementation-status) for what recording must
+  re-enable. Publishing a video the user already has is not out of scope: it
+  is Phase 3 Unit 3.
 - **Direct platform monetization via ads or paid content.** tortok serves no
   ads, hosts no paid content, and takes no cut of creator earnings. Creators
-  monetize externally using trustworthy engagement signals published by their
-  PDS, plus the first-party fan-allocated pool (Decision 0011).
-- **Self-hosted PDS tooling.** Deferred to post-v1 per Decision 0005.
+  monetize externally, plus the first-party fan-allocated pool (Decision
+  0011). Nothing publishes engagement signals yet
+  ([`view-counting.md`](view-counting.md)).
+- **Self-hosted PDS tooling.** Parked by Decision 0019; see
+  [`own-pds.md`](own-pds.md).
 - **Payment processing / creator KYC / pool payouts for the V1 rail.** Direction
   set in Decision 0011; rail commitment gated on Apple guidance and the
   US-incorporation decision. The external-monetization path needs no tortok-side

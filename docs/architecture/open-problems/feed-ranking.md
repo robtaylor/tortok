@@ -1,14 +1,14 @@
 # Open problem: How does a user's feed adapt to them?
 
 **Status:** Unresolved. Raised 2026-11-12, after Decision 0023 settled what the bridge indexes.
-**Must resolve by:** Ramp graduation in [`release-plan.md`](../../plans/release-plan.md). Beta can ship the curated feed that is the same for everyone, but keeping engine creators' audiences coming back needs some personalisation. The decision about which signals the client records should come sooner, in Unit 2.5D, so the data exists when ranking arrives.
-**Blocks:** any personalised or ranked feed; the client's local signal store; predictive prefetch.
+**Must resolve by:** Ramp graduation in [`release-plan.md`](../../plans/release-plan.md). Beta can ship the curated feed that is the same for everyone, but keeping engine creators' audiences coming back needs some personalisation. The client already records watch time, completion, loops and skips on the device (`tortok/lib/watchHistory.ts`, built in Unit 2.5D), with no decision record behind which signals it keeps, so the data exists when ranking arrives.
+**Blocks:** any personalised or ranked feed; predictive prefetch.
 **Related decision records:** Decision 0010 (the bridge), Decision 0013 (moderation), Decision 0017 (the AppView's database is a rebuildable index), Decision 0022 (clients learn sources from their AppView), Decision 0023 (what the bridge indexes).
 **Related open problems:** `view-counting.md` (the signals, and what tortok may hold); `signed-out-feed.md` (what signed-out users get).
 
 ## The problem
 
-Today's feed is the same for everyone: every indexed post, newest first (`backend/src/services/feedView.ts`). 2.5D adds bridged Bluesky posts that pass engagement thresholds, which is curation by popularity, not personalisation. Decision 0006's Phase 4 names "feed ranking" without saying what it is, and no decision says how a user's feed should respond to what they watch.
+Today's feed is the same for everyone, newest first (`backend/src/services/feedView.ts`): every playable native post, and the bridged Bluesky posts that passed an engagement threshold and are still being re-checked. That is curation by popularity, not personalisation. The phases table in `CLAUDE.md` gives Phase 4 "feed ranking" without saying what it is, and no decision says how a user's feed should respond to what they watch.
 
 Short-video apps keep people through ranking. TikTok is widely reported to rank on watch time and completion, re-watches, shares (DMs above likes), saves, comment depth, follows after watching and profile visits, plus video metadata and the user's language, country and device. A 2025 short, "I Reverse Engineered TikTok's Algorithm" (The AI Race; unverified claims), describes the other side:
 
@@ -42,14 +42,14 @@ Any candidate must meet these.
 | Shares, profile visits | The client only. `app.bsky.feed.sendInteractions` has events for them, but sending them breaks constraint 1 unless they're aggregated anonymously (see `view-counting.md`) |
 | Saves | No atproto record yet. Bluesky's bookmarks are private to its own AppView. tortok would keep its own locally |
 | Comment depth | Public reply records |
-| Caption, hashtags, language | The record (`text`, hashtags, `langs`) |
+| Caption, hashtags, language | The record: `caption` and `hashtags` on a tortok post, `text`, tags and `langs` on a bridged Bluesky one. A tortok record has no language field, and the index stores no language |
 | Context: time, day, charging, network, headphones | The device, with no permission prompt |
 | Context: activity (still, walking, in a vehicle) | The device, behind an OS permission (Motion & Fitness on iOS, `ACTIVITY_RECOGNITION` on Android), so opt-in |
 
 ## Candidate approaches
 
 1. **Global curation (today).** Newest first plus popularity thresholds, the same for everyone. No behaviour data. Fails the goal of fitting the person; stays as the always-available alternative of constraint 6.
-2. **A Following feed** from the user's atproto follows. They're public records the AppView already sees on Jetstream. Cheap and not algorithmic; a good second tab whatever else is chosen.
+2. **A Following feed** from the user's atproto follows. They're public records on Jetstream, though the AppView doesn't subscribe to them today: its two subscriptions ask only for video posts. Cheap and not algorithmic; a good second tab whatever else is chosen.
 3. **A personalised feed ranked by the AppView** from signals the client reports. This is what centralised apps do. It breaks constraint 1.
 4. **Choice of feed generators.** The client lists several atproto feed generators, tortok's and third parties', and the user picks. Rankers on a server still need the user's signals, so under constraint 1 they can only supply candidates.
 5. **Ranking on the device.** The AppView serves a candidate pool: a few hundred recent and popular posts, already moderated, each with features (hashtags, author, duration, language, public counts). The client ranks them with its local history and context. Collaborative signals ("people like you…") are limited to what public counts and anonymous aggregates give.
@@ -69,7 +69,7 @@ Not a decision. **Approach 6, with approach 2 beside it.**
 - **Prefetch spends a data budget on the ranking's top candidates.** The client starts the first pieces of the likely next videos from peers and webseeds before the swipe, shortening time to first frame. The budget is a setting (Wi-Fi only, a cap in MB), not part of the language.
   - Prefetch is visible to the network: peers and the tracker see the infohash, and R2 sees webseed fetches. That's inherent to P2P, but prefetch shouldn't follow a context-driven schedule that reveals more.
 
-Before ranking exists, **2.5D's client should start recording** watch time, completion, loops and skips locally (MMKV, never sent), so the default recipe has history to start from.
+The client already records watch time, completion, loops and skips locally (MMKV, never sent), so the default recipe will have history to start from.
 
 ## Open questions
 

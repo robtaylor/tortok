@@ -2,7 +2,7 @@
 
 **Current architecture:** [Auth & signup](../auth-signup.md)
 
-**Status:** Accepted. Signup flow revised by [Decision 0019](0019-v1-uses-existing-pds-via-oauth.md) (2026-11-10). The amendment below was written into this record on 2026-04-29; 0019 is the record of that change.
+**Status:** Accepted (partial). Signup flow revised by [Decision 0019](0019-v1-uses-existing-pds-via-oauth.md) (2026-11-10). The amendment below was written into this record on 2026-04-29; 0019 is the record of that change.
 
 **Amendment 2026-04-29.** This decision originally specified a clean,
 TorTok-branded signup with atproto as invisible backend plumbing. That

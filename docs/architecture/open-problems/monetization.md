@@ -12,9 +12,20 @@ primitive) — deferred to V2.
 **Blocks:** First-party pool implementation; in-app surfacing of
 creator payout destinations.
 **Related decision records:** Decision 0002 (AT Protocol + Lexicons), Decision 0005 (AppView),
-**Decision 0011 (monetization architecture)**.
+**Decision 0011 (monetization architecture)**, Decision 0012 (sets the payout
+records' NSIDs), Decision 0013 (moderation, DMCA).
 
 ## The philosophy (decided)
+
+*This section was written before Decision 0011 and holds for everything
+except the first-party pool. Decision 0011 commits tortok to operating
+that pool (item 2), names Stripe with USDC on Base as the leading rail
+(item 4), which brings creator onboarding and KYC with it, and makes the
+US-incorporation question a prerequisite (item 6). So "does not custody
+creator money" and "does not store payout PII" below are true today, when
+nothing is built, and stop being true of the pool if that rail is chosen.
+What the decision keeps is that tortok takes no cut and doesn't profit
+from holding creators' money.*
 
 **TorTok is an attention platform, not a monetization platform.**
 
@@ -42,7 +53,9 @@ This choice is load-bearing. It means TorTok:
   government ID for payouts. The "PII lives outside the PDS" concern
   goes away — there's no payout PII to separate.
 
-What TorTok *does* provide:
+What TorTok *does* provide, once built. Neither of the first two exists
+yet: nothing counts views, the feed serves no bio or links, and the app has
+no creator profile screen ([monetization](../monetization.md)):
 
 - **Trustworthy engagement numbers** (views, likes, shares,
   completion rate) that creators can screenshot and send to sponsors.
@@ -108,14 +121,14 @@ profile page.
 ## Sub-problem B: Optional federated pool→payout primitives
 
 **Status:** Philosophy aligned. Design open.
-**Must resolve by:** Before we announce any pool feature publicly.
-Not blocking v1.
+**Must resolve by:** V2 (Decision 0011, item 8). Not blocking v1.
 
 The user-facing value: "anyone should be able to run a creator pool"
 — a collective of fans contributes to a pool, and the pool operator
 distributes to creators based on some formula (views, likes,
-engagement, equal split). TorTok does not operate the pool. TorTok
-provides the substrate the pool operator reads from.
+engagement, equal split). TorTok does not operate these pools. TorTok
+provides the substrate the pool operator reads from. (The one pool tortok
+does operate is sub-problem C.)
 
 What TorTok needs to expose for this to work:
 
@@ -148,7 +161,7 @@ Sketch lexicons:
 
 // Published by the creator's DID
 {
-  "$type": "app.app.tortok.payout.poolAcceptance",
+  "$type": "app.tortok.payout.poolAcceptance",
   "pool": "did:plc:poolOperator",
   "acceptedTermsHash": "sha256:...",
   "acceptedAt": "..."
@@ -189,12 +202,14 @@ engagement signals the pool formula reads from.
 
 ## Sub-problem C: First-party "support open content" pool
 
-**Status:** Concept aligned, mechanism open.
+**Status:** Direction set by Decision 0011: tortok operates this pool,
+takes no cut, and each fan allocates their own share. The rail is open,
+gated on prerequisites P1 and P2.
 **Must resolve by:** Before any subscription / pool product is
 announced or shipped. Not blocking v1.
 **Added:** 2026-04-17, during release-plan discussion.
 
-The release-plan conversation (`docs/release-plan.md`) settled the
+The release-plan conversation (`docs/plans/release-plan.md`) settled the
 public wedge as **"your videos, your followers, yours to take
 anywhere"** — a creator-and-audience-in-control framing. That framing
 forecloses any monetization mechanism that looks like the platform
@@ -218,9 +233,10 @@ aligned with the wedge ("you control where the money goes").
 Why it doesn't simply collapse into Sub-problem B's "anyone can run
 a pool" model: this one is *first-party*. TorTok would publish it,
 brand it, and onboard fans into it as the default monetization
-surface. That contradicts the existing principle in this file that
-"TorTok does not operate the pool." The contradiction is genuine
-and needs resolving in the eventual monetization decision record.
+surface. That contradicted the principle in this file that "TorTok does not
+operate the pool." Decision 0011 item 2 resolved it: tortok operates this
+one pool, and the principle stands for pools that others run
+(sub-problem B).
 
 **Resolution candidates for the operating mechanism (preserves
 "TorTok does not custody creator money"):**
@@ -327,7 +343,7 @@ rails have real blockers; neither is a drop-in answer.
   onboarding surface.
 
 **Coinbase Commerce (fallback rail for crypto-native fans) —
-ruled out.** Coinbase Commerce is shutting down March 31, 2026.
+ruled out.** Coinbase Commerce was due to shut down on March 31, 2026.
 
 ### Reconciliation
 
@@ -391,7 +407,10 @@ own pool" (Sub-problem B) is V2.
   before approach 6, and only worth building once funders pay against view
   counts, after Decision 0011's payout prerequisites.
 
-**Open sub-questions for the eventual decision record:**
+**Open sub-questions for the eventual decision record.** Decision 0011
+answers the first three in direction: the rail candidates (items 4, 7 and
+9), fan-allocated distribution as the default (item 3), and no cut (item
+2). They stay listed for the detail the rail decision still has to fix:
 
 1. Operating mechanism choice (1 vs 2 vs hybrid above).
 2. Default fan behaviour if they don't manually allocate — split
@@ -421,10 +440,12 @@ Confirming the philosophy-decided part doesn't need any new infra:
 - **Profile records for external links** → already trivial with AT
   Protocol, just a field on the user record. Ship whenever.
 - **Trustworthy view counts** → open problem, already tracked in
-  `view-counting.md`. The resolve-by trigger is already "before
-  monetization," which this file confirms.
-- **No payment processor** → not needed, no decision record change required.
-- **No KYC/PII separation** → not needed. An earlier draft of this
+  `view-counting.md`. Its own header puts the trigger at Phase 4, if the
+  feed ranks on views; money depending on counts is the later one.
+- **No payment processor** → not needed for external monetization. The
+  first-party pool needs one (Decision 0011).
+- **No KYC/PII separation** → not needed for external monetization; the
+  pool's leading rail would bring creator KYC. An earlier draft of this
   file raised a `monetization-PII` concern; it was retracted.
 - **No paid content gating** → not needed, Decision 0008's R2+P2P model
   is untouched.

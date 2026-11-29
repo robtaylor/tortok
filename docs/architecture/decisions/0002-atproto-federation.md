@@ -2,7 +2,7 @@
 
 **Current architecture:** [Federation](../federation.md)
 
-**Status:** Accepted (partial). NSID set by [Decision 0012](0012-lexicon-namespace.md) (2026-04-29). The example record below was edited after acceptance to match `lexicons/app/tortok/video/post.json`; the Lexicon file is authoritative.
+**Status:** Accepted (partial). NSID set by [Decision 0012](0012-lexicon-namespace.md) (2026-04-29). Record shape revised by [Decision 0020](0020-torrent-metadata-as-pds-blob.md) (2026-11-10), which added `torrentBlob` and removed `hlsFallbackUrl`. The example record below was edited after acceptance and is out of date; the Lexicon file is authoritative.
 
 **Context.** Publishing is the central design question. We need federation,
 identity, and attestation. Options surveyed: ActivityPub (the PeerTube /

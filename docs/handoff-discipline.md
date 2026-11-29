@@ -62,7 +62,9 @@ When a handoff's work is done — whether in the next session or several session
 | "Open question: should we X or Y; must decide by phase Z" | A new file under `docs/architecture/open-problems/<name>.md` with the standard `Must resolve by:` header |
 | "Gotcha: Hermes is missing `AbortSignal.throwIfAborted`" | A code comment near the polyfill (`tortok/lib/polyfills.ts`), or `CLAUDE.md` if it cuts across files |
 | "Build dep / env var Z is required for dev" | `.env.example` and the quickstart in the root `README.md`, not a handoff |
-| "Subsystem A doesn't yet do B" | Plan doc as a new open item, or a decision-record-tracked walk-back if it's a deferred design choice |
+| "Subsystem A doesn't yet do B" | The area doc's `## Implementation status` (Deferred), with a plan item when it is scheduled; or a decision-record-tracked walk-back if it's a deferred design choice |
+| "X does Y" (true of the code today) | The area doc in `docs/architecture/` |
+| "What shipped" | `CHANGELOG.md`, `[Unreleased]` |
 | "Run `npm run seed:fixtures` to verify" | The verification block in the relevant plan doc, or the quickstart in the root `README.md` |
 | "Launch criteria: A, B, C must hold before opening signups" | `docs/plans/release-plan.md` |
 

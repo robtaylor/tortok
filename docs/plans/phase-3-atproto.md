@@ -2,13 +2,13 @@
 
 **Status:** Active — the current phase (Decision 0006 Phase 3).
 
-## Status (2026-11-13)
+## Status (2026-11-28)
 
 - ✅ **Unit 0** — Decision 0012 (Lexicon namespace governance) merged; canonical NSID is **`app.tortok.*`** (reverse-DNS rooted at `tortok.app`); schema lives at `lexicons/app/tortok/video/post.json`; AppView+PDS cost note added to Deferred Decisions in [`open-problems/README.md`](../architecture/open-problems/README.md).
-- ✅ **Unit 1** — Standalone Node smoke test (`scripts/atproto-smoke-test.mjs`) round-trips an `app.tortok.video.post` record against `bsky.social` using app-password auth.
+- ✅ **Unit 1** — Standalone Node smoke test (`scripts/atproto-smoke-test.mjs`, since deleted) round-tripped an `app.tortok.video.post` record against `bsky.social` using app-password auth.
 - ✅ **Unit 2** — OAuth round-trip verified end to end on the iOS simulator (2026-05-02). Android and web haven't been verified. `tortok.app` is live on Cloudflare Pages, `@atproto/oauth-client-expo` is integrated, the Hermes polyfills are in `tortok/lib/polyfills.ts`, the login screen pre-fills the last handle, and the auth store has 7 unit tests.
 - ✅ **Unit 2.5** — done 2026-11-13, after a failed first attempt (replanned 2026-05-02, rescoped 2026-11-09). The AppView ingests `app.tortok.video.post` records from Jetstream (2.5A, deployed 2026-11-11) and the feed reads them, with a blob route and runtime sources (2.5B, 2026-11-11). Production runs no legacy auth, write routes or seeder, its legacy tables are dropped, and the app reaches the AppView at `appview.tortok.app`, a setting users can change (2.5C, 2026-11-12). The Bluesky bridge is built, tested, and on in production (2.5D, 2026-11-13), and the final checks passed (2.5E, 2026-11-13). Its sub-phases ran 2.5-0 → 2.5A ingest → 2.5B feed cutover → 2.5C retire legacy → 2.5D Bluesky bridge → 2.5E final checks. It absorbed Units 5 and 6 and most of Unit 4. The question it left open, when the bridge re-reads an author, was settled by Decision 0024 and built on 2026-11-13 (the note under 2.5D step 22).
-- ➡️ **Unit 3** — next; the client publishes `app.tortok.video.post` via the user's PDS.
+- ➡️ **Unit 3** — next; the client publishes `app.tortok.video.post` via the user's PDS. Paused on 2026-11-28 with its scope unsettled: the unit as written covers the record and its blobs, and four things publishing needs are in no unit (see Unit 3).
 - **Unit 4** — not started. Jetstream ingest (2.5A) did most of it; known accounts on sign-in, a check against a PDS other than `bsky.social`, and dead magnets remain.
 - ✅ **Units 5 and 6** — absorbed into 2.5C.
 - **Unit 7** — web cookie auth, not started.
@@ -129,7 +129,7 @@ npx expo install @atproto/oauth-client-expo @atproto/api expo-web-browser react-
 2. **The Expo client is prebuilt** (custom dev client, not Expo Go),
    which MMKV requires. Phase 2's WebTorrent work had already forced
    this.
-3. **Native deep-link scheme.** `app.config.ts` `scheme:
+3. **Native deep-link scheme.** `app.json` `scheme:
    "app.tortok"` (reverse-DNS of the metadata host, **single slash**
    in the URI: `app.tortok:/auth/callback`, not `app.tortok://`).
 
@@ -244,7 +244,7 @@ attempt-1 tables `bridged_posts` and `bridge_cursor`. The DROPs stay in
 the file permanently: they're idempotent and the names won't be reused.
 The R2 `bridged/` prefix is empty and no attempt-1 services survive.
 
-#### 2.5A — Atproto-native ingestion (~1.5–2 days)
+#### 2.5A — Atproto-native ingestion (~1.5–2 days) ✅ DONE 2026-11-11
 
 Goal: tortok-native posts, created by Unit 3 or by `seed-fixtures.mjs`,
 flow into a unified `posts` table that the feed reads from. The legacy
@@ -319,7 +319,6 @@ flow into a unified `posts` table that the feed reads from. The legacy
    - Boot it from `backend/src/index.ts`. Use the `ws` package: the
      Docker image was `node:18-alpine`, which has no global WebSocket. It moved to
      Node 22 on 2026-11-10, so `ws` could now be dropped for the built-in WebSocket.
-     Upgrade Node after 2.5C removes the seeder's native dependencies.
 
 3. **Create `scripts/seed-fixtures.mjs`.** It publishes the five BBB clips
    as `app.tortok.video.post` records from `tortok-dev.bsky.social`.
@@ -332,8 +331,8 @@ flow into a unified `posts` table that the feed reads from. The legacy
    - Records in the collection that aren't fixtures are listed, and
      deleted with `--prune`. The 2026-04-30 localhost smoke-test record
      was deleted on the first run.
-   - Its clip list and torrent builder are shared with
-     `seed-prod-test-content.mjs` (`scripts/lib/test-clips.mjs`), so the
+   - Its clip list and torrent builder (`scripts/lib/test-clips.mjs`) are
+     shared with `upload-test-clips.mjs` and the content server, so the
      infohashes always match R2.
 
 4. **Integration tests** for ingest against a real Postgres (Decision
@@ -356,7 +355,7 @@ them.
    maps `posts` + `profiles` to the feed item; `routes/blob.ts` checks each
    blob against its CID before serving it as immutable.
    - `GET /videos/feed` reads `posts ORDER BY record_created_at DESC`.
-   - Mapping: `at_uri → id`, `profiles` → `user.*`,
+   - Mapping: `at_uri → id`, `profiles` → `author.*`,
      `magnet_link/hls_url → playback`, and `thumbnail_cid`,
      `torrent_cid` and the avatar CID → URLs on the blob route below.
    - `GET /videos/:id` likewise reads `posts`.
@@ -459,7 +458,8 @@ unused once 2.5B and 2.5C land, unless noted):
 - Backend config: `JWT_SECRET` (code, `.env.example`,
   `scripts/init-dev-secrets.sh`); `CONTENT_ORIGIN_URL` (seeder only);
   `kill_timeout`/`auto_stop_machines = "off"` in `fly.toml` revert to
-  scale-to-zero. `TRACKER_URLS` stays: the feed's `sources` list it
+  scale-to-zero (not done, on purpose: ingest's Jetstream subscriber needs
+  the machine always on). `TRACKER_URLS` stays: the feed's `sources` list it
   (`backend/src/config.ts`).
 - Schema: the six legacy tables (step 10).
 - Client: `app/(auth)/register.tsx`; the auth store's `token`, `user`
@@ -723,16 +723,25 @@ layer, the legacy flow retired and the bridge working.
 
 #### What carries forward from attempt 1
 
-All preserved on the `unit-2.5-attempt-1` tag:
+All preserved on the `unit-2.5-attempt-1` tag. Checked against `main` on
+2026-11-28, each is marked with whether it was carried over:
 
-- NSFW self-label filter and Bluesky default-labeler aggregation.
+- NSFW self-label filter and Bluesky default-labeler aggregation. The
+  filter was rebuilt (Decision 0023); the aggregation was decided against
+  there, and nothing subscribes to a labeler.
 - WebTorrent listener leak fix (use `.once()` for the done event,
-  capture and remove the error listener, `setMaxListeners(50)`).
-- Lazy-init OAuth client, so it survives the Expo Router SSR pass.
+  capture and remove the error listener, `setMaxListeners(50)`). Not
+  carried over: `tortok/lib` has none of the three.
+- Lazy-init OAuth client, so it survives the Expo Router SSR pass. Not
+  carried over: `tortok/lib/atproto/oauth.ts` builds the client when the
+  module loads.
 - Hermes polyfills (`AbortSignal.timeout`,
-  `AbortSignal.prototype.throwIfAborted`).
-- Per-segment URL encoding in `bridge.native.ts` (commit 608222b).
-- Per-request bridge logging (commit 25a2ef7).
+  `AbortSignal.prototype.throwIfAborted`). On `main`, in
+  `tortok/lib/polyfills.ts`.
+- Per-segment URL encoding in `bridge.native.ts` (commit 608222b). That
+  commit isn't on `main`; the bridge there encodes the file path whole.
+- Per-request bridge logging (commit 25a2ef7). That commit isn't on
+  `main`; the bridge's logging was written afresh.
 
 #### What doesn't carry forward
 
@@ -779,7 +788,8 @@ All preserved on the `unit-2.5-attempt-1` tag:
    need different automation, and every run depends on live `bsky.social`.
 4. **AppView choice: URL setting now, DID later.** 2.5C adds an in-app
    AppView base-URL setting. Service-DID plus PDS-proxy routing becomes
-   its own unit after Unit 3.
+   its own unit after Unit 3. That unit isn't written yet; it is listed
+   under "Not in any unit" below.
 
 **Out of scope for this unit:** service-DID AppView routing, publishing
 from the app (Unit 3), web cookie auth (Unit 7).
@@ -810,6 +820,28 @@ from the app (Unit 3), web cookie auth (Unit 7).
 repo, visible in Bluesky's web UI or an atproto inspector, and the same
 record appears in the feed within seconds.
 
+**Scope not settled (2026-11-28).** The steps above cover the record and
+its blobs. Four things publishing needs are in no unit:
+
+- Choosing a video. The Record tab is a placeholder, and the app has no
+  picker, camera or encoder package.
+- Getting the file to the content origin. The backend reads no request
+  body; the test clips reached R2 through a script that holds the bucket's
+  credentials. This needs a new public endpoint or a signed upload.
+- Encoding. Phone videos are often HEVC, 4K and high-bitrate, and playback
+  wants one H.264 MP4 laid out for fast start.
+- Making the torrent on the phone, which is where piece size is fixed
+  ([`cross-deployment-transport.md`](../architecture/open-problems/cross-deployment-transport.md)).
+
+Two findings bear on it as well. Nothing enforces Decision 0013's rule that
+sign-up stays with the team until its launch criteria hold, and publishing
+from the app removes the one limit there is
+([moderation](../architecture/moderation.md#implementation-status)). And an
+e2e build's test sign-in keeps no session, so Detox can't yet drive a
+publish ([client](../architecture/client.md#implementation-status)). Seven
+choices on all of this were put on 2026-11-28 and none is answered; the
+"~1–2 days" above predates them.
+
 ### Unit 4 — Known accounts and ingest hardening *(~1 day; scoped down 2026-11-09)*
 
 Jetstream ingest in 2.5A already covers every PDS on the relay, which
@@ -830,13 +862,44 @@ posts in the feed.
 
 ### Unit 7 — Web cookie auth *(~half day, gates web release)*
 
-Switch web token storage from `localStorage` to `HttpOnly` /
-`SameSite` cookies. Backend exposes a tiny session-cookie endpoint
+Move the web session out of storage a script can read, into `HttpOnly` /
+`SameSite` cookies. Today the DID and last handle sit in `localStorage`
+and the OAuth client keeps its tokens in IndexedDB. Backend exposes a tiny session-cookie endpoint
 that wraps the OAuth tokens server-side.
 
 **Done =** the `localStorage` warning above `secureGet` in
 `tortok/stores/auth.ts` no longer applies. The web build's XSS surface
 for auth tokens is reduced.
+
+## Not in any unit
+
+Work that an area doc or a decision records as owed and that no unit
+above holds. Listing it here schedules nothing; it gives each a place to
+be picked up from.
+
+- **AppView by service DID**, reached through the user's PDS (Decision
+  0017 item 4; [federation](../architecture/federation.md#implementation-status)).
+- **OAuth on Android and web**: Android unverified, the web path unable to
+  finish as written, and the lazy-init fix not carried over
+  ([auth-signup](../architecture/auth-signup.md#implementation-status)).
+- **A test of the real OAuth sign-in**, run by hand or nightly (Decision
+  0021 item 4).
+- **The app naming its own STUN servers** (Decision 0027 item 3;
+  [p2p-torrent](../architecture/p2p-torrent.md#trackers-and-turn)).
+- **The app checking a `.torrent` against the record's `infoHash`**
+  (Decision 0020 item 2; [p2p-torrent](../architecture/p2p-torrent.md#implementation-status)).
+- **The prompt for a bridged author to post natively** (Decision 0010
+  item 7), and the **outbound embed** that
+  [`release-plan.md`](release-plan.md) makes a Beta dependency.
+- **A "Create a Bluesky account" button** (Decision 0026, proposed; its
+  spike has one step left).
+- **Sign-up kept to the team**, and the rest of Decision 0013's launch
+  criteria, which [`release-plan.md`](release-plan.md) now lists.
+- **What the docs check of 2026-11-28 found in the code**: the seeding
+  gate lost after backgrounding, the smoke check reaching no native post
+  in production, a native record dated in the future topping the feed
+  ([p2p-torrent](../architecture/p2p-torrent.md#client-seeding-policy),
+  [backend](../architecture/backend.md#implementation-status)).
 
 ## Parallel track (does not block dev work)
 

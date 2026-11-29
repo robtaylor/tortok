@@ -26,8 +26,10 @@ enabled (`app.json`), and Expo Router 6 with typed routes (entry
 5, and client state through Zustand 5.
 
 `app.json` sets the URL scheme `app.tortok` (used as the OAuth redirect), an iOS
-deployment target of 26.3, Android cleartext traffic (for the local dev
-backend), and the `react-native-webrtc` config plugin. P2P uses WebRTC data
+deployment target of 26.3, Android cleartext traffic, and the
+`react-native-webrtc` config plugin. Cleartext is on in every build: the
+torrent bridge serves the player over plain HTTP on the phone's own loopback
+address, and development and e2e builds reach their backend the same way. P2P uses WebRTC data
 channels only, so the app needs no camera, microphone or related access. The
 plugin adds `CAMERA`, `RECORD_AUDIO`, `BLUETOOTH`, `SYSTEM_ALERT_WINDOW` and
 `MODIFY_AUDIO_SETTINGS` to the Android manifest unconditionally, so `app.json`
@@ -119,7 +121,7 @@ The client metadata is bundled at `tortok/assets/oauth-client-metadata.json`
 and must match the hosted `client_id` document,
 `https://tortok.app/.well-known/oauth-client-metadata.json`, whose source is
 `web/public/.well-known/`. The three were identical when checked on
-2026-11-09. It requests scope `atproto transition:generic` and registers two
+2026-11-28. It requests scope `atproto transition:generic` and registers two
 redirect URIs (the app scheme and `https://tortok.app/auth/callback`).
 
 The Zustand auth store (`stores/auth.ts`) holds `did` and `lastHandle`, set

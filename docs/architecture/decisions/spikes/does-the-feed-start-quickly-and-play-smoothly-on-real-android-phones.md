@@ -1,6 +1,6 @@
 # Spike — Does the feed start quickly and play smoothly on real Android phones?
 
-**Status:** Resolved (2026-11-28) — YES; after three fixes found on the way, both kinds of post start within the bar on a low-end and a flagship Android phone, with no stalls.
+**Status:** Resolved (2026-11-28) — YES; after three fixes found on the way, both kinds of post start within the bar on a low-end and a flagship Android phone, with no stalls. This is the question of tier 2 in [Decision 0014](../0014-device-testing-strategy.md), answered once by hand.
 
 <!--
 At resolution, update Status to one of:

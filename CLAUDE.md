@@ -41,8 +41,8 @@ Before doing any non-trivial work, read (in this order):
    have deliberately *not* decided yet, each with a `Must resolve by:`
    header naming the phase that forces it. Index at
    `open-problems/README.md`.
-4. **`docs/plans/<phase>.md`** — the active phase plan with units,
-   status, and exit criteria. Currently `docs/plans/phase-3-atproto.md`;
+4. **`docs/plans/<phase>.md`** — the active phase plan, with its units and
+   what each one's "done" means. Currently `docs/plans/phase-3-atproto.md`;
    finished plans are in `docs/plans/archive/`.
 5. **`docs/handoffs/`** — in-flight working memory (about one file per
    active thread). See `docs/handoff-discipline.md` for the rules.
@@ -122,9 +122,9 @@ bridge is on in production. Unit 3, publishing from the app, is next.
 | **0a** | Clean house | Fix B1–B6, address S1–S4, delete libtorrent stubs, commit WebTorrent seeder wiring with B4 fixed, clean docs | — |
 | **0b** | Extract seeder infra | Own trackers (L3) and R2 content origin (L1) delivered. The standalone seeder (L2) was deployed and then destroyed on 2026-11-04 after the webseed-only spike; no self-hosting guide (L4) exists | — |
 | **1** | Expo skeleton | Expo app logs in against existing backend, vertical feed with `expo-video`, feature parity with Swift prototype minus P2P | — |
-| **2** | Cross-platform P2P | WebTorrent integrated in Expo client, tested on iOS / Android / web simulators, P2P offload measured, Hermes WebRTC validated | Client seeding policy resolved in Decision 0009; execution risks #1 and #3 (see the [Phase-2 spike](docs/architecture/decisions/spikes/phase-2-p2p-offload.md)) |
+| **2** | Cross-platform P2P | WebTorrent integrated in the Expo client on iOS and Android (web plays the webseed over HTTP), P2P offload measured between two iOS simulators, Hermes WebRTC validated | Client seeding policy resolved in Decision 0009; execution risks #1 and #3 (see the [Phase-2 spike](docs/architecture/decisions/spikes/phase-2-p2p-offload.md)) |
 | **3** | atproto integration | atproto OAuth login against user's existing PDS (typically bsky.social), `app.tortok.video.post` Lexicon live, client publishes via `@atproto/api` (Unit 3, not built yet), legacy email/password backend retired (done 2026-11-12) | ~~moderation.md~~ resolved in Decision 0013 (launch criteria gate signup-beyond-team); cross-deployment-transport.md (runtime video sources shipped in Unit 2.5B; piece size and content key layout must be settled before Unit 3 publishes real records); own-pds.md (parked, not blocking) |
-| **4** | AppView cutover | AppView at scale: ingest hardening, view counting, feed ranking. The ingest itself (relay/Jetstream, Decision 0017) and the feed's move off the legacy backend landed early, in Phase 3 Unit 2.5 (2026-11-13) | view-counting.md (if ranking on views) |
+| **4** | AppView cutover | AppView at scale: ingest hardening, view counting, feed ranking. The ingest itself (relay/Jetstream, Decision 0017) and the feed's move off the legacy backend landed early, in Phase 3 Unit 2.5 (2026-11-13) | view-counting.md (if ranking on views); feed-ranking.md (before any ranked or personalised feed); signed-out-feed.md; monetization.md sub-problem A (the payout-destination Lexicon); cross-deployment-transport.md (mirrors or seeders) |
 | **5** | Retire Swift | Swift codebase deleted (done early 2026-04-14) | — |
 
 The Phase-0 punch list that drove phase 0a is archived at
@@ -142,7 +142,8 @@ Most changes don't need a checkpoint. These do:
 
 1. **Before starting a phase.** Confirm scope with the user — phases
    drift, and the user may have reprioritized. A one-line "starting
-   Phase 4, scope is the AppView ingest + feed cutover, anything else?"
+   Phase 4, scope is ingest hardening, view counting and feed ranking,
+   anything else?"
    is enough.
 2. **When an open problem in `open-problems/` becomes blocking.** If the
    work in front of you can't proceed without resolving

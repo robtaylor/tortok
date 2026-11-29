@@ -1,6 +1,6 @@
 # Spike — Bluesky labels on bridged video posts
 
-**Status:** Resolved (2026-11-12) — PARTIAL; self-labels plus periodic `getPosts` labels cover moderation without a labeler subscription, but NSFW policy, opt-out and stream load still need a decision and a measurement.
+**Status:** Resolved (2026-11-12) — PARTIAL; self-labels plus periodic `getPosts` labels cover moderation without a labeler subscription. The NSFW policy and opt-out it left open were decided in [Decision 0023](../0023-bridged-bluesky-posts-what-the-v1-bridge-indexes.md), and the stream's load was measured afterwards ([backend](../../backend.md#bluesky-bridge)).
 
 ## Question
 

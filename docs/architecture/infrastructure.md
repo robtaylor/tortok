@@ -140,6 +140,7 @@ Only the AppView is watched. Nothing checks the tracker beyond Fly's own `/stats
 |---|---|---|
 | Staging, and promoting the image it passed | Production is the only environment and every deploy is a fresh build. Decision 0016 requires staging before public release. | [Environments plan](../plans/environments-staging-production-and-their-checks.md), WS3 |
 | Deploys from CI | Nothing deploys on merge. | The same, WS3 |
+| Schema rehearsal | Decision 0016's commitment 10 and Decision 0017's item 8 have a promotion first boot the candidate image against a restored production backup. There is no staging to boot it in, and nothing restores a backup. | [Environments plan](../plans/environments-staging-production-and-their-checks.md), WS4 |
 | A second tracker region | Decision 0008 puts the tracker in two regions. Both machines are in `lhr`. | None yet |
 | Deploy scripts and CI for the tracker and the site | Each is deployed by hand with no check before or after. | None yet |
 | Leftover secrets | `TURN_SECRET`, `JWT_SECRET` and `INSTANCE_NAME` on `tortok-api` are read by nothing. | None yet |

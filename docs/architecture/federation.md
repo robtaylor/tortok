@@ -112,13 +112,14 @@ Sign-in also depends on `tortok.app`, which tortok runs: a PDS fetches the OAuth
 | Part | Gap | Tracking |
 |---|---|---|
 | Publishing from the app | The app writes no records; recording and upload aren't built. | [Phase 3 plan](../plans/phase-3-atproto.md), Unit 3 |
+| The prompt to post natively | Decision 0010 item 7 has the app invite a bridged post's author to post to tortok. Nothing in the app does. | None yet |
 | Social graph | No follows or likes. They will be Bluesky's `app.bsky.graph.follow` and `app.bsky.feed.like` records (Decision 0012 item 3). | Later phase |
 | Payout Lexicons | `app.tortok.payout.destination` and `app.tortok.payout.pool` (Decision 0012 item 1) aren't written. | [monetization](monetization.md) |
 | AppView by service DID | The app takes an AppView URL. Naming one by its service DID and proxying through the PDS (Decision 0017 item 4) isn't built. | [Phase 3 plan](../plans/phase-3-atproto.md), decision 4 of Unit 2.5 |
 | AppView discovery and self-hosting | No declaration records (Decision 0017 item 6) and no self-hosting guide (item 5). | Phase 4 or later |
 | Labeler subscriptions | The bridge reads the labels on `getPosts` and `getProfiles` replies, and self-labels. No labeler is subscribed to, and tortok runs none (Decisions 0013 and 0023). | [moderation](moderation.md) |
-| Account events | Jetstream `account` events (takedown, deactivation) are ignored. | Phase 4 |
-| `did:web` setup guide | Decision 0019 item 4 says tortok documents the DNS setup. No such guide exists. | None yet |
+| Account events | Ingest ignores Jetstream `account` events. | [backend](backend.md#implementation-status), Phase 4 |
+| `did:web` setup guide | Decisions 0003 and 0019 (item 4) say tortok documents the DNS setup. No such guide exists. | None yet |
 | Own PDS | tortok runs no PDS. | [`open-problems/own-pds.md`](open-problems/own-pds.md) |
 
 ## Decisions behind this

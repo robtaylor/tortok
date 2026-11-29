@@ -2,7 +2,7 @@
 
 Static site for `tortok.app`, served by **Cloudflare Pages** and deployed with `npm run deploy:web` (see below). It hosts the atproto OAuth client metadata document, the OAuth callback shim, and a placeholder marketing page.
 
-The Expo web build deploys separately to the `app.tortok.app` subdomain (option (a) in the Phase 3 plan). That build is not part of this directory.
+The Expo web build is not part of this directory, and nothing builds or deploys it yet. `callback.html` sends a browser sign-in on to `https://app.tortok.app`, where that build is meant to live; no site is there.
 
 ## File layout
 
@@ -27,8 +27,10 @@ atproto OAuth spec, the `client_id` must be a reachable URL; local or
 
 Handles the browser redirect from the user's PDS after OAuth authorization.
 
-- **Native app installed:** deep-links to `app.tortok:/auth/callback?…` so
-  the Expo client receives the params and calls `oauth.handleCallback(url)`.
+- **Native app installed:** tries the deep link `app.tortok:/auth/callback?…`.
+  A sign-in started in the app never comes through this page: the OAuth
+  package redirects straight to the app scheme. The app has no route for a
+  deep link that does arrive this way.
 - **Web build / no app:** loads `@atproto/oauth-client-browser` from
   `esm.sh` and calls `client.callback()` directly, then redirects to
   `https://app.tortok.app`.
@@ -86,5 +88,5 @@ https://dash.cloudflare.com/<ACCOUNT_ID>/pages/view/tortok-web/domains
 
 Click **Add a custom domain** and enter `tortok.app`. Cloudflare will
 automatically add the required DNS record if `tortok.app` is already in your
-account's DNS zone. The script prints this URL each time it runs as a reminder
-until the binding is confirmed.
+account's DNS zone. The script prints this URL every time it runs; it can't tell
+whether the domain is bound.

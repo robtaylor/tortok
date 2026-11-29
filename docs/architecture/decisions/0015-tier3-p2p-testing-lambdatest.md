@@ -1,8 +1,8 @@
 # Decision 0015: Tier-3 real-device P2P testing runs on LambdaTest/TestMu
 
-**Current architecture:** [P2P & torrent engine](../p2p-torrent.md)
+**Current architecture:** [P2P & torrent engine](../p2p-torrent.md#device-testing)
 
-**Status:** Accepted (partial) (2026-11-04). Revises the tier-3 vendor choice of [Decision 0014](0014-device-testing-strategy.md); tiers 1 and 2 of 0014 are unchanged.
+**Status:** Accepted (partial) (2026-11-04). Revises the tier-3 vendor choice of [Decision 0014](0014-device-testing-strategy.md); tiers 1 and 2 of 0014 are unchanged. This record's TURN-relayed path through tortok's own coturn is revised by [Decision 0027](0027-tortok-runs-no-turn-relay.md) (2026-11-28): tortok runs no relay, so the tier would measure peering over STUN alone.
 
 **Context.** Decision 0014 split device testing into three tiers and routed
 tier 3 (P2P × real-device composition) to AWS Device Farm private devices +

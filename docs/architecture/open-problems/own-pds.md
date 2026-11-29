@@ -6,17 +6,20 @@
 of the trigger conditions below fires — at which point this becomes a
 new decision record, not a sketch.
 **Blocks:** nothing in the v1 phase plan.
-**Related decision records:** Decision 0002 (federation protocol), Decision 0003 (identity, as
-amended 2026-04-29), Decision 0005 (backend evolves to AppView), Decision 0006
-(Phase 3 scope, as amended 2026-04-29), Decision 0007 (signup UX, as amended
-2026-04-29).
+**Related decision records:** Decision 0019 (v1 uses each user's existing PDS;
+the record that parks this), Decision 0002 (federation protocol), Decision 0003
+(identity), Decision 0005 (backend evolves to AppView), Decision 0006 (Phase 3
+scope), Decision 0007 (signup UX), Decision 0017 (the AppView reads the network,
+not one PDS) and Decision 0026 (proposed: a button that creates a Bluesky
+account).
 
 ## The question
 
 TorTok's v1 architecture uses whichever PDS the user is already on
 — for the overwhelming majority that is `bsky.social`. We define our
-own Lexicon (`app.tortok.video.post`), run our own AppView, and write
-records into the user's existing repo via `@atproto/api`. We run no
+own Lexicon (`app.tortok.video.post`), run our own AppView, and will write
+records into the user's existing repo (Phase 3 Unit 3; today only
+`scripts/seed-fixtures.mjs` writes any). We run no
 PDS, we do not run signup ourselves, and we do not hold rotation keys.
 
 This decision is reversible. The question is: **under what conditions
@@ -93,7 +96,9 @@ The stock image doesn't do these:
   signalled any change. But we don't control that lever.
 - **Blob-size risk.** `bsky.social` has limits on blob size (currently
   ~1MB for thumbnails; verify before launch). Our thumbnails should
-  fit but this needs measurement.
+  fit but this needs measurement. A record also carries its `.torrent`
+  as a blob of up to 1 MB (Decision 0020). Both kinds are already
+  uploaded to `bsky.social` for the five test clips.
 - **Auth-availability risk.** If `bsky.social` is down, our users
   can't post or sign in. Bluesky's uptime is currently good but it's
   another dependency we don't control.

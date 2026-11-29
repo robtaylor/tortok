@@ -6,8 +6,8 @@ Lightweight by design. tortok is an application, not a published package: an Exp
 
 Cut a release when:
 
-- A user-visible feature or fix lands that you want consumers to be able to pin against.
-- Schema or Command-Line Interface (CLI) changes happened and consumers need a stable reference point.
+- A user-visible feature or fix lands that should reach users as an app build.
+- The AppView's API or the Lexicon changed and clients need a version to match.
 - A meaningful chunk of work in `docs/plans/` is closed (e.g. a phase exits all criteria).
 
 There is no fixed cadence.
@@ -30,7 +30,7 @@ Write the notes in the `[Unreleased]` section of [`CHANGELOG.md`](../CHANGELOG.m
 
 For maintainers cutting a release:
 
-1. **Verify the checks pass.** CI (`.github/workflows/ci.yml`) must be green on `main`: it runs the backend typecheck and tests and the doc linter. The client unit tests and the Detox suite aren't in CI yet, so run them by hand.
+1. **Verify the checks pass.** CI (`.github/workflows/ci.yml`) must be green on `main`: it runs the backend's typecheck and tests, the app's typecheck and unit tests, the script tests and the doc linter. The Detox suite runs in `.github/workflows/e2e.yml` when code changes, so check its last run on `main` too.
 
 2. **Roll the `[Unreleased]` section in [`CHANGELOG.md`](../CHANGELOG.md) into a numbered version block.** Format follows [Keep a Changelog](https://keepachangelog.com/). Update the link references at the bottom. Leave a fresh empty `[Unreleased]` section.
 
@@ -42,11 +42,11 @@ For maintainers cutting a release:
 
 6. **Create a GitHub release** from the tag. Body = the CHANGELOG section for that version.
 
-7. **Deploy.** Backend: `fly deploy` from `backend/`; before public release this goes straight to production (Decision 0016, commitment 12), afterwards it promotes the image staging passed. Web: `npm run deploy:web` from the repo root. App-store builds are not set up yet: there is no `eas.json`.
+7. **Deploy.** Backend: `npm run deploy:backend` from the repo root, which bakes the commit into the image and smoke-checks production afterwards (a bare `fly deploy` leaves `/health` with no SHA, and the smoke check fails on that); before public release this goes straight to production (Decision 0016, commitment 12), afterwards it promotes the image staging passed. Web: `npm run deploy:web` from the repo root. App-store builds are not set up yet: there is no `eas.json`.
 
 ## Release candidates (optional)
 
-During the RC window, `main` **is** the candidate. It stays at `X.Y.Z-rc.N` with the notes still under `[Unreleased]`; each new RC is a `main` commit bumped to the next `-rc.N` and tagged `vX.Y.Z-rc.N`. Publish RCs as prereleases, never marked "Latest", and validate the documented install commands against them.
+During the RC window, `main` **is** the candidate. It stays at `X.Y.Z-rc.N` with the notes still under `[Unreleased]`; each new RC is a `main` commit bumped to the next `-rc.N` and tagged `vX.Y.Z-rc.N`. Publish RCs as prereleases, never marked "Latest", and try each one on a device.
 
 **Don't roll `main` to the final version before the RC validates.** Only promotion rolls `[Unreleased]` into a dated `[X.Y.Z]` block (step 2 above) and bumps to `X.Y.Z`. Rolling first leaves `main` claiming a version that has no release.
 

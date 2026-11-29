@@ -84,7 +84,7 @@ Item numbers are [Decision 0013](decisions/0013-moderation-strategy.md)'s. Its "
 | Adult-content setting and the UK age gate (item 11) | No per-viewer setting, no geo detection and no age-verification provider. Bridged adult posts aren't indexed, so there is nothing to show. | Launch criteria |
 | Appeals (item 6) | An author whose post is kept out isn't told, and has no route to appeal. | None yet |
 | Deletion across the network | No test shows a record deleted on a PDS leaving another AppView, which the launch criteria ask for. | Launch criteria |
-| Account events | Jetstream `account` events are ignored. | Phase 4 ([`federation.md`](federation.md)) |
+| Account events | Jetstream `account` events, which carry takedowns and deactivations, are ignored. | Phase 4 ([`backend.md`](backend.md#implementation-status)) |
 
 ## Decisions behind this
 

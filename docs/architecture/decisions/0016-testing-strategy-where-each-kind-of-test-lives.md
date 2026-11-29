@@ -1,8 +1,8 @@
 # Decision 0016 — Testing strategy — where each kind of test lives
 
-**Status:** Accepted (partial) (2026-11-09). Commitments 3 (self-hosted emulators) and 6 (e2e login through OAuth) revised by [Decision 0021](0021-e2e-on-hosted-runners.md) (2026-11-10). The `/turn/credentials` part of the API contract (commitments 4 and 8) is revised by [Decision 0027](0027-tortok-runs-no-turn-relay.md) (2026-11-28).
+**Status:** Accepted (partial) (2026-11-09). Commitments 3 (self-hosted emulators) and 6 (e2e login through OAuth) revised by [Decision 0021](0021-e2e-on-hosted-runners.md) (2026-11-10). Two parts of the API contract in commitments 4 and 8 are gone: `/.well-known/tortok`, retired by [Decision 0017](0017-appview-postgres-is-a-rebuildable-index.md) item 6, and `/turn/credentials`, revised by [Decision 0027](0027-tortok-runs-no-turn-relay.md) (2026-11-28).
 
-**Current architecture:** [P2P & torrent engine § Device testing](../p2p-torrent.md#device-testing).
+**Current architecture:** [Infrastructure](../infrastructure.md#ci) for CI, the environments and the smoke check; [P2P & torrent engine](../p2p-torrent.md#device-testing) for the device tiers.
 
 **TL;DR.** In the context of a backend that Phase 3 is about to rewrite and a client whose risky behaviour (P2P, playback) only shows up on devices, facing a near-empty test suite and no CI, we chose to put regression effort into Decision 0014's tier-1 emulator gate and into tests for *new* backend code, rather than backfilling unit tests for code scheduled for deletion. We also split the backend into staging and production, with one read-only smoke check run against both and production fed only by images staging has passed. This gets us coverage where failures actually happen, at the cost of leaving the legacy backend effectively untested until it retires and of running a second environment.
 
