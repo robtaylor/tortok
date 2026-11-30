@@ -65,7 +65,7 @@ fly logs -a tortok-api --no-tail | grep -E '\[(bridge|poller)\]' | tail -3
 gh run list --workflow smoke.yml --limit 3
 # Expect: success
 (cd backend && npx jest) # Expect: 187 passed
-npm run test:scripts     # Expect: 30 passed
+npm run test:scripts     # Expect: 35 passed
 (cd tortok && npx jest)  # Expect: 58 passed
 ```
 

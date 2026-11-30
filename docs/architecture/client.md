@@ -286,6 +286,11 @@ relaunch, and sign-out.
 - **Flakes and logs:** on the hosted iOS simulator a tap sometimes never
   reaches the app (the app logs no state change), so `tapVideoUntil()` in
   `e2e/helpers.ts` resends it, and CI logs say `tapping again` when it does.
+  On the hosted Android emulator a system dialog such as "Pixel Launcher
+  isn't responding" can be up before the tests start, and it fails every test
+  by covering the app. So the job first runs `scripts/e2e-android-dialogs.sh`,
+  which closes it and leaves a notice on the run naming it, or fails the step
+  if it won't close.
   A release build's JS logs are in Detox's `device.log` artifact under
   `com.facebook.react.log`, kept for failing tests only.
 

@@ -226,10 +226,11 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           working-directory: tortok
-          # No system error dialogs: a hung system UI on the emulator would
-          # otherwise cover the app ("System UI isn't responding").
+          # No system error dialogs ("Pixel Launcher isn't responding") over the
+          # app: the script says why and how. It is a file because each line
+          # here runs as its own shell, so a loop can't span lines.
           script: |
-            adb shell settings put global hide_error_dialogs 1
+            bash ../scripts/e2e-android-dialogs.sh
             npm run e2e:test:android -- $DETOX_ARGS
       - name: Stop the local stack
         if: always()
