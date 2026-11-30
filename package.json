@@ -9,7 +9,7 @@
     "smoke": "node scripts/smoke.mjs",
     "perf:apk": "bash scripts/perf-apk.sh",
     "playback:report": "node scripts/playback-report.mjs",
-    "test:scripts": "node --test scripts/smoke.test.mjs scripts/playback-report.test.mjs"
+    "test:scripts": "node --test scripts/smoke.test.mjs scripts/playback-report.test.mjs scripts/e2e-android-dialogs.test.mjs"
   },
   "dependencies": {
     "@atproto/api": "^0.13.0",
