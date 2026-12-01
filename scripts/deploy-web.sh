@@ -4,9 +4,9 @@
 # What this does:
 #   1. Validates required env vars (CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID).
 #   2. Creates the Pages project `tortok-web` if it doesn't already exist.
-#   3. Prints a one-time manual step URL if the custom domain (tortok.app)
-#      has not been bound — Wrangler 4.x has no `pages domain` subcommand
-#      so that step cannot be automated.
+#   3. Prints where to bind the custom domain (tortok.app), on every run.
+#      That is a one-time manual step: Wrangler 4.x has no `pages domain`
+#      subcommand, so it cannot be automated or checked here.
 #   4. Deploys web/public/ to the production branch.
 #
 # Idempotent: safe to run multiple times. Project creation is skipped if

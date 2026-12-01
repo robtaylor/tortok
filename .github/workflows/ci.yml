@@ -4,9 +4,10 @@
 # real Postgres (Decision 0016, commitment 2); each test file creates and
 # drops its own database on the service container below.
 # client: the app's typecheck and its unit tests (the Detox suite runs in e2e.yml).
-# scripts: tests for the repo scripts that have them (the smoke check).
+# scripts: the tests of the repo's scripts (`npm run test:scripts`).
 # docs: the doc linter (links, decision index, statuses), as CLAUDE.md asks
-# before every doc commit.
+# before every doc commit, and a check that every page has its place in the
+# docs site's sidebar.
 
 name: CI
 

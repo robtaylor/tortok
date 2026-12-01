@@ -1,22 +1,13 @@
 # Monetization
 
-Monetization is how creators get paid. None of it is built: tortok serves no ads, takes no payments and holds nobody's money, and nothing in the code lets a creator say where they want to be paid. This page says what the code has today that bears on it, and what has been decided.
+Monetization is how creators get paid. None of it is built: tortok serves no ads, takes no payments and holds nobody's money, and nothing in the code lets a creator say where they want to be paid. This page says what has been decided.
 
-*This page describes the code as it is today. The reasons are in the [decisions](#decisions-behind-this) at the end, what isn't built yet is under [Implementation status](#implementation-status), and terms such as PDS and AppView are in the [glossary](../glossary.md).*
+*This page gives what is decided. The reasons are in the [decisions](#decisions-behind-this) at the end, and what is still undecided is in [`open-problems/monetization.md`](open-problems/monetization.md).*
 
 ## In short
 
-- **Nothing is built**, and the code has little for it to build on yet ([What the code has today](#what-the-code-has-today)).
-- **The direction is decided.** [Decision 0011](decisions/0011-monetization-architecture.md) puts payout behind an interface, and commits tortok to a first-party "support open content" pool whose payment rail, the service that moves the money, isn't chosen. tortok takes no cut ([What the decision fixes](#what-the-decision-fixes)).
-- **What is still undecided** is in [`open-problems/monetization.md`](open-problems/monetization.md).
-
-## What the code has today
-
-- The only tortok Lexicon is `app.tortok.video.post` (`lexicons/app/tortok/video/post.json`). There is no `app.tortok.payout.destination`, and the post record has no payment field.
-- The feed gives an author's DID, handle, display name and avatar. It doesn't give their bio, so a link a creator puts there doesn't reach the app.
-- The app has no creator profile screen. Its screens are the feed, a placeholder Record tab, the signed-in user's own Profile tab and login (`tortok/app/`). The one outward link is from a bridged post to its page on Bluesky.
-- The backend has no payment code. Its HTTP surface is `/health`, `/videos` and `/blob` (`backend/src/index.ts`).
-- Nothing counts views. The app keeps a watch history on the device and never sends it ([`client.md`](client.md)), and the backend records none ([`backend.md`](backend.md)).
+- **Nothing is built.** The code has no payment field, no payout record, no creator profile screen and no view counts.
+- **The direction is decided.** [Decision 0011](decisions/0011-monetization-architecture.md) puts payout behind an interface, and commits tortok to a first-party "support open content" pool whose payment rail, the service that moves the money, isn't chosen ([What the decision fixes](#what-the-decision-fixes)).
 
 ## What the decision fixes
 

@@ -14,7 +14,7 @@ tortok-specific extension (`open-problems/`).
 
 | Kind | Lives in | Lifetime | Answers |
 |---|---|---|---|
-| **Architecture reference** | `docs/architecture/<area>.md` | Living; edited in place as the code moves | *What* does the code do now? |
+| **Architecture reference** | `docs/architecture/<area>.md` | Living; edited in place as the design moves | *How* is it designed now? |
 | **Decision** | `docs/architecture/decisions/NNNN-*.md` | Forever; immutable; superseded ones move to `decisions/archive/` | *Why* did we choose this? |
 | **Spike** | `docs/architecture/decisions/spikes/<topic>.md` | Forever, marked Resolved | *Did this idea work?* |
 | **Plan** | `docs/plans/<topic>.md` | Updated as work lands; finished ones move to `plans/archive/` | *What's next, in what order?* |
@@ -73,6 +73,14 @@ plain words, explaining a specialist term where it first appears
 short intro and an `## In short` list before the detail. Those bullets are
 claims about the code too, so they move when it does.
 
+**Keep the docs short.** Every sentence is a claim someone must keep true
+and something a reader must get past. An area doc gives the design, not the
+mechanics: a sentence stays if it would survive a refactor that keeps the
+design, or if it says something no file does. Steps, constants, field lists
+and settings are in the code, so name the file and don't restate it. The
+reason for odd code goes in a comment beside that code. A change to a doc
+should leave it no longer than it found it, unless the design grew.
+
 **The docs site.** `main`'s docs are published as a browsable site at
 <https://robtaylor.github.io/tortok/>, with the diagrams rendered. A pull request
 that changes the docs gets a preview of its own, linked from a comment on the
@@ -88,7 +96,8 @@ needs neither tool, and runs in CI beside the linter. How it works is in
 
 | If you're about to write… | It belongs in… |
 |---|---|
-| "X does Y" (present tense, true today) | the area doc in `docs/architecture/` |
+| "X is responsible for Y", "X promises Y" (the design, true today) | the area doc in `docs/architecture/` |
+| "X does Y in these steps", a constant, a field list, a setting | nowhere: the code says it. If the reason isn't obvious, a comment beside the code |
 | "We chose X over Y because Z" | a new decision record (past tense) |
 | "X is decided but not built yet" | the area doc's `## Implementation status`, plus a plan |
 | "Validate assumption A before accepting Decision NNNN" | a new spike, time-boxed |
@@ -204,9 +213,10 @@ one:
   Context, Decision, Consequences, Alternatives ruled out, and a
   `**Current architecture:**` link to the area doc it shapes. Add a
   back-link from that area doc's "Decisions behind this" section.
-- **The code moved** → edit the relevant **area doc**
+- **The design moved** → edit the relevant **area doc**
   (`docs/architecture/<area>.md`), present tense, and any diagram that
-  shows what moved. Do *not* edit the decision record — its body is frozen.
+  shows what moved. A change to the mechanics alone needs no doc edit. Do
+  *not* edit the decision record — its body is frozen.
 - **Supersede / revise a decision** → write a new record; for a full
   replacement set the old one's Status to `Superseded by Decision NNNN`
   and `doctool.py archive` it; for a partial revision (one aspect), keep

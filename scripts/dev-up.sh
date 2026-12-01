@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Start backend, tracker, and seeder in the background.
+# Start the backend (:8080), the local tracker (:8000) and the content
+# server (:8090, test-content/seeder.mjs) in the background.
 # Logs go to /tmp/tortok-dev/<svc>.log, PIDs to <svc>.pid.
 # Idempotent: skips any service whose port is already in use.
 # Metro is NOT started here — run `npm start` in tortok/ separately.

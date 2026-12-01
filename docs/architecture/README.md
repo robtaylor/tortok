@@ -33,48 +33,29 @@ A video posted to Bluesky takes a shorter path. The bridge in the backend picks 
 
 ## Each part in depth
 
-Each of these pages opens with a short summary and then goes into detail. They're in a reading order: the network a post is published to, the app, the index, delivery, and then what surrounds them.
+They're in a reading order: the network a post is published to, the app, the index, delivery, and then what surrounds them. Each page ends with the decisions behind it.
 
-| Page | What it covers | Decisions behind it |
-|---|---|---|
-| [Federation (atproto)](federation.md) | Identity, the Lexicon, publishing, how the parts speak atproto, outside services | 0002, 0003, 0010, 0012, 0017, 0019, 0020, 0023, 0024, 0025 |
-| [Client (Expo / React Native)](client.md) | The app: build, screens, sign-in, feed and player, web, tests | 0004, 0007, 0009, 0010, 0016, 0017, 0019, 0021, 0022 |
-| [Backend / AppView](backend.md) | The one backend process: routes, database, ingest, the Bluesky bridge, its deployment | 0005, 0006, 0007, 0017 |
-| [P2P & torrent engine](p2p-torrent.md) | The torrent engine in the app, the content origin, the tracker, NAT traversal, seeding, device testing | 0001, 0008, 0009, 0014, 0015, 0016, 0018 (proposed), 0020, 0021, 0022, 0027 |
-| [Auth & signup](auth-signup.md) | OAuth sign-in, sessions, the `tortok.app` site, what isn't gated | 0003, 0007, 0019, 0026 (proposed) |
-| [Moderation](moderation.md) | Labels, what keeps a bridged post out, what nothing moderates | 0013, 0023, 0024, 0025 |
-| [Monetization](monetization.md) | Nothing built; what is decided | 0011, 0012 |
-| [Infrastructure and operations](infrastructure.md) | What runs where, deploys, secrets, CI, the local stacks, the scripts, watching production | 0005, 0008, 0016, 0021, 0027 |
-
-Decision 0006, the migration from the Swift prototype, is project history more than an area of the live system. Its phasing is in the phases table in [`CLAUDE.md`](../../CLAUDE.md) and the [plans](../plans/), and [backend](backend.md) links it for the legacy-backend retirement it schedules.
-
-Every page is written in full, with each claim checked against the code when it was written. All of them were checked against the code again on 2026-11-28. `monetization` is short because none of it is built.
-
-## Where a question is answered
-
-| If you want to know… | Read |
+| Page | What it covers |
 |---|---|
-| What happens between a record being published and a video playing | [federation](federation.md), the sequence diagram |
-| What the backend process is made of, and which part writes which table | [backend](backend.md#database) |
-| Why a bridged post is or isn't in the feed | [backend](backend.md#bluesky-bridge), the lifecycle diagram; [moderation](moderation.md) for the rule |
-| What a Jetstream stream does when it fails | [backend](backend.md#atproto-ingest) |
-| How a native post's bytes get to the player | [p2p-torrent](p2p-torrent.md#torrent-engine) |
-| What state a feed item is in and why it shows a poster | [client](client.md#feed-and-player) |
-| What the app keeps on the device, and where | [client](client.md), the first diagram |
-| What sign-in does, step by step | [auth-signup](auth-signup.md#sign-in) |
-| What is deployed where, and how to deploy it | [infrastructure](infrastructure.md#production) |
-| What a pull request runs, and what the end-to-end tests run against | [infrastructure](infrastructure.md#ci) |
+| [Federation (atproto)](federation.md) | Identity, the record a post is, how the parts speak atproto, and what tortok depends on others to run |
+| [Client (Expo / React Native)](client.md) | The app: screens, sign-in, the feed and player, web, tests |
+| [Backend / AppView](backend.md) | The one backend process: routes, database, ingest, the Bluesky bridge, its deployment |
+| [P2P & torrent engine](p2p-torrent.md) | The torrent engine in the app, the content origin, the tracker, seeding, device testing |
+| [Auth & signup](auth-signup.md) | OAuth sign-in, sessions, the `tortok.app` site, what isn't gated |
+| [Moderation](moderation.md) | What keeps a bridged post out, and what nothing moderates |
+| [Monetization](monetization.md) | Nothing built; what is decided |
+| [Infrastructure and operations](infrastructure.md) | What runs where, deploys, secrets, CI, the local stacks, watching production |
 
 ## How the docs are organised
 
 Each kind of question has one kind of page, so that a reader knows where to look and a writer knows where to put things.
 
-- **What does the code do today?** The pages listed above. They're written in the present tense, and each ends with what is decided and not built yet.
+- **How is it designed today?** The pages listed above. Each gives the design and names the source to read for the mechanics, and ends with what is decided and not built yet.
 - **Why was it built this way?** The [decision records](decisions/README.md). Each records one choice, the alternatives and the reasons, as they stood when it was made. Each page above links the decisions behind it.
 - **What hasn't been decided?** The [open problems](open-problems/README.md). Each names the development phase that forces an answer.
 - **What comes next?** The [plans](../plans/). The current one is [Phase 3](../plans/phase-3-atproto.md), and the [release plan](../plans/release-plan.md) covers the road to a public release.
 
-[`CLAUDE.md`](../../CLAUDE.md) has the rules for where each kind of writing goes. To start a new area page, run `uv run docs/scripts/doctool.py new area "<title>"`, which copies `_template.md`, and add the page to this table and to [`docs/nav.toml`](../nav.toml), the site's sidebar.
+[`CLAUDE.md`](../../CLAUDE.md) has the rules for where each kind of writing goes. To start a new area page, run `uv run docs/scripts/doctool.py new area "<title>"`, which copies `_template.md`, and add the page to the table above and to [`docs/nav.toml`](../nav.toml), the site's sidebar.
 
 ## Diagrams
 
@@ -108,4 +89,4 @@ Rendering needs `d2` (`brew install d2`). `diagrams/_style.d2` holds the shared 
 
 ## The docs as a site
 
-`uv run docs/scripts/build-book.py` builds these docs as a site with a sidebar and search. Every pull request that changes the docs gets that site published as a preview, linked from a comment on the pull request. The sidebar follows the reading order in [`docs/nav.toml`](../nav.toml). [Infrastructure](infrastructure.md#the-docs-as-a-site) says how all of it works.
+These docs are published as a site at <https://robtaylor.github.io/tortok/>, with a sidebar in the reading order of [`docs/nav.toml`](../nav.toml). [Infrastructure](infrastructure.md#the-docs-as-a-site) says how it is built.
