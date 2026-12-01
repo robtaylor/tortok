@@ -52,6 +52,12 @@ What each lever meets today, read from the architecture pages.
 - **How does someone get the app without a store?** Web sign-in, an Android build outside Google Play, or both.
 - **Which dependencies on Bluesky are acceptable?** Its relay, `bsky.social` for handles, and the PLC directory each have an alternative in the protocol. Which ones TorTok should be able to switch away from, and how soon, is open.
 
+## Prior work
+
+- **Bluesky's own analysis is the paper by Kleppmann and others,** [*Bluesky and the AT Protocol: Usable Decentralized Social Media*](https://arxiv.org/abs/2402.03239) (2024). Its aim is "credible exit": anyone could replace Bluesky's services from the same public data, and a user can move PDS or app without losing their identity or followers. It names the gaps itself: Bluesky runs most PDSes, the relay and the main AppView; it runs the PLC directory, which can withhold a DID's history but not alter it; and it holds most users' signing keys.
+- **That paper doesn't cover media.** It notes that blobs live on the PDS and that Bluesky's AppView serves images through its own CDN, but says nothing about a video's availability. TorTok's webseed and tracker sit in exactly that gap, and this page is about them.
+- **The PLC directory is moving to an independent Swiss association**, announced in [September 2025](https://atproto.com/blog/plc-directory-org).
+
 ## What isn't in scope
 
 Moderation is a lever TorTok wants operators to have: each AppView chooses what to index and which labelers to apply (Decision 0013). The aim isn't that nobody can moderate. It is that no single actor's choice applies to everyone, and that a user who disagrees can go elsewhere.
