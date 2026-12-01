@@ -24,13 +24,14 @@ leaves loses their followers. tortok aims to change that default.
   ([Decision 0002](docs/architecture/decisions/0002-atproto-federation.md),
   [Decision 0003](docs/architecture/decisions/0003-identity-dids.md))
 - **No one controls the index.** tortok's server is an AppView, an index
-  built from the public record stream that anyone can rebuild. Anyone can run
-  their own AppView with their own moderation and ranking, and the app lets
-  a user point it at another one.
+  built from the public record stream that anyone can rebuild. The aim is
+  that anyone can run their own, with their own moderation and ranking. The
+  app already lets a user point it at another AppView, and the rest isn't
+  built yet ([Where it is today](#where-it-is-today)).
   ([Decision 0017](docs/architecture/decisions/0017-appview-postgres-is-a-rebuildable-index.md))
 - **Video gets cheaper as the audience grows.** On phones, a viewer seeds the
-  videos it has just watched to other viewers over WebTorrent. It does this
-  only while the app is open, on Wi-Fi, with enough battery. In a
+  videos it has just watched to other viewers over WebTorrent. The policy is
+  to do this only while the app is open, on Wi-Fi, with enough battery. In a
   two-simulator test, peers delivered 89–91% of the bytes. A new or unpopular
   video still starts at once, from an HTTP copy on Cloudflare R2, which
   charges nothing for egress.
@@ -73,12 +74,21 @@ tortok is pre-release, in development Phase 3 (atproto integration).
 - **Working:** sign-in with atproto OAuth, verified on iOS so far; the AppView, which indexes video
   post records from the network and serves the feed; WebTorrent playback,
   prefetch and seeding on iOS and Android; Bluesky's video posts bridged into
-  the feed and played over HLS; and choosing another AppView in the app. Web
-  plays over plain HTTP. tortok's tracker and R2 content origin run on Fly.io
-  and Cloudflare.
+  the feed and played over HLS; and choosing another AppView in the app.
+  tortok's tracker and R2 content origin run on Fly.io and Cloudflare.
+- **What production's feed shows:** video bridged from Bluesky, almost
+  entirely. The app can't publish yet, so tortok's own posts are the
+  project's five test clips.
+- **Working in part:**
+  - Web plays video over plain HTTP, with no P2P. Sign-in there is untested
+    and, from reading the code, can't finish
+    ([auth and signup](docs/architecture/auth-signup.md#implementation-status)).
+  - The Wi-Fi and battery limits on seeding stop being checked once the app
+    has been to the background and back, also from reading the code
+    ([P2P and torrents](docs/architecture/p2p-torrent.md#client-seeding-policy)).
 - **Next (Phase 3 Unit 3):** publishing posts from the app.
 - **Not built yet:** recording and upload, moderation of tortok's own posts,
-  and monetization.
+  ranking of the feed, a guide to running your own AppView, and monetization.
 
 [`CLAUDE.md`](CLAUDE.md) has the development phases and the project's working
 rules. [`docs/plans/phase-3-atproto.md`](docs/plans/phase-3-atproto.md) has
@@ -94,26 +104,34 @@ the current plan.
 | `web/` | Static site for `tortok.app` (OAuth client metadata, callback) |
 | `lexicons/` | The `app.tortok.*` Lexicon definitions |
 | `test-content/` | Test clips, the local tracker and the dev content server |
+| `test-network/` | A throwaway PLC directory and PDS for the end-to-end tests |
 | `scripts/` | Dev, deploy and test scripts |
 | `docs/` | Architecture, decisions, open problems, plans |
 
 ## Quickstart (local development)
 
-You need Node 22 and a Postgres server on `localhost:5432`. Once, before the
-first run:
+You need Node 22 and a Postgres server on `localhost:5432`. To run the app
+you also need Xcode for iOS, or the Android SDK and JDK 17 for Android.
+Once, before the first run:
 
 ```sh
 createdb tortok
+npm install              # the repo root: packages the dev scripts import
 for d in backend test-content tortok; do (cd "$d" && npm install); done
 ```
 
-Then:
+Then, from the repo root:
 
 ```sh
 scripts/dev-up.sh        # backend :8080, tracker :8000, content server :8090
-cd tortok && npm start   # Metro; then open iOS, Android or web
+(cd tortok && npm run ios)   # or `npm run android`
 scripts/dev-down.sh      # stop the background services
 ```
+
+`npm run ios` and `npm run android` generate the native project, build the
+app, install it on the simulator or emulator and start Metro. With the app
+installed, `npm start` starts Metro alone. The app opens on a sign-in screen
+that takes a Bluesky account.
 
 `dev-up.sh` writes logs to `/tmp/tortok-dev/`, and reports a service as
 started before it has finished starting, so look there if the feed doesn't

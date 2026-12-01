@@ -42,12 +42,17 @@ tortok borrows its vocabulary from two places most people haven't met together: 
 
 - **Native post** is a video posted to tortok: an `app.tortok.video.post` record. It plays as a torrent.
 - **Bridged post** is a Bluesky video post that tortok's feed shows. It plays from Bluesky's HLS stream, with no P2P.
-- **The bridge** is the part of the backend that finds Bluesky's video posts, decides which reach the feed, and keeps checking them ([backend](architecture/backend.md#bluesky-bridge)).
+- **The bridge** is the part of the backend that finds Bluesky's video posts, decides which reach the feed, and keeps checking them ([backend](architecture/backend.md#bluesky-bridge)). The app has an unrelated bridge of its own: a small HTTP server on the phone that hands a torrent's video to the player ([P2P and torrents](architecture/p2p-torrent.md#the-bridge)).
+- **Firehose** is the network's stream of every change. In the backend's pages, "the firehose" is the half of the bridge that reads Bluesky's posts from that stream as they are written ([backend](architecture/backend.md#firehose)).
+- **Poller** is the other half of the bridge. It reads each bridged post again from Bluesky's AppView, on a schedule, and decides whether the post stays in the feed ([backend](architecture/backend.md#engagement-poller)).
 - **Qualified** describes a bridged post that has enough likes, reposts or author followers to be shown.
 - **Ingest** is the part of the backend that reads the network's stream and writes native posts into the index ([backend](architecture/backend.md#atproto-ingest)).
 - **Cursor** is the place in a stream the backend has read up to. It's saved, so that a restart resumes from there.
 - **Backfill** is reading an account's records again from its PDS, to catch what the stream missed.
 - **Known account** is an account the backend has seen post a tortok video, or was told about in its settings.
+- **Content server** is a stand-in for the content origin on a developer's machine. It serves the test clips over HTTP, and joins the local tracker as a peer for them ([infrastructure](architecture/infrastructure.md#local-stacks)).
+- **Smoke check** is a read-only check of a running backend: its health, its feed, and that a few of the feed's videos can be fetched. It runs against production every 15 minutes ([backend](architecture/backend.md#smoke-check)).
+- **Perf build** is a build of the app for measuring playback on real phones. Its feed opens without signing in ([client](architecture/client.md#playback-on-real-phones)).
 - **Phase** and **unit.** Development runs in numbered phases, listed in [`CLAUDE.md`](../CLAUDE.md). A unit is one step of a phase's [plan](plans/phase-3-atproto.md).
 
 ## Tools and services

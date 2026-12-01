@@ -751,4 +751,9 @@ Not built: checking named posts through `GET /videos/:id`, as the perf build pin
 - [Decision 0005 — Backend stays Node + TypeScript; evolves into an AppView](decisions/0005-backend-node-appview.md)
 - [Decision 0006 — Migration path from the Swift prototype](decisions/0006-migration-from-swift.md) — phased the legacy feed and email/password backend out (retired in Phase 3 Unit 2.5C).
 - [Decision 0007 — Signup UX and spam prevention](decisions/0007-signup-and-spam-prevention.md) — login is atproto OAuth; the backend holds no passwords.
+- [Decision 0010 — Bridge Bluesky video posts into the feed](decisions/0010-bluesky-video-bridge.md) — the bridge this process runs.
 - [Decision 0017 — The AppView's Postgres is a rebuildable index, one of many](decisions/0017-appview-postgres-is-a-rebuildable-index.md) — Postgres becomes a derived index; clients choose their AppView at runtime.
+- [Decision 0022 — Clients learn extra video sources from their AppView](decisions/0022-clients-learn-extra-video-sources-from-their-appview.md) — the `sources` on each feed item.
+- [Decision 0023 — Bridged Bluesky posts: what the v1 bridge indexes](decisions/0023-bridged-bluesky-posts-what-the-v1-bridge-indexes.md) — which posts the bridge keeps out, by label and opt-out.
+- [Decision 0024 — The bridge keeps only the posts it still re-reads](decisions/0024-the-bridge-keeps-only-the-posts-it-still-re-reads.md) — a bridged post is deleted when its checks end.
+- [Decision 0025 — The feed leaves out a bridged post whose check is overdue](decisions/0025-the-feed-leaves-out-a-bridged-post-whose-check-is-overdue.md) — the feed query's condition on bridged rows.

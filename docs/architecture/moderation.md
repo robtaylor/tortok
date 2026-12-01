@@ -85,7 +85,7 @@ Item numbers are [Decision 0013](decisions/0013-moderation-strategy.md)'s. Its "
 | Part | Gap | Tracking |
 |---|---|---|
 | Sign-up kept to the team | Nothing enforces it. Any account signs in and any account's records are indexed. The app can't publish, and that is the only limit: any other atproto client can write a valid record today, and production would index and serve it. | [Phase 3 plan](../plans/phase-3-atproto.md), Unit 3 |
-| Labeler subscriptions (items 1, 2, 4) | Neither the backend nor the app subscribes to a labeler, and labels aren't passed to the app. | Launch criteria. The [Phase 3 plan](../plans/phase-3-atproto.md) points at [`release-plan.md`](../plans/release-plan.md) for it, which doesn't list it |
+| Labeler subscriptions (items 1, 2, 4) | Neither the backend nor the app subscribes to a labeler, and labels aren't passed to the app. | Launch criteria, in the [release plan](../plans/release-plan.md)'s list from Decision 0013 |
 | A tortok labeler and its review queue (items 5, 10, 12) | tortok runs no labeler, no Ozone and no queue. | Decision 0013 puts Ozone in Phase 4 |
 | Classifier at upload (item 10) | Nothing uploads a video, so nothing classifies one. | Launch criteria; follows Unit 3 |
 | User reports (item 10) | No report endpoint and no report button. | None yet |

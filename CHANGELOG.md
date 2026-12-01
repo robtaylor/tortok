@@ -81,6 +81,7 @@ deciding whether to upgrade.
 
 ### Fixed
 
+- The README's quickstart works on a fresh clone as far as a running app. It left out `npm install` at the repo root, which the content server's imports need, and the first build of the app. Its status now says what production's feed shows, and what works only in part: web, and the seeding limits.
 - A fresh clone's backend starts. `backend/.env.example` set `DATABASE_URL` and `TRACKER_URLS` to nothing, `scripts/dev-up.sh` copied that file to `backend/.env`, and the backend refuses both when they are set but empty. The example now leaves them commented out with their defaults.
 - The Android end-to-end job no longer fails when the emulator's launcher is slow to start. Android put "Pixel Launcher isn't responding" over the app, and every test then failed waiting for the app's window. The job closes any such dialog before the tests begin (`scripts/e2e-android-dialogs.sh`), and fails with the dialog's name if one won't close.
 - Native posts start quickly on a slow Android phone, and the app stays responsive while they load. The app's local video server wrote a whole clip in one go, and until it finished the app couldn't act on the player being ready. On a Moto G22 a clip took 3 seconds to start and held the app up for over 3 seconds; it now starts in about half a second, with hold-ups near 100 ms. The server now waits for the player to take each piece before sending the next.
