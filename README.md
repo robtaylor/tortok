@@ -16,7 +16,7 @@ so that no company sits between creators and their audiences:
 - Video plays peer to peer. Viewers help deliver it to the next viewer, so
   the app gets cheaper to run as it grows.
 
-<video src="https://github.com/user-attachments/assets/ed199f53-eb4b-40fa-afa2-6c4211093d2c" controls muted playsinline></video>
+https://github.com/user-attachments/assets/d9eb9ba5-e437-4ddc-8b65-629eb1b8fed0
 
 ## Why TorTok exists
 
