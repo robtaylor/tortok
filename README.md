@@ -2,6 +2,11 @@
 
 **Your videos. Your followers. Yours to take anywhere.**
 
+[![CI](https://github.com/robtaylor/tortok/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/robtaylor/tortok/actions/workflows/ci.yml)
+[![End-to-end tests](https://github.com/robtaylor/tortok/actions/workflows/e2e.yml/badge.svg?branch=main)](https://github.com/robtaylor/tortok/actions/workflows/e2e.yml)
+[![Production smoke check](https://github.com/robtaylor/tortok/actions/workflows/smoke.yml/badge.svg)](https://github.com/robtaylor/tortok/actions/workflows/smoke.yml)
+[![Docs site](https://github.com/robtaylor/tortok/actions/workflows/docs-site.yml/badge.svg?branch=main)](https://robtaylor.github.io/tortok/)
+
 TorTok is a short-form video app for iOS, Android and the web. It is designed
 so that no company sits between creators and their audiences:
 
