@@ -1,0 +1,44 @@
+# One Jetstream subscription: backend/src/services/jetstream.ts. Native
+# ingest and the bridge's firehose each run one, with its own socket and its
+# own cursor row. Dashed lines are the failures it recovers from.
+# Embedded in docs/architecture/backend.md.
+
+...@_style
+
+direction: down
+
+begin: "start()\nreads the saved cursor" {
+  class: terminal
+}
+connecting: "connecting\nfrom 5 s before the cursor" {
+  class: state
+}
+
+open: "Socket open" {
+  class: group
+
+  reading: "reading\nevents queued, handled one at a time;\nthe cursor moves past each" {
+    class: served
+  }
+  paused: "paused\nsocket not read" {
+    class: state
+  }
+
+  reading -> paused: "1,000 queued"
+  paused -> reading: "500 left"
+}
+
+waiting: "waiting to reconnect\n1 s, doubling to 60 s" {
+  class: gone
+}
+end: "stop()\nfinishes the queue,\nsaves the cursor" {
+  class: terminal
+}
+
+begin -> connecting
+connecting -> open.reading: "socket opens"
+connecting -> waiting: "can't connect" {class: dashed}
+open -> waiting: "resync, queue dropped:\na handler failed, 5,000 queued,\nor nothing heard for a minute" {class: dashed}
+open -> waiting: "Jetstream closes\nthe socket; queue kept" {class: dashed}
+waiting -> connecting: "the delay passes"
+open -> end

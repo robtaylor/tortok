@@ -1,0 +1,83 @@
+# The AppView's tables, from backend/src/db/schema.sql. The schema declares
+# no foreign keys: the dashed lines are the joins and lookups the code makes.
+# Embedded in docs/architecture/backend.md.
+
+...@_style
+
+direction: right
+
+posts: {
+  shape: sql_table
+  at_uri: TEXT {constraint: primary_key}
+  did: TEXT
+  collection: TEXT
+  rkey: TEXT
+  cid: TEXT
+  text: TEXT
+  hashtags: "TEXT[]"
+  duration_ms: INTEGER
+  # One row for two columns: `width` and `height` are reserved words in D2.
+  "width, height": INTEGER
+  thumbnail_cid: TEXT
+  magnet_link: TEXT
+  info_hash: TEXT
+  torrent_cid: TEXT
+  video_cid: TEXT
+  record_created_at: TIMESTAMPTZ
+  indexed_at: TIMESTAMPTZ
+  bridge_checked_at: TIMESTAMPTZ
+  bridge_qualified_at: TIMESTAMPTZ
+  bridge_next_check_at: TIMESTAMPTZ
+}
+
+profiles: {
+  shape: sql_table
+  did: TEXT {constraint: primary_key}
+  handle: TEXT
+  display_name: TEXT
+  avatar_cid: TEXT
+  pds_endpoint: TEXT
+  refreshed_at: TIMESTAMPTZ
+}
+
+bridge_authors: {
+  shape: sql_table
+  did: TEXT {constraint: primary_key}
+  handle: TEXT
+  display_name: TEXT
+  avatar_url: TEXT
+  followers_count: INTEGER
+  nobridge: BOOLEAN
+  refreshed_at: TIMESTAMPTZ
+}
+
+labels: {
+  shape: sql_table
+  subject: TEXT {constraint: primary_key}
+  subject_cid: TEXT {constraint: primary_key}
+  src: TEXT {constraint: primary_key}
+  val: TEXT {constraint: primary_key}
+  neg: BOOLEAN
+  cts: TIMESTAMPTZ
+  exp: TIMESTAMPTZ
+  indexed_at: TIMESTAMPTZ
+}
+
+known_accounts: {
+  shape: sql_table
+  did: TEXT {constraint: primary_key}
+  source: TEXT
+  added_at: TIMESTAMPTZ
+}
+
+ingest_cursor: {
+  shape: sql_table
+  key: TEXT {constraint: primary_key}
+  cursor: BIGINT
+  updated_at: TIMESTAMPTZ
+}
+
+posts.did -> profiles.did: "author" {class: dashed}
+posts.did -> bridge_authors.did: "bridged author" {class: dashed}
+labels.subject -> posts.at_uri: "post label" {class: dashed}
+labels.subject -> bridge_authors.did: "account label" {class: dashed}

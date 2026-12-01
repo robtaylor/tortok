@@ -1,0 +1,469 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Working instructions - TorTok (pull request 94)</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="docs/scripts/site-dfe11b68.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-ab97482f.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-2a130d53.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">TorTok (pull request 94)</h1>
+
+                    <div class="right-buttons">
+                        <a href="https://github.com/robtaylor/tortok" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="tortok--working-instructions-for-claude"><a class="header" href="#tortok--working-instructions-for-claude">TorTok — Working instructions for Claude</a></h1>
+<p>This file tells future Claude sessions where the current architecture
+lives, where the decisions behind it live, where the unresolved
+questions live, what phase of development we’re in, and when to stop
+and check in with the user rather than pushing forward on your own.</p>
+<h2 id="docs-discipline"><a class="header" href="#docs-discipline">Docs discipline</a></h2>
+<p>This project follows the <a href="https://robtaylor.github.io/claude-project-discipline/">Claude Project
+Discipline</a>:
+five kinds of document, each with one home and one lifecycle, plus one
+tortok-specific extension (<code>open-problems/</code>).</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Kind</th><th>Lives in</th><th>Lifetime</th><th>Answers</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Architecture reference</strong></td><td><code>docs/architecture/&lt;area&gt;.md</code></td><td>Living; edited in place as the design moves</td><td><em>How</em> is it designed now?</td></tr>
+<tr><td><strong>Decision</strong></td><td><code>docs/architecture/decisions/NNNN-*.md</code></td><td>Forever; immutable; superseded ones move to <code>decisions/archive/</code></td><td><em>Why</em> did we choose this?</td></tr>
+<tr><td><strong>Spike</strong></td><td><code>docs/architecture/decisions/spikes/&lt;topic&gt;.md</code></td><td>Forever, marked Resolved</td><td><em>Did this idea work?</em></td></tr>
+<tr><td><strong>Plan</strong></td><td><code>docs/plans/&lt;topic&gt;.md</code></td><td>Updated as work lands; finished ones move to <code>plans/archive/</code></td><td><em>What’s next, in what order?</em></td></tr>
+<tr><td><strong>Handoff</strong></td><td><code>docs/handoffs/&lt;topic&gt;-handoff.md</code></td><td>Ephemeral; folded into the others, then deleted</td><td><em>What’s in flight right now?</em></td></tr>
+<tr><td><strong>Open problem</strong> <em>(TorTok extension)</em></td><td><code>docs/architecture/open-problems/&lt;name&gt;.md</code></td><td>Until the forcing phase decides it; then becomes a decision and is deleted</td><td><em>What must we decide, by which phase?</em></td></tr>
+</tbody>
+</table>
+</div>
+<p>The rule the rest depends on: <strong>information has exactly one home, and the
+handoff is the only doc that gets deleted.</strong> Everything that survives a
+session migrates from the handoff into an area doc / decision / spike /
+plan / open-problem / <code>CHANGELOG.md</code> <em>before</em> the handoff is removed.</p>
+<h2 id="read-these-first"><a class="header" href="#read-these-first">Read these first</a></h2>
+<p>Before doing any non-trivial work, read (in this order):</p>
+<ol>
+<li><strong><code>docs/architecture/README.md</code></strong> — the architecture map: each area →
+its current-state reference doc → the decisions behind it. <strong>Start
+here.</strong></li>
+<li><strong><code>docs/architecture/decisions/README.md</code></strong> — the decision index and
+conventions. Decisions live at <code>decisions/NNNN-*.md</code> and are
+immutable past-tense records of <em>why</em>. If a choice is recorded here,
+it is the decision; do not re-litigate without a reason.</li>
+<li><strong><code>docs/architecture/open-problems/</code></strong> — TorTok extension: things we
+have deliberately <em>not</em> decided yet, each with a <code>Must resolve by:</code>
+header naming the phase that forces it. Index at
+<code>open-problems/README.md</code>.</li>
+<li><strong><code>docs/plans/&lt;phase&gt;.md</code></strong> — the active phase plan, with its units and
+what each one’s “done” means. Currently <code>docs/plans/phase-3-atproto.md</code>;
+finished plans are in <code>docs/plans/archive/</code>.</li>
+<li><strong><code>docs/handoffs/</code></strong> — in-flight working memory (about one file per
+active thread). See <code>docs/handoff-discipline.md</code> for the rules.</li>
+</ol>
+<p>If you find architectural intent living somewhere other than these,
+the map is missing something — tell the user so we can fix it.</p>
+<p><strong>Tooling.</strong> <code>docs/scripts/doctool.py</code> (stdlib, run with <code>uv run</code>):
+<code>lint</code> checks links, the decision index, archive placement, forward-links,
+spike/plan statuses, and handoff count — <strong>run it before committing doc
+changes</strong>; <code>archive &lt;file.md&gt;</code> moves a finished plan or superseded
+decision to <code>archive/</code> and repoints every reference (never move these by
+hand); <code>new decision|spike|plan|handoff|area "&lt;title&gt;"</code> scaffolds a new doc.</p>
+<p><strong>Diagrams.</strong> The area docs embed diagrams written in D2 at
+<code>docs/architecture/diagrams/&lt;name&gt;.d2</code>. A diagram is a set of claims about
+the code, like the prose beside it: when the code moves, edit the <code>.d2</code> in
+the same change. The <code>.svg</code> a page embeds is rendered from that source and
+is not committed: the docs site’s build renders them, and
+<code>bash docs/scripts/render-diagrams.sh</code> does it by hand (it needs <code>d2</code>). To
+understand a flow, read the <code>.d2</code> source, which is plain text. The index of
+diagrams is in <code>docs/architecture/README.md</code>.</p>
+<p><strong>Writing.</strong> Follow <code>docs/prose-style.md</code>. Open with the subject and why the
+page exists, say where things stand and not how they got there, and use
+plain words, explaining a specialist term where it first appears
+(<code>docs/glossary.md</code> has the longer explanations). An area doc opens with a
+short intro and an <code>## In short</code> list before the detail. Those bullets are
+claims about the code too, so they move when it does.</p>
+<p><strong>Keep the docs short.</strong> Every sentence is a claim someone must keep true
+and something a reader must get past. An area doc gives the design, not the
+mechanics: a sentence stays if it would survive a refactor that keeps the
+design, or if it says something no file does. Steps, constants, field lists
+and settings are in the code, so name the file and don’t restate it. The
+reason for odd code goes in a comment beside that code. A change to a doc
+should leave it no longer than it found it, unless the design grew.</p>
+<p><strong>The docs site.</strong> <code>main</code>’s docs are published as a browsable site at
+<a href="https://robtaylor.github.io/tortok/">https://robtaylor.github.io/tortok/</a>, with the diagrams rendered. A pull request
+that changes the docs gets a preview of its own, linked from a comment on the
+pull request. <code>uv run docs/scripts/build-book.py</code> builds the same site locally
+(it needs <code>mdbook</code> and <code>d2</code>) and fails on a link the site can’t follow. The
+site’s sidebar is a reading order kept in <code>docs/nav.toml</code>. A new decision,
+spike, plan, open problem or handoff needs no entry there; a new page anywhere
+else does. <code>uv run docs/scripts/build-book.py --check</code> fails until it has one,
+needs neither tool, and runs in CI beside the linter. How it works is in
+<code>docs/architecture/infrastructure.md</code>, under “The docs as a site”.</p>
+<h2 id="where-things-go"><a class="header" href="#where-things-go">Where things go</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>If you’re about to write…</th><th>It belongs in…</th></tr>
+</thead>
+<tbody>
+<tr><td>“X is responsible for Y”, “X promises Y” (the design, true today)</td><td>the area doc in <code>docs/architecture/</code></td></tr>
+<tr><td>“X does Y in these steps”, a constant, a field list, a setting</td><td>nowhere: the code says it. If the reason isn’t obvious, a comment beside the code</td></tr>
+<tr><td>“We chose X over Y because Z”</td><td>a new decision record (past tense)</td></tr>
+<tr><td>“X is decided but not built yet”</td><td>the area doc’s <code>## Implementation status</code>, plus a plan</td></tr>
+<tr><td>“Validate assumption A before accepting Decision NNNN”</td><td>a new spike, time-boxed</td></tr>
+<tr><td>“We must decide X, forced by phase N; here are the candidates”</td><td>an <code>open-problems/&lt;name&gt;.md</code> file (TorTok extension)</td></tr>
+<tr><td>“What’s in flight on thread T and what’s next”</td><td><code>docs/handoffs/&lt;t&gt;-handoff.md</code></td></tr>
+<tr><td>“What shipped in this version”</td><td><code>CHANGELOG.md</code> <code>[Unreleased]</code></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="decisions-are-immutable"><a class="header" href="#decisions-are-immutable">Decisions are immutable</a></h2>
+<p>A decision record is written in past tense, as the state at decision
+time, and its body is <strong>never edited after acceptance</strong>. Only the
+<code>**Status:**</code> line and the <code>**Current architecture:**</code> forward-link
+change. When the <em>code</em> moves, edit the area doc. When a <em>decision</em>
+changes, write a new record that supersedes it (or revises one aspect of
+it — see Decision 0015 revising the tier-3 vendor choice of Decision
+0014) and move any fully-superseded record to <code>decisions/archive/</code> with
+<code>doctool.py archive</code>. <strong>No dated <code>## Amendment</code> blocks.</strong> A Status line
+is a claim about the code — verify it against the implementation before
+setting it.</p>
+<h2 id="handoffs"><a class="header" href="#handoffs">Handoffs</a></h2>
+<p>This project treats handoffs as ephemeral working memory, not
+historical record. When you write one, follow
+<code>docs/handoff-discipline.md</code> — markdown at
+<code>docs/handoffs/&lt;topic&gt;-handoff.md</code>, sibling to (not inside)
+<code>docs/plans/</code>. At resolution, fold the content into decision records /
+area docs / plans / open-problems / code comments, then delete the
+handoff file. Resolved handoffs are removed, not archived; the
+<code>git log -- docs/handoffs/</code> history is the audit trail.</p>
+<p>Skill activations for <code>create_handoff</code> / <code>resume_handoff</code> from external
+Claude Code toolkits will sometimes default to YAML under
+<code>thoughts/shared/handoffs/</code> with database indexing — that doesn’t apply
+here. Override and follow the project convention.</p>
+<h2 id="phases-of-development"><a class="header" href="#phases-of-development">Phases of development</a></h2>
+<p>From Decision 0006. Phases 0a, 0b, 1, 2, and 5 are <strong>complete</strong> (Phase 5
+was executed early since the project was never released — Swift codebase
+deleted 2026-04-14). Phase 2 closed out 2026-04-29 with a two-sim P2P
+test measuring 89–91% offload. We are in <strong>Phase 3</strong>. Its Unit 2.5
+finished on 2026-11-13: the AppView indexes records from Jetstream, the
+feed reads that index, the legacy backend is retired and the Bluesky
+bridge is on in production. Unit 3, publishing from the app, is next.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Phase</th><th>Name</th><th>What it delivers</th><th>Blocks</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>0a</strong></td><td>Clean house</td><td>Fix B1–B6, address S1–S4, delete libtorrent stubs, commit WebTorrent seeder wiring with B4 fixed, clean docs</td><td>—</td></tr>
+<tr><td><strong>0b</strong></td><td>Extract seeder infra</td><td>Own trackers (L3) and R2 content origin (L1) delivered. The standalone seeder (L2) was deployed and then destroyed on 2026-11-04 after the webseed-only spike; no self-hosting guide (L4) exists</td><td>—</td></tr>
+<tr><td><strong>1</strong></td><td>Expo skeleton</td><td>Expo app logs in against existing backend, vertical feed with <code>expo-video</code>, feature parity with Swift prototype minus P2P</td><td>—</td></tr>
+<tr><td><strong>2</strong></td><td>Cross-platform P2P</td><td>WebTorrent integrated in the Expo client on iOS and Android (web plays the webseed over HTTP), P2P offload measured between two iOS simulators, Hermes WebRTC validated</td><td>Client seeding policy resolved in Decision 0009; execution risks #1 and #3 (see the <a href="docs/architecture/decisions/spikes/phase-2-p2p-offload.html">Phase-2 spike</a>)</td></tr>
+<tr><td><strong>3</strong></td><td>atproto integration</td><td>atproto OAuth login against user’s existing PDS (typically bsky.social), <code>app.tortok.video.post</code> Lexicon live, client publishes via <code>@atproto/api</code> (Unit 3, not built yet), legacy email/password backend retired (done 2026-11-12)</td><td><del>moderation.md</del> resolved in Decision 0013 (launch criteria gate signup-beyond-team); cross-deployment-transport.md (runtime video sources shipped in Unit 2.5B; piece size and content key layout must be settled before Unit 3 publishes real records); own-pds.md (parked, not blocking)</td></tr>
+<tr><td><strong>4</strong></td><td>AppView cutover</td><td>AppView at scale: ingest hardening, view counting, feed ranking. The ingest itself (relay/Jetstream, Decision 0017) and the feed’s move off the legacy backend landed early, in Phase 3 Unit 2.5 (2026-11-13)</td><td>view-counting.md (if ranking on views); feed-ranking.md (before any ranked or personalised feed); signed-out-feed.md; monetization.md sub-problem A (the payout-destination Lexicon); cross-deployment-transport.md (mirrors or seeders)</td></tr>
+<tr><td><strong>5</strong></td><td>Retire Swift</td><td>Swift codebase deleted (done early 2026-04-14)</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<p>The Phase-0 punch list that drove phase 0a is archived at
+<a href="docs/plans/archive/phase-0-punch-list.html"><code>docs/plans/archive/phase-0-punch-list.md</code></a>.</p>
+<p><strong>How to use this table.</strong> Before starting a unit of work, identify
+which phase it belongs to. Before <em>finishing</em> a phase, check whether any
+open-problem is listed under the <strong>Blocks</strong> column — if so, those are
+forced decisions, and the next phase should not start until they are
+resolved in a new decision record.</p>
+<h2 id="when-to-stop-and-ask-the-user"><a class="header" href="#when-to-stop-and-ask-the-user">When to stop and ask the user</a></h2>
+<p>Most changes don’t need a checkpoint. These do:</p>
+<ol>
+<li><strong>Before starting a phase.</strong> Confirm scope with the user — phases
+drift, and the user may have reprioritized. A one-line “starting
+Phase 4, scope is ingest hardening, view counting and feed ranking,
+anything else?”
+is enough.</li>
+<li><strong>When an open problem in <code>open-problems/</code> becomes blocking.</strong> If the
+work in front of you can’t proceed without resolving
+<code>view-counting.md</code>, <code>cross-deployment-transport.md</code>, or <code>monetization.md</code> —
+<strong>stop and tell the user</strong>. Do not pick a policy silently. Offer the
+candidate options from the open-problem file and let the user pick.
+The resolution becomes a new decision record.</li>
+<li><strong>When you would contradict an existing decision.</strong> If a task seems
+to require undoing a decision (e.g., “just use libtorrent for this
+one thing”), stop. Decisions are reversible but only deliberately —
+via a superseding record, not a silent edit. Raise the conflict; the
+user decides whether to supersede the decision or re-scope the task.</li>
+<li><strong>Before committing uncommitted architectural changes.</strong> In-flight
+changes that alter the shape of the system (new services, new public
+endpoints, schema changes) get a review before landing. Routine work
+inside a scoped phase does not.</li>
+</ol>
+<h2 id="tests-travel-with-the-code"><a class="header" href="#tests-travel-with-the-code">Tests travel with the code</a></h2>
+<p>A change to the app updates the Detox tests it affects, on both iOS and
+Android, in the same pull request; a change to the backend ships with its
+integration tests. CI (<code>.github/workflows/ci.yml</code> and <code>e2e.yml</code>) runs both on
+every pull request (e2e only when code changes). Don’t merge a code change
+that leaves either red.</p>
+<h2 id="when-not-to-stop"><a class="header" href="#when-not-to-stop">When <em>not</em> to stop</a></h2>
+<ul>
+<li>Routine bug fixes inside an already-scoped phase</li>
+<li>Refactors contained within a single module</li>
+<li>Doc updates that reflect decisions already made</li>
+<li>Adding tests, fixing types, addressing lint</li>
+</ul>
+<h2 id="keeping-the-map-in-sync"><a class="header" href="#keeping-the-map-in-sync">Keeping the map in sync</a></h2>
+<p>When you make an architectural decision or learn something that changes
+one:</p>
+<ul>
+<li><strong>New decision</strong> → <code>uv run docs/scripts/doctool.py new decision "&lt;title&gt;"</code> (scaffolds the next number + index row). Fill in Status,
+Context, Decision, Consequences, Alternatives ruled out, and a
+<code>**Current architecture:**</code> link to the area doc it shapes. Add a
+back-link from that area doc’s “Decisions behind this” section.</li>
+<li><strong>The design moved</strong> → edit the relevant <strong>area doc</strong>
+(<code>docs/architecture/&lt;area&gt;.md</code>), present tense, and any diagram that
+shows what moved. A change to the mechanics alone needs no doc edit. Do
+<em>not</em> edit the decision record — its body is frozen.</li>
+<li><strong>Supersede / revise a decision</strong> → write a new record; for a full
+replacement set the old one’s Status to <code>Superseded by Decision NNNN</code>
+and <code>doctool.py archive</code> it; for a partial revision (one aspect), keep
+the old record Accepted and cross-link (as 0015 ↔ 0014 do). Never a
+dated amendment. Add the arrow to the decision map
+(<code>docs/architecture/diagrams/decision-map.d2</code>).</li>
+<li><strong>Open problem resolved</strong> → write the decision record, then <em>delete</em>
+the <code>open-problems/&lt;name&gt;.md</code> file and update
+<code>open-problems/README.md</code>.</li>
+<li><strong>New open problem</strong> → add <code>open-problems/&lt;name&gt;.md</code> with the standard
+header (Status, Must resolve by, Blocks, Related decisions) and a
+bullet in <code>open-problems/README.md</code>.</li>
+<li><strong>Phase complete</strong> → update this CLAUDE.md’s phases table and the
+active plan in <code>docs/plans/</code>. Decision 0006 is a frozen record of
+the original phasing; don’t edit its body to track progress.</li>
+<li>Then <strong>run <code>uv run docs/scripts/doctool.py lint</code></strong> and clear it before
+committing.</li>
+</ul>
+<h2 id="decisions-are-revisitable-not-frozen"><a class="header" href="#decisions-are-revisitable-not-frozen">Decisions are revisitable (not frozen)</a></h2>
+<p>Immutable does not mean unchangeable. If you find a real reason to
+revisit a decision, say so: “Decision 0004 assumed X; we now know Y;
+here’s what changes” is a valid move. The rule is that the change is
+deliberate and written down — as a <em>new</em> superseding or revising record,
+with current state landing in the area doc — never a silent edit of an
+accepted record.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="docs/handoffs/bluesky-bridge-handoff.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="docs/release-process.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="docs/handoffs/bluesky-bridge-handoff.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="docs/release-process.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

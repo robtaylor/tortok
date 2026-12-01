@@ -1,0 +1,1221 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Phase 3: atproto integration - TorTok</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../docs/scripts/site-dfe11b68.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-f1b2a2ab.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-a5c7ab57.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">TorTok</h1>
+
+                    <div class="right-buttons">
+                        <a href="https://github.com/robtaylor/tortok" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="phase-3--atproto-integration"><a class="header" href="#phase-3--atproto-integration">Phase 3 — atproto integration</a></h1>
+<p><strong>Status:</strong> Active — the current phase (Decision 0006 Phase 3).</p>
+<p>This is the plan for Phase 3, which moves TorTok onto the AT Protocol (atproto), the open network that Bluesky runs on. People sign in with the account they already have, a video post becomes a record in its author’s own repository, and TorTok’s backend becomes an AppView, an index of those records. The plan lists the work as units and says which are done; Unit 3, publishing from the app, is next.</p>
+<h2 id="status-2026-11-28"><a class="header" href="#status-2026-11-28">Status (2026-11-28)</a></h2>
+<ul>
+<li>✅ <strong>Unit 0</strong> — Decision 0012 (Lexicon namespace governance) merged; canonical NSID is <strong><code>app.tortok.*</code></strong> (reverse-DNS rooted at <code>tortok.app</code>); schema lives at <code>lexicons/app/tortok/video/post.json</code>; AppView+PDS cost note added to Deferred Decisions in <a href="../architecture/open-problems/README.html"><code>open-problems/README.md</code></a>.</li>
+<li>✅ <strong>Unit 1</strong> — Standalone Node smoke test (<code>scripts/atproto-smoke-test.mjs</code>, since deleted) round-tripped an <code>app.tortok.video.post</code> record against <code>bsky.social</code> using app-password auth.</li>
+<li>✅ <strong>Unit 2</strong> — OAuth round-trip verified end to end on the iOS simulator (2026-05-02). Android and web haven’t been verified. <code>tortok.app</code> is live on Cloudflare Pages, <code>@atproto/oauth-client-expo</code> is integrated, the Hermes polyfills are in <code>tortok/lib/polyfills.ts</code>, the login screen pre-fills the last handle, and the auth store has 7 unit tests.</li>
+<li>✅ <strong>Unit 2.5</strong> — done 2026-11-13, after a failed first attempt (replanned 2026-05-02, rescoped 2026-11-09). Its sub-phases ran 2.5-0 → 2.5A ingest → 2.5B feed cutover → 2.5C retire legacy → 2.5D Bluesky bridge → 2.5E final checks. It absorbed Units 5 and 6 and most of Unit 4. The question it left open, when the bridge re-reads an author, was settled by Decision 0024 and built on 2026-11-13 (the note under 2.5D step 22).
+<ul>
+<li><strong>2.5A</strong> (deployed 2026-11-11): the AppView ingests <code>app.tortok.video.post</code> records from Jetstream.</li>
+<li><strong>2.5B</strong> (2026-11-11): the feed reads them, with a blob route and runtime sources.</li>
+<li><strong>2.5C</strong> (2026-11-12): production runs no legacy auth, write routes or seeder, its legacy tables are dropped, and the app reaches the AppView at <code>appview.tortok.app</code>, a setting users can change.</li>
+<li><strong>2.5D</strong> (2026-11-13): the Bluesky bridge is built, tested, and on in production.</li>
+<li><strong>2.5E</strong> (2026-11-13): the final checks passed.</li>
+</ul>
+</li>
+<li>➡️ <strong>Unit 3</strong> — next; the client publishes <code>app.tortok.video.post</code> via the user’s PDS. Paused on 2026-11-28 with its scope unsettled: the unit as written covers the record and its blobs, and four things publishing needs are in no unit (see Unit 3).</li>
+<li><strong>Unit 4</strong> — not started. Jetstream ingest (2.5A) did most of it; known accounts on sign-in, a check against a PDS other than <code>bsky.social</code>, and dead magnets remain.</li>
+<li>✅ <strong>Units 5 and 6</strong> — absorbed into 2.5C.</li>
+<li><strong>Unit 7</strong> — web cookie auth, not started.</li>
+<li>✅ <strong>Moderation parallel track</strong> — Decision 0013 landed 2026-04-29 (atproto labelers + illegal-content floor + UK age-verification gate); <code>open-problems/moderation.md</code> deleted.</li>
+</ul>
+<p><strong>Naming.</strong> Decisions 0016 and 0017 were written before the sub-phases were renamed, and call them “Phase A” to “Phase C”. Their “Phase C” is 2.5C here. The release stages in <a href="release-plan.html"><code>release-plan.md</code></a> are Beta, Ramp and 1.0, so no letter means two things.</p>
+<h2 id="context"><a class="header" href="#context">Context</a></h2>
+<p>Phase 2 (cross-platform P2P) signed off 2026-04-29 with a two-iOS-sim
+test measuring 89–91% P2P offload between two peers. Phase 3 is now
+the active phase.</p>
+<p>The original Phase 3 scope was to fork our own atproto PDS, sign users
+up custodially and migrate them. That was reversed on 2026-04-29; see
+<a href="../architecture/open-problems/own-pds.html"><code>open-problems/own-pds.md</code></a>.
+Phase 3 now uses users’ existing atproto identities (typically
+<code>bsky.social</code>) and is much smaller.</p>
+<h2 id="settled-before-the-work-started"><a class="header" href="#settled-before-the-work-started">Settled before the work started</a></h2>
+<p>Three of the four working answers from the 2026-04-29 kickoff are now
+decision records:</p>
+<ul>
+<li><strong>AppView ingest reads the network.</strong> <a href="../architecture/decisions/0017-appview-postgres-is-a-rebuildable-index.html">Decision 0017</a>
+(item 3) has the AppView read the relay through Jetstream. This
+replaced the kickoff answer of polling known PDS hosts.</li>
+<li><strong>The social graph reuses Bluesky’s Lexicons.</strong> Follows and likes are
+<code>app.bsky.graph.follow</code> and <code>app.bsky.feed.like</code> records
+(<a href="../architecture/decisions/0012-lexicon-namespace.html">Decision 0012</a>, item 3).</li>
+<li><strong>Postgres is a rebuildable index.</strong> The legacy tables go; <code>posts</code>
+indexes records from users’ repos, and only a short named list is
+operator-local (<a href="../architecture/decisions/0017-appview-postgres-is-a-rebuildable-index.html">Decision 0017</a>,
+items 1 and 2).</li>
+</ul>
+<p>One is plan scope rather than a decision: <strong>Phase 3 ships no likes or
+follows.</strong> The feed is read-only. The social graph comes in a later
+phase.</p>
+<h2 id="units"><a class="header" href="#units">Units</a></h2>
+<p>Each unit is independently shippable / mergeable. Sizes are
+gut-feeling estimates, not commitments.</p>
+<h3 id="unit-0--pre-work-decisions-half-day--done-2026-04-29"><a class="header" href="#unit-0--pre-work-decisions-half-day--done-2026-04-29">Unit 0 — Pre-work <em>(decisions, ~half day)</em> ✅ DONE 2026-04-29</a></h3>
+<ul>
+<li><strong>decision record: Lexicon namespace governance.</strong> ✅ Decision 0012. Canonical NSID
+prefix is <code>app.tortok.*</code> (reverse-DNS rooted at <code>tortok.app</code>, matching
+the <code>app.bsky.*</code> convention). Schema repo layout, Bluesky-shape reuse
+policy documented.</li>
+<li><strong><code>lexicons/app/tortok/video/post.json</code>.</strong> ✅ Live. Shape diverged
+from the Decision 0002 draft in two ways worth noting:
+<ul>
+<li><code>aspectRatio</code> is <code>{width, height}</code> (matching
+<code>app.bsky.embed.defs#aspectRatio</code>), not the draft’s <code>"9:16"</code> string —
+interop with Decision 0010 inbound bridge.</li>
+<li>The shape is <strong>inlined</strong>, not <code>ref</code>’d to <code>app.bsky.embed.defs</code>,
+avoiding a runtime dependency on Bluesky lexicons being loaded in
+our validator.</li>
+</ul>
+</li>
+<li><strong>AppView + PDS cost back-of-envelope.</strong> ✅ Added to
+the Deferred Decisions in <code>open-problems/README.md</code>.</li>
+</ul>
+<h3 id="unit-1--round-trip-smoke-test-out-of-app-half-day--done-2026-04-30"><a class="header" href="#unit-1--round-trip-smoke-test-out-of-app-half-day--done-2026-04-30">Unit 1 — Round-trip smoke test <em>(out-of-app, ~half day)</em> ✅ DONE 2026-04-30</a></h3>
+<p>Standalone Node script (<code>scripts/atproto-smoke-test.mjs</code>): app-password
+login → create an <code>app.tortok.video.post</code> record against <code>bsky.social</code>.
+It was deleted on 2026-11-10: <code>scripts/seed-fixtures.mjs</code> (2.5A) does
+the same round trip, with the current record shape.</p>
+<p><strong>Verified:</strong></p>
+<ul>
+<li><code>bsky.social</code> accepts third-party <code>app.tortok.*</code> lexicons.</li>
+<li>App-password auth bypasses OAuth’s browser-redirect requirement
+(correct for unattended scripts; production app uses OAuth in Unit 2).</li>
+<li>Result: <code>at://did:plc:teqobv6pqer5nw7roqrgi55v/app.tortok.video.post/3mkphgk54ta2h</code>.</li>
+</ul>
+<p><strong>Notes for Unit 2:</strong></p>
+<ul>
+<li><code>bsky.social</code> <code>createSession</code> is rate-limited to 10/day/account
+(header <code>ratelimit-policy: 10;w=86400</code>). Iterative OAuth dev will
+hit this fast — plan to cache sessions, or have a second test handle.</li>
+<li>Blob upload was deferred (the smoke test creates a record without
+a thumbnail blob); the blob-size check rolls into Unit 3.</li>
+</ul>
+<h3 id="unit-2--client-oauth-login-23-days-revised-2026-05-01--done-2026-05-02-ios"><a class="header" href="#unit-2--client-oauth-login-23-days-revised-2026-05-01--done-2026-05-02-ios">Unit 2 — Client OAuth login <em>(~2–3 days; revised 2026-05-01)</em> ✅ DONE 2026-05-02 (iOS)</a></h3>
+<p><strong>Library choice (revised).</strong> The original plan called for
+<code>expo-auth-session</code>. That was wrong: atproto OAuth requires PAR
+(Pushed Authorization Requests) and DPoP (Demonstrating
+Proof-of-Possession), neither of which <code>expo-auth-session</code> supports.</p>
+<p>Use <strong><code>@atproto/oauth-client-expo</code></strong> instead — official Bluesky
+package, currently <code>0.0.10</code> (pub 2026-02-20), maintained by the atproto
+OAuth lead (Matthieu Sieben). Wraps the same <code>@atproto/oauth-client</code>
+core as <code>oauth-client-browser</code>, adds a native Expo crypto module
+(DPoP key generation), drives <code>expo-web-browser</code>’s
+<code>openAuthSessionAsync</code> (ASWebAuthenticationSession on iOS / Custom
+Tabs on Android), persists state + sessions in <code>react-native-mmkv</code>.
+Web target falls through to <code>oauth-client-browser</code>’s top-level redirect.</p>
+<pre><code class="language-bash">npx expo install @atproto/oauth-client-expo @atproto/api expo-web-browser react-native-mmkv react-native-url-polyfill
+</code></pre>
+<h4 id="prereqs-must-land-before-any-device-install-talks-to-a-real-pds"><a class="header" href="#prereqs-must-land-before-any-device-install-talks-to-a-real-pds">Prereqs (must land before any device install talks to a real PDS)</a></h4>
+<ol>
+<li><strong>Stand up <code>tortok.app</code> static hosting.</strong> atproto OAuth requires
+the <code>client_id</code> to literally <strong>be</strong> the URL of a hosted JSON file
+— typically <code>https://tortok.app/.well-known/oauth-client-metadata.json</code>.
+Until this is live, OAuth cannot complete against a real PDS.
+Reference shape: <code>https://skylight.expo.app/oauth/client-metadata.json</code>
+(Skylight is the canonical live example since Bluesky’s own RN
+client doesn’t yet use OAuth — see “Reference apps” below).
+<ul>
+<li>Resolved: Cloudflare Pages serves <code>web/public/</code> at <code>tortok.app</code>
+(<code>scripts/deploy-web.sh</code>).</li>
+<li>Web build’s redirect URI also needs to live on <code>tortok.app</code>
+(e.g. <code>https://tortok.app/auth/callback</code>), so this hosting needs
+a small <code>auth/callback</code> route or a static page that calls
+<code>oauth.handleCallback()</code>.</li>
+</ul>
+</li>
+<li><strong>The Expo client is prebuilt</strong> (custom dev client, not Expo Go),
+which MMKV requires. Phase 2’s WebTorrent work had already forced
+this.</li>
+<li><strong>Native deep-link scheme.</strong> <code>app.json</code> <code>scheme: "app.tortok"</code> (reverse-DNS of the metadata host, <strong>single slash</strong>
+in the URI: <code>app.tortok:/auth/callback</code>, not <code>app.tortok://</code>).</li>
+</ol>
+<h4 id="implementation-cut"><a class="header" href="#implementation-cut">Implementation cut</a></h4>
+<ul>
+<li><strong>Client metadata file</strong> at <code>tortok/assets/oauth-client-metadata.json</code>
+(bundled) and at <code>tortok.app/.well-known/oauth-client-metadata.json</code>
+(hosted) — same content. Scope: <code>atproto transition:generic</code>
+(Permission Sets are still in flux per discussion #4437; don’t
+adopt yet). <code>redirect_uris</code> includes both <code>app.tortok:/auth/callback</code>
+and <code>https://tortok.app/auth/callback</code>.</li>
+<li><strong>Single client instance</strong> at app start
+(<code>tortok/lib/atproto/oauth.ts</code>), <code>new ExpoOAuthClient({ handleResolver: 'https://bsky.social', clientMetadata })</code>.</li>
+<li><strong>New login screen</strong> replaces <code>tortok/app/(auth)/login.tsx</code>. User
+enters a handle (or PDS host) → <code>await oauth.signIn(handle)</code> →
+resolves to an <code>OAuthSession</code>.</li>
+<li><strong>Auth store integration.</strong> <code>tortok/stores/auth.ts</code> stays zustand
+but its <code>token: string | null</code> shape no longer maps cleanly onto
+an <code>OAuthSession</code>. Two options:
+<ul>
+<li><strong>(a)</strong> Replace <code>token</code> + <code>user</code> with <code>did: string | null</code>, store
+only the DID, restore the live <code>OAuthSession</code> from
+<code>oauth.restore(did)</code> on every cold start. Cleaner.</li>
+<li><strong>(b)</strong> Keep <code>token</code> + <code>user</code> for legacy backend compat during
+Unit 2 → 3 transition; add <code>did</code> alongside; remove the legacy
+fields in Unit 2.5C.</li>
+<li>Pick <strong>(b)</strong> for Unit 2 scope (less churn, no legacy-API breakage
+yet).</li>
+</ul>
+</li>
+<li><strong>Logout</strong> = <code>await session.signOut()</code> (revokes server-side) +
+drop the DID from the store.</li>
+</ul>
+<h4 id="risks"><a class="header" href="#risks">Risks</a></h4>
+<ul>
+<li><strong>Pre-1.0 lib.</strong> <code>0.0.10</code>, sub-fortnightly cadence, single primary
+maintainer. Pin a version, watch the CHANGELOG. Decision 0012’s vendor-risk
+caveat applies here too.</li>
+<li><strong>No first-party reference.</strong> Bluesky’s own <code>social-app</code> still uses
+App Passwords (<code>agent.login(identifier, password)</code> —
+<code>social-app/src/state/session/agent.ts:109</code>); they have not yet
+cut over to OAuth in their RN client. Few public Expo apps do
+this.</li>
+<li><strong>Single-use refresh tokens</strong> mean concurrent XRPC calls from two
+stale <code>Agent</code> instances over the same session can race. The core
+has locking; just don’t construct multiple agents for one session.</li>
+<li><strong>Rate limit during dev.</strong> <code>tortok-dev.bsky.social</code> is 10
+logins/day/account. OAuth flows count against this. Cache sessions
+aggressively in dev.</li>
+</ul>
+<p><strong>Done =</strong> “Sign in with Bluesky” works on iOS simulator, Android
+emulator, and web. Logged-in DID visible in app state. Cold start
+restores the session via <code>oauth.restore(did)</code>. Logout revokes. Only
+the iOS simulator was verified (2026-05-02); Android and web are
+unverified.</p>
+<h3 id="unit-25--atproto-native-cutover--bluesky-bridge-57-days-replanned-2026-05-02-rescoped-2026-11-09--done-2026-11-13"><a class="header" href="#unit-25--atproto-native-cutover--bluesky-bridge-57-days-replanned-2026-05-02-rescoped-2026-11-09--done-2026-11-13">Unit 2.5 — Atproto-native cutover + Bluesky bridge <em>(~5–7 days; replanned 2026-05-02, rescoped 2026-11-09)</em> ✅ DONE 2026-11-13</a></h3>
+<p>Six months passed between the replan and its execution. The rescoped
+version was confirmed on 2026-11-09; the answers to the four
+open questions are under <a href="#decisions-on-the-open-questions-2026-11-09">Decisions on the open questions</a>
+at the end of this unit, and the steps below already reflect them.</p>
+<p><strong>State on 2026-11-09.</strong></p>
+<ul>
+<li><strong>2.5-0 is done.</strong> <code>schema.sql</code> already drops <code>bridged_posts</code> and
+<code>bridge_cursor</code>; the R2 <code>bridged/</code> prefix is empty (checked); no
+attempt-1 services exist in <code>backend/src/services/</code> (only <code>seeder.ts</code>).</li>
+<li><strong>2.5A hasn’t started.</strong> No <code>posts</code> table, no <code>atprotoIngest</code>, no
+<code>seed-fixtures.mjs</code>.</li>
+<li><strong>The test account holds one record,</strong> the 2026-04-30 smoke-test post,
+whose magnet points at <code>ws://localhost:8000</code> and
+<code>http://localhost:8090/bbb-01.mp4</code>. It’s unplayable from anywhere but a
+dev machine, and shows why sources baked into signed records matter.</li>
+<li><strong>The client is broken by the half-done cutover</strong> (see
+<a href="../architecture/client.html#implementation-status"><code>client.md</code></a>): after
+OAuth login the feed never loads, Like does nothing, Profile is blank
+(hiding sign-out), and the Detox login helper targets fields that no
+longer exist. 2.5B and 2.5C fix this.</li>
+<li><strong>Content</strong> is served from <code>content.tortok.net</code>; production’s feed is the
+five BBB clips in the legacy <code>videos</code> table, published by
+<code>scripts/seed-prod-test-content.mjs</code> (same infohashes as the dev clips).</li>
+</ul>
+<p><strong>Why a replan.</strong> The first attempt (preserved on the
+<code>unit-2.5-attempt-1</code> tag, ~30 commits) shipped <code>bridged_posts</code> as a
+sidecar table with a <code>source: 'tortok' | 'bsky'</code> discriminator on the
+feed. Each debugging round revealed the same misalignment: it built
+toward an architecture (legacy native flow + bridged sidecar) that
+Units 4, 5 and 6 were going to demolish anyway. Bisecting to <code>670061a</code>
+(pre-Unit-2.5) showed that the <code>bridge.native.ts</code> and
+WebTorrent-on-Hermes infrastructure is fine. The slow plays and R2 429s
+were data-shape problems, not platform problems. Coding was the easy
+part: the day was 80% problem identification. The replan builds the
+end state directly.</p>
+<p><strong>End state.</strong></p>
+<ul>
+<li>One <code>posts</code> table holding atproto records of either Lexicon
+(<code>app.tortok.video.post</code>, or <code>app.bsky.feed.post</code> with a video
+embed). The at-uri’s collection segment is the discriminator, so
+there’s no <code>source</code> column.</li>
+<li>Federation-equal rendering: a row is a row. The client treats
+<code>app.tortok.*</code> and <code>app.bsky.*</code> posts the same, apart from the
+canonical-link target (tortok.app vs bsky.app), an optional “via
+Bluesky” badge, and how they play (bridged posts play Bluesky’s HLS
+URL; see 2.5D).</li>
+<li>The legacy native auth and write paths are gone (absorbed Units 5
+and 6).</li>
+</ul>
+<h4 id="25-0--cleanup--done"><a class="header" href="#25-0--cleanup--done">2.5-0 — Cleanup ✅ DONE</a></h4>
+<p><code>backend/src/db/schema.sql</code> ends with <code>DROP TABLE IF EXISTS</code> for the
+attempt-1 tables <code>bridged_posts</code> and <code>bridge_cursor</code>. The DROPs stay in
+the file permanently: they’re idempotent and the names won’t be reused.
+The R2 <code>bridged/</code> prefix is empty and no attempt-1 services survive.</p>
+<h4 id="25a--atproto-native-ingestion-152-days--done-2026-11-11"><a class="header" href="#25a--atproto-native-ingestion-152-days--done-2026-11-11">2.5A — Atproto-native ingestion (~1.5–2 days) ✅ DONE 2026-11-11</a></h4>
+<p>Goal: tortok-native posts, created by Unit 3 or by <code>seed-fixtures.mjs</code>,
+flow into a unified <code>posts</code> table that the feed reads from. The legacy
+<code>videos</code> table still exists at the end of this phase; 2.5C drops it.</p>
+<ol start="0">
+<li>
+<p><strong>Lexicon first</strong> (<a href="../architecture/decisions/0020-torrent-metadata-as-pds-blob.html">Decision 0020</a>):
+add the optional <code>torrentBlob</code> and drop <code>hlsFallbackUrl</code>, so the
+fixtures are published with their <code>.torrent</code> from the start.</p>
+</li>
+<li>
+<p><strong>Append the <code>posts</code> table to <code>backend/src/db/schema.sql</code>:</strong></p>
+<pre><code class="language-sql">CREATE TABLE IF NOT EXISTS posts (
+  at_uri TEXT PRIMARY KEY,            -- at://did/collection/rkey
+  did TEXT NOT NULL,
+  collection TEXT NOT NULL,           -- 'app.tortok.video.post' | 'app.bsky.feed.post'
+  rkey TEXT NOT NULL,
+  cid TEXT NOT NULL,                  -- record CID (for revision tracking)
+  -- Content
+  text TEXT,
+  video_cid TEXT,                     -- the video blob's CID
+  thumbnail_cid TEXT,                 -- poster blob; URL built at read time
+  duration_ms INTEGER,
+  width INTEGER,                      -- the record's aspectRatio
+  height INTEGER,
+  hashtags TEXT[],
+  -- Playback: magnet for app.tortok rows, hls_url for app.bsky rows
+  magnet_link TEXT,
+  info_hash TEXT,
+  torrent_cid TEXT,                   -- torrentBlob (Decision 0020)
+  hls_url TEXT,
+  -- Lifecycle
+  record_created_at TIMESTAMPTZ NOT NULL,
+  indexed_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_posts_collection_created
+  ON posts (collection, record_created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_posts_did ON posts (did);
+</code></pre>
+<p><code>collection</code> is already part of <code>at_uri</code>; the column is a
+denormalized index helper. Posts store blob CIDs, not URLs: the feed
+builds URLs on the AppView’s blob route (step 5).</p>
+<p>Alongside it, append:</p>
+<ul>
+<li><strong><code>profiles</code></strong>: DID, handle, display name, avatar CID, PDS endpoint
+and refreshed-at. Feed reads join it, so a profile change updates
+one row. The PDS endpoint is needed to fetch blobs.</li>
+<li><strong><code>ingest_cursor</code></strong> and <strong><code>known_accounts</code></strong>, the operator-local
+tables of Decision 0017 item 2. <code>known_accounts</code> records how each
+DID became known (seen on Jetstream, or from the env seed list).</li>
+</ul>
+</li>
+<li>
+<p><strong>Create <code>backend/src/services/atprotoIngest.ts</code>.</strong></p>
+<ul>
+<li>Subscribe to Jetstream with <code>wantedCollections=app.tortok.video.post</code>,
+so new, updated and deleted records arrive as events. Attempt 1 ran a
+Jetstream subscriber (<code>wss://jetstream2.us-east.bsky.network/subscribe</code>)
+with a persisted cursor; reuse that shape. Jetstream carries records
+from every PDS on the relay, so ingest isn’t limited to <code>bsky.social</code>.</li>
+<li>Validate each record against the Lexicon before indexing: required
+fields, size limits, and a magnet whose infohash matches <code>infoHash</code>.
+A hand-written validator for this one record type, with tests.</li>
+<li>Resolve each author from the source, not from Bluesky’s AppView: the
+DID document (PLC directory or <code>did:web</code>) gives the handle and PDS,
+and the PDS’s <code>app.bsky.actor.profile</code> record gives the rest.</li>
+<li>UPSERT into <code>posts</code> keyed by <code>at_uri</code>; replace a row only when its
+<code>cid</code> changed. Delete events DELETE by <code>at_uri</code>. Tombstones are a
+Phase 4 concern.</li>
+<li>Backfill with <code>com.atproto.repo.listRecords</code> for each account in the
+known-account list, on boot and when an account is added. Decision
+0017 (item 2) makes that list operator-local data the rebuild depends
+on, so persist it, and persist the Jetstream cursor.</li>
+<li>Save the cursor every few seconds, and rewind a few seconds on
+reconnect; the idempotent upsert absorbs the replay.</li>
+<li>Boot it from <code>backend/src/index.ts</code>. Use the <code>ws</code> package: the
+Docker image was <code>node:18-alpine</code>, which has no global WebSocket. It moved to
+Node 22 on 2026-11-10, so <code>ws</code> could now be dropped for the built-in WebSocket.</li>
+</ul>
+</li>
+<li>
+<p><strong>Create <code>scripts/seed-fixtures.mjs</code>.</strong> It publishes the five BBB clips
+as <code>app.tortok.video.post</code> records from <code>tortok-dev.bsky.social</code>.</p>
+<ul>
+<li>It reuses the torrent logic of <code>seed-prod-test-content.mjs</code>: same
+infohashes, <code>content.tortok.net</code> webseeds, the poster uploaded as
+the thumbnail blob, and the <code>.torrent</code> uploaded as <code>torrentBlob</code>.</li>
+<li>It uses app-password auth and caches the session, because the account
+allows 10 logins a day.</li>
+<li>It’s idempotent: records that already exist are skipped.</li>
+<li>Records in the collection that aren’t fixtures are listed, and
+deleted with <code>--prune</code>. The 2026-04-30 localhost smoke-test record
+was deleted on the first run.</li>
+<li>Its clip list and torrent builder (<code>scripts/lib/test-clips.mjs</code>) are
+shared with <code>upload-test-clips.mjs</code> and the content server, so the
+infohashes always match R2.</li>
+</ul>
+</li>
+<li>
+<p><strong>Integration tests</strong> for ingest against a real Postgres (Decision
+0016, commitment 2). Tests for the bridged <code>app.bsky.feed.post</code> shape
+land with the bridge in 2.5D; 2.5A only checks that ingest ignores it.</p>
+</li>
+</ol>
+<p><strong>Done =</strong> running <code>seed-fixtures.mjs</code> publishes five records; within
+seconds the ingest worker has copied them to <code>posts</code>, and
+<code>SELECT * FROM posts WHERE collection = 'app.tortok.video.post'</code>
+returns those five rows. Restarting the backend with an empty <code>posts</code>
+table refills it from backfill.</p>
+<h4 id="25b--feed-cutover--client-fixes-1-day--done-2026-11-11"><a class="header" href="#25b--feed-cutover--client-fixes-1-day--done-2026-11-11">2.5B — Feed cutover + client fixes (~1 day) ✅ DONE 2026-11-11</a></h4>
+<p>Goal: the feed reads <code>posts</code>, not <code>videos</code>, and the client works after
+OAuth login. The legacy write routes still exist but nothing calls
+them.</p>
+<ol start="5">
+<li>
+<p>✅ <strong>Modify <code>backend/src/routes/videos.ts</code>.</strong> Done: <code>services/feedView.ts</code>
+maps <code>posts</code> + <code>profiles</code> to the feed item; <code>routes/blob.ts</code> checks each
+blob against its CID before serving it as immutable.</p>
+<ul>
+<li><code>GET /videos/feed</code> reads <code>posts ORDER BY record_created_at DESC</code>.</li>
+<li>Mapping: <code>at_uri → id</code>, <code>profiles</code> → <code>author.*</code>,
+<code>magnet_link/hls_url → playback</code>, and <code>thumbnail_cid</code>,
+<code>torrent_cid</code> and the avatar CID → URLs on the blob route below.</li>
+<li><code>GET /videos/:id</code> likewise reads <code>posts</code>.</li>
+<li><strong>Blob route</strong> <code>GET /blob/:did/:cid</code>: fetch the blob once from the
+author’s PDS and return it with <code>Cache-Control: immutable</code>, so
+Cloudflare caches it for good. A CID names its content, so the
+cache can’t go stale. It serves posters, avatars and <code>.torrent</code>
+files, keeping images on a CDN as the legacy R2 posters are today.</li>
+</ul>
+</li>
+<li>
+<p>✅ <strong>Runtime sources</strong>, per <a href="../architecture/decisions/0022-clients-learn-extra-video-sources-from-their-appview.html">Decision 0022</a>
+(the AppView supplies them; the Phase 3 requirement in
+<a href="../architecture/open-problems/cross-deployment-transport.html"><code>cross-deployment-transport.md</code></a>).
+Each feed item carries a <code>sources</code> object beyond its magnet, holding
+extra webseed URLs and extra tracker URLs. The AppView lists its own
+trackers (<code>TRACKER_URLS</code>) and, once mirrors exist, webseeds for copies it
+knows of; today <code>webseeds</code> is empty.
+The client passes them to WebTorrent’s
+<code>client.add(magnet, { urlList, announce })</code>, which merges them with the
+magnet’s own webseeds and trackers (WebTorrent 2.8.5, <code>lib/torrent.js</code>).</p>
+<ul>
+<li>Extra webseeds let a client fetch bytes from an origin the publisher
+didn’t name, such as this AppView’s content origin or a mirror.</li>
+<li>Extra trackers let it find peers that announce to a different
+tracker. Without them, clients of two deployments with their own
+trackers never find each other, because the DHT is off.</li>
+</ul>
+<p>Real user records arrive in Unit 3, so this must land before Unit 3.</p>
+</li>
+<li>
+<p><strong>Client.</strong></p>
+<ul>
+<li>✅ Done early, with the Detox baseline (2026-11-10): the feed query
+no longer depends on the legacy token, and Profile renders the OAuth
+handle and DID with a sign-out button.</li>
+<li>✅ The Like button is gone, since Phase 3 ships no likes.</li>
+<li>✅ <code>tortok/lib/api.ts</code> types follow the new feed shape; the author shows
+as <code>@handle</code>, else display name, else DID.</li>
+<li>✅ Tests moved with it: the e2e stack publishes the fixtures to its own
+PDS and the backend indexes them; the smoke check reads <code>playback</code> and
+<code>sources</code> and checks posters.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Done =</strong> after OAuth login on the iOS simulator, the feed shows the
+seeded records and plays them through WebTorrent, and sign-out works
+from Profile.</p>
+<h4 id="25c--retire-the-legacy-native-flow-1-day--done-2026-11-12"><a class="header" href="#25c--retire-the-legacy-native-flow-1-day--done-2026-11-12">2.5C — Retire the legacy native flow (~1 day) ✅ DONE 2026-11-12</a></h4>
+<p>Goal: drop the auth and write surface that’s been dead since 2.5B.
+Afterwards the only way content reaches the app is through atproto.</p>
+<ol start="8">
+<li>✅ <strong>Backend.</strong> Delete <code>routes/auth.ts</code>, the JWT bearer path in
+<code>middleware/auth.ts</code>, the legacy write routes in <code>routes/videos.ts</code>
+(<code>POST /videos</code>, <code>POST /videos/:id/like</code>, <code>POST /videos/:id/view</code>,
+<code>PATCH /videos/:id/urls</code>) and <code>/.well-known/tortok</code>, which also leaves
+Decision 0016’s smoke contract (Decision 0017, item 6).</li>
+<li>✅ <strong>Seeder.</strong> Remove <code>SeederService</code> (<code>services/seeder.ts</code>), the
+<code>/seeder/stats</code> route and the <code>backend/content/tortok-test-video</code>
+fixture. Update <code>p2p-torrent.md</code> and <code>backend.md</code> in the same
+change. <code>fly.toml</code> stays at <code>auto_stop_machines = "off"</code>, not <code>"stop"</code>
+as decision 1 below said: ingest runs in this process, and a stopped
+machine misses Jetstream events (decided 2026-11-12). Revisit if ingest
+moves to its own process.</li>
+<li>✅ <strong>Schema.</strong> Replace the legacy CREATEs in <code>schema.sql</code> with DROPs for
+<code>users</code>, <code>videos</code>, <code>hashtags</code>, <code>video_hashtags</code>, <code>follows</code>, <code>likes</code> and
+<code>views</code>. <code>views</code> goes too, though this step first kept it (decided
+2026-11-12): its UUID <code>video_id</code> referenced <code>videos</code>, nothing wrote it,
+and Phase 4 designs view storage afresh.</li>
+<li>✅ <strong>Client.</strong> Delete <code>app/(auth)/register.tsx</code>; the auth store’s <code>token</code>,
+<code>user</code> and legacy <code>signIn</code>; and <code>lib/api.ts</code>’s legacy calls and types.</li>
+<li><strong>Detox.</strong> ✅ Done early, before 2.5A merged (2026-11-10): the suite
+signs in through an e2e-only app-password form against a throwaway
+PDS, and runs on iOS and Android in CI
+(<a href="../architecture/decisions/0021-e2e-on-hosted-runners.html">Decision 0021</a>).
+The legacy sign-up and email/password cases are already gone. From now
+on, every client change updates the Detox tests it
+affects, on both platforms, in the same pull request.</li>
+<li>✅ <strong>AppView URL setting.</strong> An in-app AppView base-URL setting,
+defaulting to TorTok’s, replaces the build-time <code>EXPO_PUBLIC_API_URL</code>
+(decision 4 below).</li>
+<li>✅ <strong>AppView custom domain.</strong> Serve the <code>tortok-api</code> Fly app as
+<code>appview.tortok.app</code>: a Fly certificate plus a DNS record in the
+Cloudflare <code>tortok.app</code> zone, <strong>proxied</strong> through Cloudflare so the
+blob route is cached at the edge. The URL setting’s default is that
+domain, so <code>tortok-api.fly.dev</code> never ships in a user build. The Fly
+app keeps its name; nothing user-facing shows it. The domain is on
+<code>tortok.app</code>, not <code>tortok.net</code>, because the AppView is part of the
+app and <code>tortok.net</code> is kept for content. It also gives the later
+service DID a stable host (<code>did:web:appview.tortok.app</code>). Decided
+on 2026-11-10, along with keeping ingest in the
+<code>tortok-api</code> process until it needs to scale on its own.</li>
+</ol>
+<p><strong>Removal checklist</strong> (checked against the code 2026-11-09; each item is
+unused once 2.5B and 2.5C land, unless noted):</p>
+<ul>
+<li>Backend code: <code>routes/auth.ts</code>; <code>middleware/auth.ts</code> (JWT bearer path);
+<code>middleware/validate.ts</code> and its Joi schemas, if no surviving route
+validates input; the legacy write routes in <code>routes/videos.ts</code>;
+<code>/.well-known/tortok</code>; <code>services/seeder.ts</code>, <code>/seeder/stats</code> and the
+<code>backend/content/tortok-test-video</code> fixture.</li>
+<li>Backend dependencies: <code>bcrypt</code>, <code>jsonwebtoken</code>, <code>joi</code> (with
+<code>validate.ts</code>), <code>webtorrent</code> (with the seeder), and their <code>@types/*</code>.
+<code>uuid</code> is already unused and can go in any change.</li>
+<li>Backend config: <code>JWT_SECRET</code> (code, <code>.env.example</code>,
+<code>scripts/init-dev-secrets.sh</code>); <code>CONTENT_ORIGIN_URL</code> (seeder only);
+<code>kill_timeout</code>/<code>auto_stop_machines = "off"</code> in <code>fly.toml</code> revert to
+scale-to-zero (not done, on purpose: ingest’s Jetstream subscriber needs
+the machine always on). <code>TRACKER_URLS</code> stays: the feed’s <code>sources</code> list it
+(<code>backend/src/config.ts</code>).</li>
+<li>Schema: the six legacy tables (step 10).</li>
+<li>Client: <code>app/(auth)/register.tsx</code>; the auth store’s <code>token</code>, <code>user</code>
+and legacy <code>signIn</code>; <code>lib/api.ts</code>’s <code>login</code>, <code>register</code>, <code>likeVideo</code>,
+<code>recordView</code>, <code>getProfile</code> and the <code>User</code>/<code>AuthResponse</code> types; the
+Like button (hidden in 2.5B, removed here); the Comment and Share
+buttons, which have no handlers.</li>
+<li>Tests: Detox <code>auth.test.ts</code> sign-up cases and every use of
+<code>emailTextField</code>, <code>passwordTextField</code> and <code>signUpButton</code>.</li>
+<li>Scripts: <code>scripts/seed-prod-test-content.mjs</code> and
+<code>test-content/seed-db.mjs</code> (both write the legacy <code>videos</code> table;
+<code>seed-fixtures.mjs</code> replaces them). The former also uploaded the clips to
+R2, which <code>seed-fixtures.mjs</code> doesn’t, so that half survives as
+<code>scripts/upload-test-clips.mjs</code>. <code>create-torrent</code> and <code>parse-torrent</code>, which
+<code>scripts/lib/test-clips.mjs</code> loaded from <code>backend/node_modules</code> through
+<code>webtorrent</code>, moved to the root <code>package.json</code>, pinned exactly; <code>scripts/atproto-smoke-test.mjs</code>
+(superseded by <code>seed-fixtures.mjs</code>; already deleted in 2.5A); <code>scripts/r2-smoke-test.mjs</code>
+(written for the Phase 0b seeder).</li>
+<li>Docs: <code>CLAUDE.md</code> and <code>open-problems/README.md</code> used to say the Phase 1
+feed shipped with react-native-video; it never did. Both are fixed;
+re-check nothing else repeats it.</li>
+<li><code>test-content/</code>: the content server’s <code>bbb-0?.magnet.txt</code> and <code>.torrent</code>
+files and its poster and <code>.torrent</code> routes, which nothing read, and the
+tracked legacy files <code>magnet.txt</code>, <code>poster.jpg</code> and <code>test_video.mp4</code>. The
+server now seeds <code>buildClipTorrent</code>’s output, so one torrent builder is
+left.</li>
+<li>Kept: <code>test-content/tracker.mjs</code> (local tracker for dev).
+<code>scripts/webseed-only-test.mjs</code> went too: <code>scripts/smoke.mjs</code> makes its
+check on every feed item.</li>
+</ul>
+<p><strong>Views.</strong> Removing <code>POST /videos/:id/view</code> and the <code>views</code> table loses
+nothing today, because the client never calls <code>recordView</code>. Nothing records views between
+2.5C and the <code>sendInteractions</code> approach that
+<a href="../architecture/open-problems/view-counting.html"><code>view-counting.md</code></a>
+currently leans towards. That gap is accepted: nothing ranks on views
+yet, and Decision 0017’s off-Fly backup of view data only matters once
+views are recorded again, which is Phase 4.</p>
+<p><strong>Done =</strong> <code>grep -rn 'JWT_SECRET\|bcrypt\|jsonwebtoken' backend/src</code>
+returns nothing. The backend boots without <code>JWT_SECRET</code>, and the app
+still works end to end against 2.5B’s feed.</p>
+<h4 id="25d--bring-back-the-bridge-2-days--done-2026-11-13"><a class="header" href="#25d--bring-back-the-bridge-2-days--done-2026-11-13">2.5D — Bring back the bridge (~2 days) ✅ DONE 2026-11-13</a></h4>
+<p>Goal: bridged Bluesky video posts appear in the feed as <code>posts</code> rows,
+keeping Decision 0010 as written: they play from Bluesky’s HLS URL over
+plain HTTP, with no P2P and no re-hosting (decision 2 below). What the
+bridge indexes, and what it drops, is
+<a href="../architecture/decisions/0023-bridged-bluesky-posts-what-the-v1-bridge-indexes.html">Decision 0023</a>,
+from the
+<a href="../architecture/decisions/spikes/bluesky-labels-on-bridged-video-posts.html">labels spike</a>.</p>
+<ol start="15">
+<li>
+<p>✅ <strong>Measure first.</strong> Run a Jetstream subscriber for <code>app.bsky.feed.post</code>
+on the production machine (or one sized like it) for an hour and
+record CPU, memory and bandwidth. The spike measured 110,000–190,000
+events and 96–162 MB an hour, of which about 2% are video posts. If
+it doesn’t fit beside ingest, stop and size the machine or a separate
+process before building on it.</p>
+<p><strong>Measured 2026-11-12: it fits.</strong> <code>scripts/jetstream-load.mjs</code> ran for
+60 minutes on a throwaway machine in <code>tortok-api</code> sized like
+production (<code>shared-cpu-1x</code>, 512 MB, <code>lhr</code>), parsing every event and
+picking out video posts as the bridge will; the machine was destroyed
+afterwards.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Per minute</th><th>Median</th><th>Max</th></tr>
+</thead>
+<tbody>
+<tr><td>Events/s</td><td>53</td><td>92</td></tr>
+<tr><td>CPU, % of one core</td><td>1.8</td><td>2.6</td></tr>
+<tr><td>RSS, MB</td><td>75.1</td><td>75.7</td></tr>
+<tr><td>Event-loop lag p99, ms</td><td>10.8</td><td>10.9</td></tr>
+</tbody>
+</table>
+</div>
+<p>The hour brought 200,754 events and 167 MB, 3,619 video posts (1.8%),
+1,857 of them portrait and 220 self-labelled NSFW, with no
+reconnects.</p>
+<p>A <code>shared-cpu-1x</code> is guaranteed 6.25% of a core and
+bursts above that from a balance that refills while it stays under
+(<a href="https://fly.io/docs/machines/cpu-performance/">Fly: CPU performance</a>),
+so the stream takes about 30% of that baseline, 42% at its busiest
+minute. Production idles at about 0.1% CPU with 383 of 472 MB
+available, so memory is no constraint either: RSS stayed flat, and
+most of the 75 MB is Node itself, which an in-process bridge shares
+with the backend. Loop lag sat at the monitor’s 10 ms resolution,
+so the stream adds none worth measuring.</p>
+<p>Not measured: the AppView
+<code>getPosts</code> lookups (about 145 batched calls an hour at this rate) and
+the database writes, both small beside parsing every event. Run the
+bridge in the backend process; re-measure if Jetstream’s rate
+doubles.</p>
+</li>
+<li>
+<p>✅ <strong>Schema.</strong> A <code>labels</code> table (subject URI, labeler DID, value, <code>neg</code>,
+label timestamp; keyed by subject, labeler and value) that every
+label source writes to (Decision 0023 item 2). Bridged rows go in
+<code>posts</code> with <code>collection = 'app.bsky.feed.post'</code>, <code>video_cid</code> and
+<code>hls_url</code> set and no magnet. The HLS URL is
+<code>https://video.bsky.app/watch/&lt;percent-encoded did&gt;/&lt;video cid&gt;/playlist.m3u8</code>.
+Landed with two more <code>posts</code> columns, <code>bridge_checked_at</code> (the
+poller’s queue) and <code>bridge_qualified_at</code> (set once a post passes
+every check; the feed serves only those), and <code>atproto/labels.ts</code>,
+which turns self-labels and AppView labels into rows and upserts
+them (<code>replaceSelfLabels</code> for a record’s or profile’s self-labels,
+which the author can remove). The NSFW set is <code>BRIDGE_NSFW_LABELS</code>.</p>
+</li>
+<li>
+<p>✅ <strong><code>backend/src/services/bskyFirehose.ts</code></strong>, ported from attempt 1: a
+Jetstream subscriber for <code>app.bsky.feed.post</code> with video embeds
+(alone or in <code>recordWithMedia</code>), the aspect-ratio filter, cursor
+persistence, and record self-labels written to <code>labels</code>. A post
+whose record carries a label in the configured NSFW set is not
+indexed. Opt-out and NSFW are checked against the author’s profile
+too, but their profile labels come with the poller (step 18), so a
+new author’s posts stay out of the feed until it has seen them.
+An update event with a new record CID clears <code>bridge_qualified_at</code>,
+so an edited post waits for the poller again.</p>
+<p>Landed on its own Jetstream socket and cursor; the socket, backoff,
+ordered queue and cursor are now <code>services/jetstream.ts</code>, shared with
+native ingest. Not booted until step 21. A minute against live
+Jetstream indexed 10 posts, each with a working HLS URL.</p>
+</li>
+<li>
+<p>✅ <strong><code>backend/src/services/bskyEngagementPoller.ts</code></strong>, ported from attempt
+1: batches of 25 against <code>app.bsky.feed.getPosts</code>, writing every post
+and author label to <code>labels</code>. It deletes posts that are now labelled
+NSFW, deleted on Bluesky, or by an opted-out author (<code>!no-unauthenticated</code>
+on the profile, or <code>#nobridge</code> in the bio or display name). It then
+applies the thresholds (50 likes, 10 reposts or 5,000 followers; drop
+after 7 days unqualified), all configurable. It writes the labels
+first and then judges from <code>labels</code> for the post and its author, not
+from the response alone, so labels from any other writer count.</p>
+<p>Landed with a decaying schedule (<code>bridge_next_check_at</code>: half the
+post’s age, 15 minutes to 24 hours, ending for qualified posts at
+<code>BRIDGE_RECHECK_DAYS</code>) instead of attempt 1’s fixed 30 minutes, which
+at about 1,800 candidates an hour would have been several <code>getPosts</code>
+calls a second.</p>
+<p>Authors go in a new <code>bridge_authors</code> table (from
+<code>getProfiles</code>, refreshed daily) rather than <code>profiles</code>, so the bridge
+can’t overwrite a native author’s PDS-verified row; its <code>nobridge</code>
+records <code>#nobridge</code>, and the firehose and poller share one exclusion
+rule (<code>services/bridgePolicy.ts</code>). 90 s live: 37 posts indexed, 4
+qualified, 6 dropped, 5 of 34 authors with <code>!no-unauthenticated</code>.</p>
+</li>
+<li>
+<p>✅ <strong>Feed.</strong> Bridged authors come from <code>bridge_authors</code>, not <code>profiles</code>
+(step 18): the item’s author is the <code>profiles</code> row if ingest has one
+for the DID, else the <code>bridge_authors</code> row, with its CDN avatar URL.
+The feed serves bridged posts only once they’ve passed the
+poller’s checks and thresholds, interleaved with native posts by
+<code>record_created_at</code>. Authors with a <code>contentVisibilityDeclaration</code>
+asking to be left out of algorithmic feeds are excluded from any
+ranked feed (none yet; the feed is chronological).</p>
+<p>Landed with <code>playback: { kind: 'hls', url }</code> and Bluesky’s thumbnail as
+the poster, both built from the video CID, and <code>idx_posts_feed</code>, a
+partial index of servable rows in feed order, so a page never reads
+the unqualified bridged rows (0.13 ms over 305,000 of them). The smoke
+check checks HLS items too: one failing warns, all failing fails.</p>
+</li>
+<li>
+<p>✅ <strong>Client.</strong></p>
+<ul>
+<li>A new HLS <code>Playback</code> kind: the item plays its HLS URL directly
+through <code>expo-video</code>, bypassing <code>useP2PUrl</code>.</li>
+<li>A “via Bluesky” badge when the item’s AT-URI is an <code>app.bsky.feed.post</code>.</li>
+<li>Tap-through to the post on Bluesky, using the rkey from the AT-URI.</li>
+<li>Record watch time, completion, loops and skips per post, locally
+(MMKV) and never sent, so future ranking has history
+(<a href="../architecture/open-problems/feed-ranking.html"><code>feed-ranking.md</code></a>).</li>
+<li>Detox cases for a bridged item, on both platforms.</li>
+</ul>
+<p>Landed with <code>usePlaybackUrl</code>, which switches on the playback kind,
+and the watch history as a bounded log of view events rather than
+per-post totals, since modes and explanations need each view’s time.
+The e2e stack’s bridged post plays a local HLS fixture
+(<code>test-content/hls/</code>, from <code>make-hls-fixture.sh</code>), which the content
+server serves in place of Bluesky’s video service through a new
+<code>BRIDGE_VIDEO_BASE</code> backend setting. <code>posts.hls_url</code> is gone: the feed
+builds the URL from the video CID, so it was never read.</p>
+</li>
+<li>
+<p>✅ <strong>Boot</strong> <code>bskyFirehose</code> and <code>bskyEngagementPoller</code> from
+<code>backend/src/index.ts</code> alongside <code>atprotoIngest</code>. One process for v1,
+unless step 15 says otherwise. Landed behind <code>BRIDGE_ENABLED</code> (default
+off), which is also the bridge’s off switch; production turns it on
+with that one setting.</p>
+</li>
+<li>
+<p>✅ <strong>Tests.</strong> Integration tests for the NSFW drop at index time and on
+re-label, the opt-out signals (<code>release-plan.md</code> makes opt-out
+tested in CI a Beta criterion), thresholds, and Bluesky-side
+deletion, against stubbed Jetstream and <code>getPosts</code>.</p>
+<p>Landed as <code>backend/src/__tests__/bskyBridge.test.ts</code>. The firehose
+and poller tests already covered each rule on its own service, so
+this one runs them together: commits arrive as Jetstream messages,
+the poller reads a stubbed AppView, and each case checks what
+<code>GET /videos/feed</code> serves. Writing it found a gap. The poller
+deleted an excluded author’s posts only as each came due, so the
+rest stayed in the feed until their own checks, and for good once
+past the recheck age. It now deletes every bridged post of theirs
+at once (Decision 0023 item 4), and so does the firehose when an
+excluded author posts again.</p>
+<p><strong>When an author is re-read</strong> was left open here. The poller read
+an author’s profile only when one of their posts was due, and three
+things followed:</p>
+<ul>
+<li>Exclusion was one-way. The firehose indexed nothing by an excluded
+author, so nothing re-read them, and one who removed <code>#nobridge</code>
+or <code>!no-unauthenticated</code> stayed out.</li>
+<li>An author whose bridged posts were all past the recheck age wasn’t
+re-read. An opt-out they added then went unseen, and their posts
+stayed in the feed, until they posted another video.</li>
+<li>The recheck age counted from the record’s own <code>createdAt</code>. A
+backdated post that qualified on its first check was never
+re-read, so a later label couldn’t reach it.</li>
+</ul>
+<p><a href="../architecture/decisions/0024-the-bridge-keeps-only-the-posts-it-still-re-reads.html">Decision 0024</a> settled
+all three on 2026-11-13, without a schedule for authors, and is
+built: a bridged post is deleted when its checks end at 30 days, a
+post’s age counts from when the bridge indexed it, and an excluded
+author is re-read when they next post. One gap remains, in
+<code>backend.md</code>’s Deferred table: an account label that a labeler
+withdraws may still keep its author out.</p>
+<p>Review of that build found one more: the feed went on serving
+qualified posts while the poller was off or failing.
+<a href="../architecture/decisions/0025-the-feed-leaves-out-a-bridged-post-whose-check-is-overdue.html">Decision 0025</a>
+(2026-11-14) settled it, and is built: the feed leaves a bridged
+post out once its check is a day overdue.</p>
+</li>
+</ol>
+<p>The attempt-1 mirror pipeline doesn’t come back: no R2 mirror, no
+ffmpeg remux, no <code>mirror_state</code> table, no <code>bridged/</code> R2 layout and no
+backend <code>/torrents</code> route.</p>
+<p><strong>Done =</strong> the Jetstream subscriber connects, the filters fire, NSFW and
+opted-out posts are dropped, and their labels are in <code>labels</code>. The feed
+shows native and bridged posts interleaved by <code>record_created_at</code>, and
+the iOS simulator plays both.</p>
+<h4 id="25e--final-checks-half-day--done-2026-11-13"><a class="header" href="#25e--final-checks-half-day--done-2026-11-13">2.5E — Final checks (~half day) ✅ DONE 2026-11-13</a></h4>
+<ol start="18">
+<li>
+<p>✅ <strong>End-to-end run.</strong> Drop the dev database, boot the backend clean, run
+<code>seed-fixtures.mjs</code>, let the bridge run for about 10 minutes, and
+scroll the iOS simulator feed through native and bridged rows without
+errors.</p>
+<p>Run 2026-11-13 on <code>main</code> at <code>aee7ae2</code>. From an empty database the
+backend created its schema and backfilled the five clips. The dev
+account came from <code>INGEST_SEED_DIDS</code>, and <code>seed-fixtures.mjs --dry-run</code> showed all five records up to date, so the script wrote
+nothing. The bridge ran for 11 minutes against live Bluesky, with one
+restart that resumed from the saved cursors. It indexed about 500
+posts, skipped 30 as NSFW and qualified about 50, with no warnings or
+errors and a clean shutdown each time. The smoke check’s feed,
+webseed and HLS checks passed against it.</p>
+<p>The iOS simulator then scrolled three bridged posts and the five
+clips, each playing, with no errors logged. It used the e2e build
+already installed, built 2026-11-13 01:24 with the current feed and
+player code. That build crashes when it first adds a torrent if the
+AppView lists a <code>ws://</code> tracker, which is the dev default: its bundle
+was built a minute before <code>npm ci</code> re-applied the <code>bittorrent-tracker</code>
+patch. So the scroll ran with <code>TRACKER_URLS=wss://tortok-tracker.fly.dev</code>.
+CI’s Detox builds fresh and passes with a <code>ws://</code> tracker. A fresh
+local build still needs <code>npx expo prebuild</code>.</p>
+</li>
+<li>
+<p>✅ <strong>Write the area docs.</strong> <code>auth-signup.md</code> and <code>federation.md</code> are
+written in full after the cutover (the area-doc backfill deferred
+them to here). <code>federation.md</code> records that bridged posts live in
+<code>posts</code> beside native ones, discriminated by collection NSID.
+Written 2026-11-13, each claim checked against the code.</p>
+</li>
+<li>
+<p>✅ <strong>The <code>unit-2.5-attempt-1</code> tag stays</strong> (decided 2026-11-13). It
+holds the lazy-init OAuth client, which <code>tortok/lib/atproto/oauth.ts</code>
+on <code>main</code> doesn’t have and the web build needs (see
+<a href="../architecture/auth-signup.html#implementation-status">auth-signup</a>).</p>
+</li>
+<li>
+<p>✅ <strong>Phase status.</strong> Update the <code>CLAUDE.md</code> phases table and this plan’s
+status for Units 4–6 absorbed. Done 2026-11-13.</p>
+</li>
+</ol>
+<p><strong>Done =</strong> Phase 3 moves on to Unit 3 with the atproto-native data
+layer, the legacy flow retired and the bridge working.</p>
+<h4 id="what-carries-forward-from-attempt-1"><a class="header" href="#what-carries-forward-from-attempt-1">What carries forward from attempt 1</a></h4>
+<p>All preserved on the <code>unit-2.5-attempt-1</code> tag. Checked against <code>main</code> on
+2026-11-28, each is marked with whether it was carried over:</p>
+<ul>
+<li>NSFW self-label filter and Bluesky default-labeler aggregation. The
+filter was rebuilt (Decision 0023); the aggregation was decided against
+there, and nothing subscribes to a labeler.</li>
+<li>WebTorrent listener leak fix (use <code>.once()</code> for the done event,
+capture and remove the error listener, <code>setMaxListeners(50)</code>). Not
+carried over: <code>tortok/lib</code> has none of the three.</li>
+<li>Lazy-init OAuth client, so it survives the Expo Router SSR pass. Not
+carried over: <code>tortok/lib/atproto/oauth.ts</code> builds the client when the
+module loads.</li>
+<li>Hermes polyfills (<code>AbortSignal.timeout</code>,
+<code>AbortSignal.prototype.throwIfAborted</code>). On <code>main</code>, in
+<code>tortok/lib/polyfills.ts</code>.</li>
+<li>Per-segment URL encoding in <code>bridge.native.ts</code> (commit 608222b). That
+commit isn’t on <code>main</code>; the bridge there encodes the file path whole.</li>
+<li>Per-request bridge logging (commit 25a2ef7). That commit isn’t on
+<code>main</code>; the bridge’s logging was written afresh.</li>
+</ul>
+<h4 id="what-doesnt-carry-forward"><a class="header" href="#what-doesnt-carry-forward">What doesn’t carry forward</a></h4>
+<ul>
+<li>The <code>bridged_posts</code> table and the <code>source</code> discriminator column.</li>
+<li>The <code>videos</code> ⊕ <code>bridged_posts</code> UNION in the feed query.</li>
+<li>The HLS → MP4 remux, R2 mirroring and 16 KB bridged pieces (no
+re-hosting under decision 2). Piece size for TorTok’s own content is
+still open; see the transport open problem’s constraints.</li>
+</ul>
+<h4 id="risks-1"><a class="header" href="#risks-1">Risks</a></h4>
+<ul>
+<li><strong>2.5B cutover cliff.</strong> The feed switches from <code>videos</code> to <code>posts</code> in
+one go. 2.5A fills <code>posts</code> from fixtures before 2.5B flips the read
+path, so a broken 2.5A stops the cutover.</li>
+<li><strong>Schema change on the dev and production databases.</strong> 2.5C drops six
+tables. Production holds only the five test clips and test accounts,
+and <code>seed-fixtures.mjs</code> republishes the clips as records.</li>
+<li><strong>Test PDS rate limits.</strong> <code>tortok-dev.bsky.social</code> allows 10 logins a
+day. <code>seed-fixtures.mjs</code> and the Detox sign-in cache one session. The
+engagement poller hits the public AppView without auth, which is
+rate-limited too; use attempt 1’s backoff.</li>
+</ul>
+<h4 id="decisions-on-the-open-questions-2026-11-09"><a class="header" href="#decisions-on-the-open-questions-2026-11-09">Decisions on the open questions (2026-11-09)</a></h4>
+<ol>
+<li>
+<p><strong>Seeder: remove it.</strong> 2.5C deletes <code>SeederService</code>, its
+<code>backend/content/</code> fixture and the <code>/seeder/stats</code> route, and sets the
+API back to <code>auto_stop_machines = "stop"</code>. Whether TorTok runs an
+always-on peer is now wholly a question for
+<a href="../architecture/open-problems/cross-deployment-transport.html"><code>cross-deployment-transport.md</code></a>.</p>
+</li>
+<li>
+<p><strong>Bridge: keep Decision 0010.</strong> Bridged posts play from Bluesky’s HLS
+URL over plain HTTP, with no P2P and no re-hosting. <code>posts</code> rows for
+<code>app.bsky.feed.post</code> carry the HLS URL in <code>hls_url</code>, and the client
+plays it directly.</p>
+</li>
+<li>
+<p><strong>Detox: dev-only app-password sign-in.</strong> A sign-in path compiled
+only into dev and e2e builds creates a session for <code>tortok-dev</code> from
+its app password, cached to respect the 10 logins/day limit; release
+builds don’t contain it.</p>
+<p>The real OAuth flow gets its own small suite
+per platform later, using a tool that can drive system dialogs and web
+content (Maestro or Appium), run nightly or by hand. Driving the auth
+browser from the main suite was rejected as fragile: the sheet runs out
+of process with a system consent prompt, the login page is Bluesky’s
+and can change or add captcha/2FA, every run burns rate-limited
+logins, browser cookies leak state between runs, Android Custom Tabs
+need different automation, and every run depends on live <code>bsky.social</code>.</p>
+</li>
+<li>
+<p><strong>AppView choice: URL setting now, DID later.</strong> 2.5C adds an in-app
+AppView base-URL setting. Service-DID plus PDS-proxy routing becomes
+its own unit after Unit 3. That unit isn’t written yet; it is listed
+under “Not in any unit” below.</p>
+</li>
+</ol>
+<p><strong>Out of scope for this unit:</strong> service-DID AppView routing, publishing
+from the app (Unit 3), web cookie auth (Unit 7).</p>
+<h3 id="unit-3--client-publishes-via-pds-12-days"><a class="header" href="#unit-3--client-publishes-via-pds-12-days">Unit 3 — Client publishes via PDS <em>(~1–2 days)</em></a></h3>
+<ul>
+<li>Video upload flow: generate the magnet → upload the thumbnail blob via
+the user’s PDS → create an <code>app.tortok.video.post</code> record.</li>
+<li>The legacy <code>POST /videos</code> route is gone after 2.5C; the client only
+writes via the PDS.</li>
+<li>Hashtags travel inside the record (already in the Lexicon shape).</li>
+<li>Once the record lands in the user’s PDS, 2.5A’s <code>atprotoIngest</code>
+receives it from Jetstream and inserts it into <code>posts</code>.</li>
+<li>Upload the <code>.torrent</code> as <code>torrentBlob</code> alongside the thumbnail
+(Decision 0020).</li>
+<li>The
+<a href="../architecture/decisions/spikes/does-the-feed-start-quickly-and-play-smoothly-on-real-android-phones.html">playback spike</a>
+resolved on 2026-11-28: torrent playback on real Android phones is good
+enough to build on. It leaves this unit a bitrate cap to set (a slow phone
+passes about 4 Mbit/s through the bridge) and a first phone test of
+pieces larger than 16 KB to make.</li>
+<li>Before the first real record: settle the piece size and content key
+layout for real uploads, both listed under the constraints in
+<a href="../architecture/open-problems/cross-deployment-transport.html"><code>cross-deployment-transport.md</code></a>,
+because published records can’t be changed.</li>
+</ul>
+<p><strong>Done =</strong> posting from the app produces a record in the user’s PDS
+repo, visible in Bluesky’s web UI or an atproto inspector, and the same
+record appears in the feed within seconds.</p>
+<p><strong>Scope not settled (2026-11-28).</strong> The steps above cover the record and
+its blobs. Four things publishing needs are in no unit:</p>
+<ul>
+<li>Choosing a video. The Record tab is a placeholder, and the app has no
+picker, camera or encoder package.</li>
+<li>Getting the file to the content origin. The backend reads no request
+body; the test clips reached R2 through a script that holds the bucket’s
+credentials. This needs a new public endpoint or a signed upload.</li>
+<li>Encoding. Phone videos are often HEVC, 4K and high-bitrate, and playback
+wants one H.264 MP4 laid out for fast start.</li>
+<li>Making the torrent on the phone, which is where piece size is fixed
+(<a href="../architecture/open-problems/cross-deployment-transport.html"><code>cross-deployment-transport.md</code></a>).</li>
+</ul>
+<p>Two findings bear on it as well. Nothing enforces Decision 0013’s rule that
+sign-up stays with the team until its launch criteria hold, and publishing
+from the app removes the one limit there is
+(<a href="../architecture/moderation.html#implementation-status">moderation</a>). And an
+e2e build’s test sign-in keeps no session, so Detox can’t yet drive a
+publish (<a href="../architecture/client.html#implementation-status">client</a>). Seven
+choices on all of this were put on 2026-11-28 and none is answered; the
+“~1–2 days” above predates them.</p>
+<h3 id="unit-4--known-accounts-and-ingest-hardening-1-day-scoped-down-2026-11-09"><a class="header" href="#unit-4--known-accounts-and-ingest-hardening-1-day-scoped-down-2026-11-09">Unit 4 — Known accounts and ingest hardening <em>(~1 day; scoped down 2026-11-09)</em></a></h3>
+<p>Jetstream ingest in 2.5A already covers every PDS on the relay, which
+was most of this unit. What remains:</p>
+<ul>
+<li>Add an account to the known-account list when it signs in, so backfill
+covers it (its PDS comes from the resolved DID document).</li>
+<li>Verify end to end with an account on a PDS other than <code>bsky.social</code>.</li>
+<li>Handle a record whose magnet is dead: the feed entry fails to play.
+Decide whether ingest checks the webseed before indexing.</li>
+</ul>
+<p><strong>Done =</strong> a user signing in from a non-<code>bsky.social</code> PDS sees their own
+posts in the feed.</p>
+<h3 id="unit-5--retire-legacy-auth---absorbed-into-25c"><a class="header" href="#unit-5--retire-legacy-auth---absorbed-into-25c">Unit 5 — Retire legacy auth — ✅ ABSORBED into 2.5C.</a></h3>
+<h3 id="unit-6--retire-legacy-video-post-endpoint---absorbed-into-25c"><a class="header" href="#unit-6--retire-legacy-video-post-endpoint---absorbed-into-25c">Unit 6 — Retire legacy video-post endpoint — ✅ ABSORBED into 2.5C.</a></h3>
+<h3 id="unit-7--web-cookie-auth-half-day-gates-web-release"><a class="header" href="#unit-7--web-cookie-auth-half-day-gates-web-release">Unit 7 — Web cookie auth <em>(~half day, gates web release)</em></a></h3>
+<p>Move the web session out of storage a script can read, into <code>HttpOnly</code> /
+<code>SameSite</code> cookies. Today the DID and last handle sit in <code>localStorage</code>
+and the OAuth client keeps its tokens in IndexedDB. Backend exposes a tiny session-cookie endpoint
+that wraps the OAuth tokens server-side.</p>
+<p><strong>Done =</strong> the <code>localStorage</code> warning above <code>secureGet</code> in
+<code>tortok/stores/auth.ts</code> no longer applies. The web build’s XSS surface
+for auth tokens is reduced.</p>
+<h2 id="not-in-any-unit"><a class="header" href="#not-in-any-unit">Not in any unit</a></h2>
+<p>Work that an area doc or a decision records as owed and that no unit
+above holds. Listing it here schedules nothing; it gives each a place to
+be picked up from.</p>
+<ul>
+<li><strong>AppView by service DID</strong>, reached through the user’s PDS (Decision
+0017 item 4; <a href="../architecture/federation.html#implementation-status">federation</a>).</li>
+<li><strong>OAuth on Android and web</strong>: Android unverified, the web path unable to
+finish as written, and the lazy-init fix not carried over
+(<a href="../architecture/auth-signup.html#implementation-status">auth-signup</a>).</li>
+<li><strong>A test of the real OAuth sign-in</strong>, run by hand or nightly (Decision
+0021 item 4).</li>
+<li><strong>The app naming its own STUN servers</strong> (Decision 0027 item 3;
+<a href="../architecture/p2p-torrent.html#trackers-and-turn">p2p-torrent</a>).</li>
+<li><strong>The app checking a <code>.torrent</code> against the record’s <code>infoHash</code></strong>
+(Decision 0020 item 2; <a href="../architecture/p2p-torrent.html#implementation-status">p2p-torrent</a>).</li>
+<li><strong>The prompt for a bridged author to post natively</strong> (Decision 0010
+item 7), and the <strong>outbound embed</strong> that
+<a href="release-plan.html"><code>release-plan.md</code></a> makes a Beta dependency.</li>
+<li><strong>A “Create a Bluesky account” button</strong> (Decision 0026, proposed; its
+spike has one step left).</li>
+<li><strong>Sign-up kept to the team</strong>, and the rest of Decision 0013’s launch
+criteria, which <a href="release-plan.html"><code>release-plan.md</code></a> now lists.</li>
+<li><strong>What the docs check of 2026-11-28 found in the code</strong>: the seeding
+gate lost after backgrounding, the smoke check reaching no native post
+in production, a native record dated in the future topping the feed
+(<a href="../architecture/p2p-torrent.html#client-seeding-policy">p2p-torrent</a>,
+<a href="../architecture/backend.html#implementation-status">backend</a>).</li>
+</ul>
+<h2 id="parallel-track-does-not-block-dev-work"><a class="header" href="#parallel-track-does-not-block-dev-work">Parallel track (does not block dev work)</a></h2>
+<p><strong>Moderation decision record.</strong> ✅ Resolved 2026-04-29 by Decision 0013. The default
+labeler subscription set and opt-out detection for bridged content
+remain Beta launch criteria, tracked in <a href="release-plan.html"><code>release-plan.md</code></a>.</p>
+<p><strong>Housekeeping</strong> (found during 2.5C, none blocking):</p>
+<ul>
+<li>Find out why the Gradle cache’s transforms entry changes on every <code>main</code>
+run of <code>e2e.yml</code>: enable <code>GRADLE_BUILD_ACTION_CACHE_DEBUG_ENABLED</code> for two
+runs and diff the file lists. If it holds project-local artifacts from
+<code>expo prebuild</code>, excluding <code>caches/transforms-4</code> may be cheaper; measure.
+Separately, try Gradle’s build cache (<code>org.gradle.caching=true</code>) and
+measure it alone.</li>
+<li>Offer the <code>bittorrent-tracker</code> fix in <code>tortok/patches/</code> upstream. It’s a
+pull request to someone else’s repository, so it needs a maintainer’s
+go-ahead first.</li>
+<li>The Cloudflare token that edits <code>tortok.app</code>’s DNS, certificates and cache
+rules has some permissions covering every zone in the account. Narrowing
+them to <code>tortok.app</code> is the Cloudflare account owner’s decision.</li>
+</ul>
+<h2 id="critical-path-order"><a class="header" href="#critical-path-order">Critical-path order</a></h2>
+<pre><code>Unit 0 ── Unit 1 ── Unit 2 ── Unit 2.5 ──┬── Unit 3 ──┐
+                                         │            ├── Unit 7
+                                         └── Unit 4 ──┘
+</code></pre>
+<p>Unit 2.5 is the spine of Phase 3: it absorbs Units 5 and 6 and most of
+Unit 4. After it lands, Unit 3 (client publishes via PDS) and Unit 4
+(known accounts and hardening) can run in either order. Unit 7 (web
+cookie auth) is independent of all of the above.</p>
+<h2 id="explicitly-not-in-phase-3"><a class="header" href="#explicitly-not-in-phase-3">Explicitly NOT in Phase 3</a></h2>
+<ul>
+<li>Likes and follows (see “Settled before the work started”); they’ll
+reuse Bluesky Lexicons.</li>
+<li>Self-custody upgrade flow (deferred decision record).</li>
+<li><code>did:web</code> opt-in (deferred decision record).</li>
+<li>View counts and view ranking (Phase 4, per <code>view-counting.md</code>).</li>
+<li>Custom PDS in any form (parked per <code>open-problems/own-pds.md</code>).</li>
+<li>Mid-phase scope changes back to a custom PDS. If a trigger from
+<code>own-pds.md</code> fires, it becomes a separate decision record and a new
+phase, not a change to Phase 3.</li>
+</ul>
+<h2 id="open-questions"><a class="header" href="#open-questions">Open questions</a></h2>
+<ol>
+<li>✅ <strong>Test account for Unit 1.</strong> Resolved — <code>tortok-dev.bsky.social</code>
+(<code>did:plc:teqobv6pqer5nw7roqrgi55v</code>). Reminder: 10 logins/day rate limit.</li>
+<li><strong>Blob size sanity.</strong> Still open, deferred to Unit 3. The smoke test
+created a record without a thumbnail blob, so this isn’t verified end
+to end. Confirm <code>bsky.social</code>’s thumbnail blob limit before Unit 3
+uploads real thumbnails.</li>
+<li>✅ <strong>Order of moderation decision record vs Unit 0.</strong> Resolved — Decision 0013 landed
+2026-04-29 ahead of Unit 1.</li>
+<li>✅ <strong>Deletion and edits.</strong> Resolved by 2.5A: Jetstream delivers delete
+and update events, and ingest applies them by <code>at_uri</code> and <code>cid</code>.</li>
+<li>✅ <strong><code>tortok.app</code> hosting.</strong> Resolved — Cloudflare Pages serves
+<code>web/public/</code>, including the client metadata at
+<code>/.well-known/oauth-client-metadata.json</code>.</li>
+<li>✅ <strong>Custom dev client.</strong> Resolved — the app is a prebuilt dev client
+(<code>expo run:*</code>), which <code>react-native-mmkv</code> and WebTorrent need.</li>
+</ol>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../docs/plans/environments-staging-production-and-their-checks.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../docs/plans/release-plan.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../docs/plans/environments-staging-production-and-their-checks.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../docs/plans/release-plan.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

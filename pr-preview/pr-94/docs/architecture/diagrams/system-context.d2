@@ -1,0 +1,71 @@
+# Everything that runs when someone watches TorTok, and who talks to whom.
+# An arrow points from the side that opens the connection to the side that
+# answers. Blue: TorTok runs it. Grey: someone else does. Green: a viewer's
+# device. Embedded in docs/architecture/README.md.
+
+...@_style
+
+direction: down
+
+app: "TorTok app\nExpo: iOS, Android, web  (tortok/)" {
+  class: device
+}
+
+peers: "Other viewers' apps" {
+  class: device
+}
+
+tortok: "TorTok runs" {
+  class: group
+
+  appview: "AppView\nappview.tortok.app\nFly: tortok-api  (backend/)" {
+    class: ours
+  }
+  db: "Postgres index\nFly: tortok-db" {
+    class: store
+  }
+  tracker: "WebSocket tracker\nFly: tortok-tracker  (tracker/)" {
+    class: ours
+  }
+  origin: "Content origin\ncontent.tortok.net\nR2 bucket" {
+    class: store
+  }
+  site: "tortok.app\nCloudflare Pages  (web/)" {
+    class: ours
+  }
+
+  appview -> db
+}
+
+others: "Others run" {
+  class: group
+
+  pds: "Each account's PDS\nbsky.social for most" {
+    class: outside
+  }
+  jetstream: "Jetstream\nevery repo's commits" {
+    class: outside
+  }
+  plc: "PLC directory" {
+    class: outside
+  }
+  api: "Bluesky's AppView\npublic.api.bsky.app" {
+    class: outside
+  }
+  video: "Bluesky's video service\nvideo.bsky.app" {
+    class: outside
+  }
+}
+
+app -> tortok.appview: "feed, posters,\n.torrent files"
+app -> tortok.origin: "video pieces\n(HTTP webseed)"
+app -> tortok.tracker: "finds peers"
+app <-> peers: "video pieces\n(WebRTC)"
+app -> others.pds: "sign-in\n(OAuth)"
+app -> others.video: "bridged posts:\nHLS video"
+
+tortok.appview -> others.jetstream: "two subscriptions"
+tortok.appview -> others.pds: "backfill,\nprofiles, blobs"
+tortok.appview -> others.plc: "DID documents"
+tortok.appview -> others.api: "bridge: likes,\nlabels, profiles"
+others.pds -> tortok.site: "OAuth client\nmetadata"

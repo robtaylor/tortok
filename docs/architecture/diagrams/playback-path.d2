@@ -1,0 +1,72 @@
+# How a native post's bytes reach the player on iOS and Android: from the
+# feed item to a URL on the phone's own loopback address. The dashed line is
+# prefetch reading the torrent directly, not through the bridge.
+# Embedded in docs/architecture/p2p-torrent.md.
+
+...@_style
+
+direction: down
+
+sources: "Where the bytes come from" {
+  class: group
+
+  blob: "AppView blob route\nthe post's .torrent" {
+    class: ours
+  }
+  origin: "Webseed\ncontent.tortok.net" {
+    class: store
+  }
+  tracker: "Tracker\ntortok-tracker" {
+    class: ours
+  }
+  peers: "Other viewers" {
+    class: device
+  }
+}
+
+phone: "In the app (tortok/lib/webtorrent/)" {
+  class: group
+
+  item: "Feed item\nmagnetLink, torrentFileUrl, sources" {
+    class: device
+  }
+  hook: "useP2PUrl.ts\nthe active item" {
+    class: device
+  }
+  prefetch: "usePrefetch.ts\nthe items before and after" {
+    class: device
+  }
+  seed: "seedPolicy.ts\nrecently watched items" {
+    class: device
+  }
+  manager: "client.ts: requestUrl / release\none entry per magnet, counted holds,\nremoved 5 s after the last release" {
+    class: device
+  }
+  wt: "WebTorrent\npieces checked by hash,\nkept in memory" {
+    class: device
+  }
+  bridge: "bridge.native.ts\nhttp://127.0.0.1:<port>/<infoHash>/<file>\nbyte ranges, 16 KB writes" {
+    class: device
+  }
+  player: "expo-video player" {
+    class: device
+  }
+
+  item -> hook
+  item -> prefetch
+  item -> seed
+  hook -> manager: "hold"
+  prefetch -> manager: "hold"
+  seed -> manager: "hold"
+  manager -> wt: "add, with the item's\nextra sources"
+  manager -> bridge: "register once the\nfirst piece is in"
+  bridge -> wt: "reads the file"
+  player -> bridge: "GET with ranges"
+  hook -> player: "the bridge URL"
+  prefetch -> wt: "reads 512 KB\nahead" {class: dashed}
+}
+
+phone.manager -> sources.blob: "1. fetch the .torrent\n(else use the magnet)"
+phone.wt -> sources.origin: "2. pieces over HTTP"
+phone.wt -> sources.tracker: "2. announce"
+phone.wt <-> sources.peers: "2. pieces over WebRTC"

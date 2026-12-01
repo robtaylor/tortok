@@ -1,0 +1,95 @@
+# Which decision records revise which. An arrow runs from the later record
+# to the one it revises or builds on, so reading a record means reading what
+# points at it too. A dashed box is a record still Proposed; a dashed arrow
+# is a revision that record would make. Colour here groups nothing: every
+# box is TorTok's. Embedded in docs/architecture/decisions/README.md.
+
+...@_style
+
+direction: down
+
+delivery: "Video delivery" {
+  class: group
+
+  d0001: "0001\nWebTorrent end to end" {class: ours}
+  d0008: "0008\nSeeder, storage, CDN" {class: ours}
+  d0009: "0009\nClient seeding policy" {class: ours}
+  d0018: "0018\nOne MP4 per video on R2;\nno origin seeder" {class: [ours; dashed]}
+  d0020: "0020\nTorrent metadata\nas a PDS blob" {class: ours}
+  d0022: "0022\nExtra sources from\nthe AppView" {class: ours}
+  d0028: "0028\nA record names its\nvideo by hash alone" {class: [ours; dashed]}
+  d0027: "0027\nNo TURN relay" {class: ours}
+}
+
+federation: "Federation, identity and sign-in" {
+  class: group
+
+  d0002: "0002\nAT Protocol" {class: ours}
+  d0003: "0003\nDIDs" {class: ours}
+  d0007: "0007\nSignup and spam" {class: ours}
+  d0012: "0012\nLexicon namespace" {class: ours}
+  d0017: "0017\nThe AppView is a\nrebuildable index" {class: ours}
+  d0019: "0019\nExisting PDS\nthrough OAuth" {class: ours}
+  d0026: "0026\nA create-account button" {class: [ours; dashed]}
+}
+
+bridge: "Bluesky bridge and moderation" {
+  class: group
+
+  d0010: "0010\nBluesky video bridge" {class: ours}
+  d0013: "0013\nModeration strategy" {class: ours}
+  d0023: "0023\nWhat the bridge indexes" {class: ours}
+  d0024: "0024\nKeeps only posts\nit still re-reads" {class: ours}
+  d0025: "0025\nLeaves out a post whose\ncheck is overdue" {class: ours}
+}
+
+build: "Client, backend and phasing" {
+  class: group
+
+  d0004: "0004\nExpo and React Native" {class: ours}
+  d0005: "0005\nNode backend,\nbecoming an AppView" {class: ours}
+  d0006: "0006\nMigration from Swift;\nthe phases" {class: ours}
+}
+
+testing: "Testing" {
+  class: group
+
+  d0014: "0014\nDevice testing: three tiers" {class: ours}
+  d0015: "0015\nTier 3 on rented devices" {class: ours}
+  d0016: "0016\nWhere each kind\nof test lives" {class: ours}
+  d0021: "0021\nEnd-to-end tests\non hosted runners" {class: ours}
+}
+
+money: "Monetization" {
+  class: group
+
+  d0011: "0011\nPayout interface,\nfirst-party pool" {class: ours}
+}
+
+federation.d0012 -> federation.d0002: "sets the NSID"
+federation.d0012 -> money.d0011: "sets the NSIDs"
+delivery.d0020 -> federation.d0002: "record shape"
+federation.d0019 -> federation.d0003: "no custodial identity"
+federation.d0019 -> federation.d0007: "no signup of our own"
+federation.d0019 -> build.d0006: "Phase 3 scope"
+federation.d0017 -> build.d0005: "no own PDS;\nreads the relay"
+federation.d0017 -> build.d0006: "data source"
+federation.d0017 -> testing.d0016: "one contract route"
+federation.d0026 -> federation.d0019: "adds a way in" {class: dashed}
+
+delivery.d0018 -> delivery.d0008: "format, seeder,\nseeder image" {class: dashed}
+delivery.d0018 -> delivery.d0009: "restates its\namendment" {class: dashed}
+delivery.d0028 -> delivery.d0018: "key layout" {class: dashed}
+delivery.d0028 -> delivery.d0020: "no hosts in\nthe record" {class: dashed}
+delivery.d0027 -> delivery.d0008: "TURN relay"
+delivery.d0027 -> testing.d0015: "relayed path"
+delivery.d0027 -> testing.d0016: "one contract route"
+
+bridge.d0023 -> bridge.d0010: "opt-out, labelers"
+bridge.d0023 -> bridge.d0013: "labels, for\nbridged posts"
+bridge.d0024 -> bridge.d0023: "how checks repeat"
+bridge.d0025 -> bridge.d0024: "adds a feed rule"
+
+testing.d0015 -> testing.d0014: "tier-3 vendor"
+testing.d0021 -> testing.d0014: "where tier 1 runs"
+testing.d0021 -> testing.d0016: "emulators,\ne2e sign-in"

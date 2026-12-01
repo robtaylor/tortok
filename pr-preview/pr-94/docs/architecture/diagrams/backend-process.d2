@@ -1,0 +1,75 @@
+# The backend is one Node process (backend/src/index.ts). Read it left to
+# right, the way data moves: the network on the left, the three services
+# that write the index, Postgres, the routes that read it, and the app.
+# Which table each part touches is the table under this diagram in
+# docs/architecture/backend.md.
+
+...@_style
+
+direction: right
+
+jetstream: "Jetstream" {
+  class: outside
+}
+identity: "PLC directory, DNS,\neach author's PDS" {
+  class: outside
+}
+bsky: "Bluesky's AppView" {
+  class: outside
+}
+
+proc: "One Node process: backend/src/index.ts" {
+  class: group
+
+  write: "Write the index" {
+    class: group
+
+    ingest: "atproto ingest\nservices/atprotoIngest.ts" {
+      class: ours
+    }
+    firehose: "Bridge: firehose\nservices/bskyFirehose.ts" {
+      class: ours
+    }
+    poller: "Bridge: engagement poller\nservices/bskyEngagementPoller.ts" {
+      class: ours
+    }
+  }
+
+  read: "Express routes: read it" {
+    class: group
+
+    feed: "GET /videos/feed\nGET /videos/:id\nservices/feedView.ts" {
+      class: ours
+    }
+    blob: "GET /blob/:did/:cid\nroutes/blob.ts" {
+      class: ours
+    }
+    misc: "GET /health" {
+      class: ours
+    }
+  }
+}
+
+db: "Postgres\ndb/schema.sql" {
+  class: store
+}
+
+app: "TorTok app" {
+  class: device
+}
+
+jetstream -> proc.write.ingest: "app.tortok.video.post\ncommits"
+jetstream -> proc.write.firehose: "app.bsky.feed.post\ncommits"
+identity -> proc.write.ingest: "DID documents, handles,\nprofiles, listRecords"
+bsky -> proc.write.poller: "getPosts,\ngetProfiles"
+
+proc.write.ingest -> db: "native posts,\nauthors"
+proc.write.firehose -> db: "bridge candidates,\nself-labels"
+proc.write.poller <-> db: "takes due posts; qualifies,\nreschedules or deletes them"
+
+db -> proc.read.feed: "servable rows"
+db -> proc.read.blob: "the author's PDS"
+identity -> proc.read.blob: "getBlob"
+
+proc.read.feed -> app: "feed items"
+proc.read.blob -> app: "posters, avatars,\n.torrent files"

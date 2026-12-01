@@ -1,0 +1,53 @@
+# The stack scripts/e2e-up.sh starts for the Detox suite, on one host: a CI
+# runner or a developer's machine. Nothing in it reaches production or
+# Bluesky. An arrow points from the side that opens the connection.
+# Embedded in docs/architecture/infrastructure.md.
+
+...@_style
+
+direction: right
+
+device: "Simulator or emulator" {
+  class: group
+
+  detox: "Detox\ntortok/e2e/" {
+    class: outside
+  }
+  app: "TorTok app\nrelease build,\nEXPO_PUBLIC_E2E=1" {
+    class: device
+  }
+  detox -> app: "drives"
+}
+
+host: "The host: scripts/e2e-up.sh" {
+  class: group
+
+  backend: "backend  :8080\nrun from source" {
+    class: ours
+  }
+  db: "Postgres  :5432\ntortok_e2e, recreated" {
+    class: store
+  }
+  content: "content server  :8090\ntest-content/seeder.mjs\nclips, HLS fixture, seeder" {
+    class: ours
+  }
+  tracker: "tracker  :8000\ntest-content/tracker.mjs" {
+    class: ours
+  }
+  network: "test-network/start.mjs\nPLC  :2582,  PDS  :2583\naccount alice.test" {
+    class: outside
+  }
+  fixtures: "scripts/seed-fixtures.mjs\nrun once at start" {
+    class: ours
+  }
+
+  backend -> db
+  backend -> network: "backfill, DID documents,\nblobs"
+  fixtures -> network: "five clips as records"
+  content -> tracker: "announces"
+}
+
+device.app -> host.backend: "feed, blobs"
+device.app -> host.content: "webseed, HLS"
+device.app -> host.tracker: "finds peers"
+device.app -> host.network: "test sign-in,\napp password"
