@@ -33,14 +33,12 @@ describe('Feed', () => {
   });
 
   it('swipes to the next clip, which plays', async () => {
-    await element(by.id('videoFeed')).swipe('up', 'fast', 0.8);
-    await waitFor(caption('Big Buck Bunny — butterfly scene')).toBeVisible().withTimeout(10000);
+    await swipeFeedUntil(caption('Big Buck Bunny — butterfly scene'), 2);
     await waitForActiveVideo('playing');
   });
 
   it('swipes back to the first clip, which plays again', async () => {
-    await element(by.id('videoFeed')).swipe('down', 'fast', 0.8);
-    await waitFor(caption('Big Buck Bunny — opening shot')).toBeVisible().withTimeout(10000);
+    await swipeFeedUntil(caption('Big Buck Bunny — opening shot'), 2, 'down');
     await waitForActiveVideo('playing');
   });
 
@@ -58,11 +56,9 @@ describe('Feed', () => {
   // A bridged post that is next is loaded ahead, behind its poster, and one
   // just left for the item before it keeps what it loaded.
   it('leaves the bridged post and comes back to it, and it plays again', async () => {
-    await element(by.id('videoFeed')).swipe('down', 'fast', 0.8);
-    await waitFor(caption('Big Buck Bunny — finale')).toBeVisible().withTimeout(10000);
+    await swipeFeedUntil(caption('Big Buck Bunny — finale'), 2, 'down');
     await waitForActiveVideo('playing');
-    await element(by.id('videoFeed')).swipe('up', 'fast', 0.8);
-    await waitFor(caption('A clip from Bluesky')).toBeVisible().withTimeout(10000);
+    await swipeFeedUntil(caption('A clip from Bluesky'), 2);
     await waitForActiveVideo('playing');
   });
 });
