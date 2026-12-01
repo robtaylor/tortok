@@ -55,6 +55,7 @@ A record describes a choice at the moment it was made, in the past tense. It isn
 | [0025](0025-the-feed-leaves-out-a-bridged-post-whose-check-is-overdue.md) | The feed leaves out a bridged post whose check is overdue | Accepted |
 | [0026](0026-the-sign-in-screen-offers-to-create-a-bluesky-account.md) | The sign-in screen offers to create a Bluesky account | Proposed |
 | [0027](0027-tortok-runs-no-turn-relay.md) | TorTok runs no TURN relay | Accepted (partial) |
+| [0028](0028-a-record-names-its-video-by-hash-alone-the-appview-supplies-its-sources.md) | A record names its video by hash alone; the AppView supplies its sources | Proposed |
 
 `uv run docs/scripts/doctool.py lint` checks this table against the decision files.
 
