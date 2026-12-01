@@ -8,7 +8,7 @@ Can the 2.5D bridge decide what to index from signals it already gets (each reco
 
 ## Why this is in question
 
-[Decision 0010](../0010-bluesky-video-bridge.md) item 6 and [Decision 0013](../0013-moderation-strategy.md) item 4 commit tortok to Bluesky's default labeler set. Unit 2.5's first attempt (tag `unit-2.5-attempt-1`, commit `150dd96`) never subscribed to a labeler. It read self-labels at index time and, every 30 minutes, the labels in `app.bsky.feed.getPosts` responses. It also dropped NSFW posts instead of labelling them, which Decision 0013 items 1 and 11 don't allow: there, labels annotate and the client hides or shows. Its cleanup pass found 2,669 of 14,060 bridged posts (19%) NSFW. Before writing the decision that 2.5D needs, we need to know:
+[Decision 0010](../0010-bluesky-video-bridge.md) item 6 and [Decision 0013](../0013-moderation-strategy.md) item 4 commit TorTok to Bluesky's default labeler set. Unit 2.5's first attempt (tag `unit-2.5-attempt-1`, commit `150dd96`) never subscribed to a labeler. It read self-labels at index time and, every 30 minutes, the labels in `app.bsky.feed.getPosts` responses. It also dropped NSFW posts instead of labelling them, which Decision 0013 items 1 and 11 don't allow: there, labels annotate and the client hides or shows. Its cleanup pass found 2,669 of 14,060 bridged posts (19%) NSFW. Before writing the decision that 2.5D needs, we need to know:
 
 - what those two sources catch, and from which labelers;
 - what opt-out signal creators actually use;

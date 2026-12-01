@@ -4,7 +4,7 @@
 
 **Current architecture:** [Backend](../backend.md#database). What isn't built is listed under Implementation status in [backend](../backend.md#implementation-status), [federation](../federation.md#implementation-status) and [infrastructure](../infrastructure.md#implementation-status).
 
-**TL;DR.** In the context of moving tortok onto AT Protocol, where users' records live in their own repos, facing a backend whose Postgres is still the only copy of accounts, videos and likes, we chose to make the AppView's Postgres a derived index that anyone can rebuild and anyone can run, with a short named list of data only one operator holds. Clients choose their AppView at runtime. This keeps federation real (no tortok server is the source of truth) at the cost of building AppView selection into the client and keeping a separate backup for the small amount of data that can't be rebuilt.
+**TL;DR.** In the context of moving TorTok onto AT Protocol, where users' records live in their own repos, facing a backend whose Postgres is still the only copy of accounts, videos and likes, we chose to make the AppView's Postgres a derived index that anyone can rebuild and anyone can run, with a short named list of data only one operator holds. Clients choose their AppView at runtime. This keeps federation real (no TorTok server is the source of truth) at the cost of building AppView selection into the client and keeping a separate backup for the small amount of data that can't be rebuilt.
 
 ## Context
 
@@ -14,7 +14,7 @@ In AT Protocol the source of truth is the record in the author's repo, signed by
 
 Three things in the repository disagreed with that model:
 
-- [Decision 0005](0005-backend-node-appview.md) said tortok would host its own PDS and that the v1 AppView would subscribe "primarily to our own PDS's repo events". The 2026-04-29 amendments to Decisions 0003, 0006 and 0007 moved v1 onto users' existing PDSes (mostly `bsky.social`), and [`own-pds.md`](../open-problems/own-pds.md) parked an own PDS. So the AppView has to read the wider network, which 0005's body still doesn't say.
+- [Decision 0005](0005-backend-node-appview.md) said TorTok would host its own PDS and that the v1 AppView would subscribe "primarily to our own PDS's repo events". The 2026-04-29 amendments to Decisions 0003, 0006 and 0007 moved v1 onto users' existing PDSes (mostly `bsky.social`), and [`own-pds.md`](../open-problems/own-pds.md) parked an own PDS. So the AppView has to read the wider network, which 0005's body still doesn't say.
 - The client fixes its backend at build time. `tortok/lib/api.ts` reads `EXPO_PUBLIC_API_URL` and otherwise uses `https://tortok-api.fly.dev`. A user of the store build can't choose another AppView.
 - The backend serves `/.well-known/tortok` (`backend/src/index.ts`), a per-server "instance" description with `registrationOpen` and `federationEnabled: false`. That is the server-federation model AT Protocol replaces.
 
@@ -30,8 +30,8 @@ Hosting, as checked on 2026-11-09: `tortok-db` is an unmanaged Fly Postgres app 
    - ingest state: the stream cursor and the list of known accounts, which a rebuild needs.
 
    Adding to this list needs a stated reason in the change that adds it.
-3. **The AppView reads the network, not one PDS.** It consumes a relay's event stream (or Jetstream) filtered to tortok's collections plus the bridge's video posts. This revises the PDS and firehose parts of Decision 0005. An own PDS stays parked per `own-pds.md`; if it returns, its storage is user data under a separate decision, not this index.
-4. **Clients choose their AppView at runtime.** The default is tortok's. A user can set another AppView by its service DID, and requests go through the user's PDS with the `atproto-proxy` header where the PDS supports it, as Bluesky clients do. This lands with Phase 3's Phase C. Before atproto login there is no account to carry to another AppView.
+3. **The AppView reads the network, not one PDS.** It consumes a relay's event stream (or Jetstream) filtered to TorTok's collections plus the bridge's video posts. This revises the PDS and firehose parts of Decision 0005. An own PDS stays parked per `own-pds.md`; if it returns, its storage is user data under a separate decision, not this index.
+4. **Clients choose their AppView at runtime.** The default is TorTok's. A user can set another AppView by its service DID, and requests go through the user's PDS with the `atproto-proxy` header where the PDS supports it, as Bluesky clients do. This lands with Phase 3's Phase C. Before atproto login there is no account to carry to another AppView.
 5. **Anyone can run the AppView.** The repository carries a self-hosting guide for it, alongside the seeder guide of Decision 0008's L4.
 6. **AppViews are discovered through records.** An operator publishes a declaration record in their own repo naming the AppView's service DID, its moderation choices and its region. Every AppView indexes these like any other record, so the in-app picker can't be gated by one operator. This is deferred to Phase 4 or later, and the record's schema is its own Lexicon work under [Decision 0012](0012-lexicon-namespace.md). `/.well-known/tortok` is retired with the legacy backend in Phase C, and Decision 0016's smoke check stops asserting it then.
 7. **Hosting stays on unmanaged Fly Postgres for now, with backups matched to the data.** The rebuildable tables rely on the daily volume snapshots. The operator-local tables in item 2 also get a daily logical dump (`pg_dump` of those tables) stored outside Fly, in a private R2 bucket. That starts before Phase 4, when view counts first matter.
@@ -39,15 +39,15 @@ Hosting, as checked on 2026-11-09: `tortok-db` is an unmanaged Fly Postgres app 
 
 ## Alternatives considered
 
-- **Keep Postgres as the source of truth, as the legacy backend does** — rejected because tortok would then be the single point of control that AT Protocol is meant to remove. Leaving tortok would mean losing your posts.
+- **Keep Postgres as the source of truth, as the legacy backend does** — rejected because TorTok would then be the single point of control that AT Protocol is meant to remove. Leaving TorTok would mean losing your posts.
 - **Fly Managed Postgres** — rejected for now because it adds cost and a migration for 1 GB of data that is mostly rebuildable. Revisit at public release, when uptime starts to matter more than cost.
 - **No backups beyond snapshots, since the index is rebuildable** — rejected because the operator-local data in item 2 can't be rebuilt. A full rebuild also needs the known-account list, because relays keep only a short replay window.
 - **Per-server discovery through `/.well-known/tortok`** — rejected because it belongs to the instance model, where accounts belong to a server. In AT Protocol the account belongs to the user, and services are found by DID.
-- **A curated AppView list shipped in the app** — rejected because it makes tortok the gatekeeper. It stays useful as the default and as a fallback.
+- **A curated AppView list shipped in the app** — rejected because it makes TorTok the gatekeeper. It stays useful as the default and as a fallback.
 
 ## Consequences
 
-- Losing tortok's database costs rebuild time, not user data. Users of a failed AppView switch AppView and keep their posts and likes.
+- Losing TorTok's database costs rebuild time, not user data. Users of a failed AppView switch AppView and keep their posts and likes.
 - The known-account list and the operator-local tables need their own backup and restore path, which doesn't exist yet.
 - The client needs an AppView setting and request routing through the PDS, built in Phase C alongside atproto login.
 - Every item added to the operator-local list is a trust cost that other AppViews and users can see. View counts are the largest one.

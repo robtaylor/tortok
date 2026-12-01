@@ -4,7 +4,7 @@
 
 **Current architecture:** [P2P & torrent engine](../p2p-torrent.md).
 
-**TL;DR.** In the context of delivering tortok video over WebTorrent, facing an origin seeder that the webseed made redundant and a community-seeder plan nobody had built, we chose a single MP4 per video on R2, reached as a BEP-19 webseed, with no always-on origin peer and no community seeder in v1, to achieve the simplest origin that still lets every viewer join the swarm, accepting that a video nobody is watching lives only in R2.
+**TL;DR.** In the context of delivering TorTok video over WebTorrent, facing an origin seeder that the webseed made redundant and a community-seeder plan nobody had built, we chose a single MP4 per video on R2, reached as a BEP-19 webseed, with no always-on origin peer and no community seeder in v1, to achieve the simplest origin that still lets every viewer join the swarm, accepting that a video nobody is watching lives only in R2.
 
 ## Context
 
@@ -21,19 +21,19 @@ The design moved away from three of those without a record saying so:
 
 - On 2026-04-19 the client dropped HLS. HLS viewers fetched segments through the native player and never re-shared them, while webseed bytes enter the swarm like any other piece. That change was written into Decision 0009's body as an amendment, which the docs discipline no longer allows.
 - The same day, commit `a5d5ddf` deleted the standalone seeder's code. The `tortok-seeder` Fly app kept running until 2026-11-04.
-- The [webseed-only spike](spikes/webseed-only-origin.md) (resolved 2026-11-04) showed that a torrent whose only source is the R2 webseed downloads completely and correctly, with no seeder, tracker, DHT or LSD. It left open whether tortok still wanted an always-on origin peer, calling that "a separate decision". This is that decision.
+- The [webseed-only spike](spikes/webseed-only-origin.md) (resolved 2026-11-04) showed that a torrent whose only source is the R2 webseed downloads completely and correctly, with no seeder, tracker, DHT or LSD. It left open whether TorTok still wanted an always-on origin peer, calling that "a separate decision". This is that decision.
 - No L4 image or self-hosting guide was ever written.
 
-R2 egress is free (Decision 0008), so an origin peer saves request costs at most, not bandwidth. Phones and browsers reach peers only over WebRTC, so a server-side peer must be reachable over UDP. On Fly that means `fly-global-services` and probably a dedicated IPv4, which tortok had never tested.
+R2 egress is free (Decision 0008), so an origin peer saves request costs at most, not bandwidth. Phones and browsers reach peers only over WebRTC, so a server-side peer must be reachable over UDP. On Fly that means `fly-global-services` and probably a dedicated IPv4, which TorTok had never tested.
 
 On 2026-11-09, in the Phase 3 Unit 2.5 rescope, the project chose to remove `SeederService` and to keep [Decision 0010](0010-bluesky-video-bridge.md)'s plan of playing bridged Bluesky posts from Bluesky's own HLS rather than re-hosting them.
 
 ## Decision
 
-1. **One MP4 per video in R2.** Each tortok video is stored as a single MP4 file, served from `content.tortok.net` behind Cloudflare's cache. tortok encodes no HLS ladder for its own content. Bridged Bluesky posts still play from Bluesky's HLS (Decision 0010); that is playback of someone else's origin, not a tortok format.
+1. **One MP4 per video in R2.** Each TorTok video is stored as a single MP4 file, served from `content.tortok.net` behind Cloudflare's cache. TorTok encodes no HLS ladder for its own content. Bridged Bluesky posts still play from Bluesky's HLS (Decision 0010); that is playback of someone else's origin, not a TorTok format.
 2. **The MP4 is the torrent's webseed.** Every torrent carries the R2 URL in its `urlList` (BEP-19): the file URL for a single-file torrent, the parent directory for a multi-file one. A video with no peers plays entirely from the webseed.
 3. **No always-on origin peer.** The standalone seeder (L2) is not rebuilt, and the backend's `SeederService` is removed, which Phase 3 Unit 2.5C did. The swarm is the viewers seeding under Decision 0009's policy.
-4. **No community seeder in v1.** No seeder image or self-hosting guide ships (L4). Whether tortok later runs seeders, accepts volunteer seeders or adds HTTP mirrors is the [cross-deployment transport open problem](../open-problems/cross-deployment-transport.md).
+4. **No community seeder in v1.** No seeder image or self-hosting guide ships (L4). Whether TorTok later runs seeders, accepts volunteer seeders or adds HTTP mirrors is the [cross-deployment transport open problem](../open-problems/cross-deployment-transport.md).
 5. **Unchanged:** R2 with Cloudflare as the origin and CDN (L1's provider choice), and our own WSS trackers (L3). The TURN relay is the subject of [Decision 0027](0027-tortok-runs-no-turn-relay.md), not of this record.
 
 ## Alternatives considered

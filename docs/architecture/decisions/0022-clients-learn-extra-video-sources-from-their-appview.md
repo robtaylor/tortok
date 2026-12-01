@@ -21,7 +21,7 @@ Two facts made the AppView the cheap place:
 
 1. **Each feed item carries `sources: { webseeds: string[], trackers: string[] }`** next to its magnet. The client passes them to WebTorrent's `add()` as `urlList` and `announce`, on top of the magnet's and the `.torrent`'s own.
 2. **The AppView always lists its own trackers** (`TRACKER_URLS`), so its clients find each other even when a post's magnet names another deployment's tracker.
-3. **It lists a webseed only where it knows a copy exists.** In 2026-11 that's none beyond the magnet's own: tortok has no mirrors yet, so `webseeds` is empty in production. When mirrors or other copies exist, the AppView adds their URLs here, with no client or Lexicon change.
+3. **It lists a webseed only where it knows a copy exists.** In 2026-11 that's none beyond the magnet's own: TorTok has no mirrors yet, so `webseeds` is empty in production. When mirrors or other copies exist, the AppView adds their URLs here, with no client or Lexicon change.
 4. **Records stay as published.** The Lexicon gains no sources field.
 
 ## Alternatives considered
@@ -33,7 +33,7 @@ Two facts made the AppView the cheap place:
 ## Consequences
 
 - Mirrors, seeders and extra trackers become changes to an AppView's configuration. Old posts benefit as soon as a source is added.
-- A client learns only what its own AppView lists. A user of a third-party AppView gets that AppView's sources, not tortok's.
+- A client learns only what its own AppView lists. A user of a third-party AppView gets that AppView's sources, not TorTok's.
 - Every feed item grows by two short arrays.
 - The feed response changes shape in 2.5B anyway, so `sources` arrives with that change and costs no extra client release.
 

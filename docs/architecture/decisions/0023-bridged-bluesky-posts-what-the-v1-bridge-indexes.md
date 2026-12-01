@@ -20,7 +20,7 @@ The [spike on labels](spikes/bluesky-labels-on-bridged-video-posts.md) (2026-11-
   - Among posts passing the first attempt's engagement thresholds, NSFW rose to 29% and 43%.
 - **Labeler coverage:** Bluesky's labeler was the only one that appeared. The public AppView applied it with or without the `atproto-accept-labelers` header.
 - **Opt-out:** there is no `!no-bridge` label.
-  - About 10% of posts came from accounts with the `!no-unauthenticated` self-label. Bluesky asks atproto apps to honour it wherever they show content to logged-out users, and tortok's feed serves logged-out users.
+  - About 10% of posts came from accounts with the `!no-unauthenticated` self-label. Bluesky asks atproto apps to honour it wherever they show content to logged-out users, and TorTok's feed serves logged-out users.
   - Bridgy Fed's convention is opt-in, plus `#nobridge` in the bio or display name.
 - **Supply:** after every filter, about 60–210 posts an hour remained.
 
@@ -38,7 +38,7 @@ The [spike on labels](spikes/bluesky-labels-on-bridged-video-posts.md) (2026-11-
 3. **Labels for bridged posts come from two places:**
    - each record's self-labels, read from Jetstream at index time;
    - the post and author labels on `app.bsky.feed.getPosts` responses, which the engagement poller re-reads periodically.
-   No labeler subscription is run in v1. The label source sits behind the same `labels` writes as any later source. A `com.atproto.label.subscribeLabels` client for tortok's own labeler (Decision 0013 item 5), or for third-party labelers, adds another writer. Other labelers on bridged posts may come through `atproto-accept-labelers` instead; that is unverified.
+   No labeler subscription is run in v1. The label source sits behind the same `labels` writes as any later source. A `com.atproto.label.subscribeLabels` client for TorTok's own labeler (Decision 0013 item 5), or for third-party labelers, adds another writer. Other labelers on bridged posts may come through `atproto-accept-labelers` instead; that is unverified.
 4. **Opt-out replaces Decision 0010 item 5's convention.** A bridged author is excluded, and their indexed posts deleted, when either holds:
    - their profile carries a non-negated `!no-unauthenticated` self-label;
    - their bio or display name contains `#nobridge`.
@@ -57,7 +57,7 @@ The [spike on labels](spikes/bluesky-labels-on-bridged-video-posts.md) (2026-11-
 - **Safe supply:** the bridged feed contains no labelled NSFW, and creators who asked not to be shown off Bluesky aren't shown. About 60–210 posts an hour remain, which fills a cold-start feed.
 - **No catch-up:** dropped posts are gone. If users can later opt in to NSFW, only posts indexed after that change can be shown, because Jetstream replays only a few days.
 - **A window of exposure:** NSFW that no one has labelled yet can reach the feed between indexing and the next poll. Applying the thresholds first narrows this, because a post needs time to gather engagement, and by then Bluesky's labeler has usually acted.
-- **Reusable for native posts:** the `labels` table and the separate label source carry over to native posts and tortok's own labeler, but `getPosts` doesn't: Bluesky's AppView doesn't index `app.tortok.video.post`.
+- **Reusable for native posts:** the `labels` table and the separate label source carry over to native posts and TorTok's own labeler, but `getPosts` doesn't: Bluesky's AppView doesn't index `app.tortok.video.post`.
 - **A gap for native takedowns:** the blob route on `appview.tortok.app` is cached by Cloudflare for a year, so a takedown or label on a native post needs a cache purge as well. Bridged posts don't need one, because their thumbnails and video come from Bluesky's CDN.
 - **Corrected documentation:** Decision 0010's `!no-bridge` example was wrong. This record names the conventions to use.
 

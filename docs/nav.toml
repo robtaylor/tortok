@@ -79,7 +79,3 @@ entries = [
 "docs/plans/phase-3-atproto.md" = "Phase 3: atproto integration"
 "docs/plans/release-plan.md" = "Release plan"
 "docs/plans/archive/phase-2.md" = "Phase 2: cross-platform P2P"
-# Records whose own titles are frozen with the name in lowercase.
-"docs/architecture/decisions/0010-bluesky-video-bridge.md" = "0010 Bridge Bluesky video posts into the TorTok feed"
-"docs/architecture/decisions/0027-tortok-runs-no-turn-relay.md" = "0027 TorTok runs no TURN relay"
-"docs/architecture/decisions/spikes/test-pds-in-ci.md" = "Can CI run a throwaway atproto PDS that TorTok signs in to and ingests from?"

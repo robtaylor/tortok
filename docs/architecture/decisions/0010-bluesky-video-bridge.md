@@ -1,4 +1,4 @@
-# Decision 0010: Bridge Bluesky video posts into the tortok feed (inbound federation)
+# Decision 0010: Bridge Bluesky video posts into the TorTok feed (inbound federation)
 
 **Current architecture:** [Federation](../federation.md#bluesky-bridge); how it is built is in [backend](../backend.md#bluesky-bridge)
 
@@ -22,7 +22,7 @@ The current Decision 0006 phase plan defers all federation work to Phase 3
 (PDS standoff). That ordering is correct for the *outbound* direction
 — publishing signed `app.tortok.video.post` records requires our own PDS.
 But the *inbound* direction — consuming and rendering existing
-Bluesky video posts in the tortok feed — needs none of that
+Bluesky video posts in the TorTok feed — needs none of that
 infrastructure. It can run as a read-only firehose subscriber,
 parallel to the Phase 2 P2P client work, with no dependencies on
 Phases 3–4.
@@ -38,7 +38,7 @@ cold-start solution for the open beta launch.
    `app.bsky.embed.video`, and index matched records in Postgres
    alongside the existing video schema.
 
-2. **Render bridged posts in the tortok vertical feed alongside
+2. **Render bridged posts in the TorTok vertical feed alongside
    native `app.tortok.video.post` content.** Bridged posts are
    first-class feed items, not segregated into a separate "explore
    Bluesky" tab. The federation pitch — "same network, different
@@ -52,7 +52,7 @@ cold-start solution for the open beta launch.
    actor) and avoids duplicating Bluesky's social graph.
 
 4. **Bytes come from Bluesky's video CDN.** v1 does not re-host
-   bridged content on tortok seeders. The P2P story (Decision 0008) does
+   bridged content on TorTok seeders. The P2P story (Decision 0008) does
    not apply to bridged content — it is the lure, not the conversion.
    Bandwidth for bridged content is Bluesky's cost, not ours.
 
@@ -66,12 +66,12 @@ cold-start solution for the open beta launch.
 6. **Inherit moderation via labelers.** Subscribe to the same default
    labeler set Bluesky's first-party app uses, plus our first-party
    labeler (Decision 0013). Bridged posts carry their labels into the
-   tortok client and are filtered/hidden according to user moderation
+   TorTok client and are filtered/hidden according to user moderation
    preferences.
 
 7. **Native upgrade path is the conversion funnel.** Once Phase 3's
    PDS is live, bridged posts include a creator-facing affordance
-   ("post natively to tortok for P2P-backed durability and
+   ("post natively to TorTok for P2P-backed durability and
    portability") that lands them in the native posting flow. Until
    then, the affordance is a "notify when available" capture.
 
@@ -83,13 +83,13 @@ cold-start solution for the open beta launch.
 **Consequences.**
 
 - The empty-feed problem is solved on day one of open beta. A new
-  user opens tortok and sees real video from real creators, possibly
+  user opens TorTok and sees real video from real creators, possibly
   including accounts they already follow on Bluesky.
 - The federation thesis becomes provable, not asserted. "Your
   followers come with you" is demonstrated by the *content* coming
   with you, not just claimed on a marketing page.
 - Creator-outreach economics shift. We are not asking creators to
-  *move* — we are showing them their content already plays in tortok,
+  *move* — we are showing them their content already plays in TorTok,
   and the ask becomes "post natively when you want the durability
   upgrade." Smaller commitment, higher expected conversion.
 - We become a downstream consumer of the Bluesky firehose. Bluesky
@@ -132,7 +132,7 @@ cold-start solution for the open beta launch.
   is shared — segregating bridged content into a side surface
   implies it's a different network.
 - **Bridge bytes as well as records — auto-mirror Bluesky video to
-  tortok seeders.** Higher contribution back to the open web, but
+  TorTok seeders.** Higher contribution back to the open web, but
   consent-fraught (republishing Bluesky's CDN bytes via P2P is a
   different act from rendering them). v2 feature, gated on creator
   opt-in, not v1.

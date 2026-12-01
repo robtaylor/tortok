@@ -38,7 +38,7 @@ Two oracle research passes explored operating mechanisms:
 2. **Stripe + USDC-on-Base (Stablecoin Payouts for Connect).**
    Product exists (private preview). Creators onboard via Stripe
    Connect Express (KYC required), payouts go to creator-controlled
-   Base wallet addresses. Effective fee ~7.4%. Platform (tortok) must
+   Base wallet addresses. Effective fee ~7.4%. Platform (TorTok) must
    be US-incorporated. Apple App Store Guideline 3.1.1 is a real risk
    for in-app flows. Chargeback asymmetry requires operational
    policy.
@@ -96,7 +96,7 @@ fully knowable yet?
    a browser flow to subscribe and allocate. This is friction but
    not a blocker.
 
-6. **Prerequisite P2 (US incorporation).** Decide whether tortok
+6. **Prerequisite P2 (US incorporation).** Decide whether TorTok
    incorporates in the US. This is a company decision with
    implications beyond monetization (tax residency, legal exposure,
    App Store entity requirements). Stripe+USDC requires it;
@@ -119,7 +119,7 @@ fully knowable yet?
    supports per-pool instantiation without heavy platform friction.
    For V1, the first-party pool is the only first-party-surfaced
    pool; third parties can still self-host pools and publish the
-   Lexicon records once the Lexicon lands, but tortok does not
+   Lexicon records once the Lexicon lands, but TorTok does not
    surface or endorse them in the client.
 
 9. **Open Collective is deprioritized.** Automation incompatibility,
@@ -132,7 +132,7 @@ fully knowable yet?
 10. **Tipping (one-off) ships as a parallel mechanism,** not a
     replacement for the pool. Per-creator destinations (Sub-problem
     A) already support it. Tips on Lightning addresses require no
-    tortok custody; tips through the Stripe rail route through the
+    TorTok custody; tips through the Stripe rail route through the
     same pool infrastructure with a different distribution formula
     (1:1 to the tipped creator).
 
@@ -170,16 +170,16 @@ fully knowable yet?
   be surveyed.
 - Chargeback policy becomes a pre-launch operational item. When a
   fan chargebacks after USDC has been distributed, the default is
-  tortok absorbs the loss (covered from a small operational reserve
+  TorTok absorbs the loss (covered from a small operational reserve
   taken from *somewhere* — TBD, not from creator distributions).
 - The moderation surface grows. A first-party pool that pays
-  creators creates a stronger "tortok endorses these creators by
+  creators creates a stronger "TorTok endorses these creators by
   paying them" signal than a neutral hosting platform creates, even
   if the distribution is fan-allocated. This increases pressure on
   Decision 0013's labeler/queue capacity but does not block this decision.
 - Sub-problem B ("click to create your own pool") being V2 softens
   the federation pitch slightly — third parties can still run pools
-  via the Lexicon, but tortok won't surface them. Revisit when the
+  via the Lexicon, but TorTok won't surface them. Revisit when the
   rail situation allows.
 
 **Alternatives ruled out.**
@@ -196,12 +196,12 @@ fully knowable yet?
 - **Lightning as V1 primary.** Too-narrow audience (Lightning-
   literate creators and fans only). Runs as parallel optional
   rail, not primary.
-- **Patreon-for-tortok (tortok holds a Patreon, pays creators out
-  of it).** Ruled out by the custody principle — tortok would hold
+- **Patreon-for-tortok (TorTok holds a Patreon, pays creators out
+  of it).** Ruled out by the custody principle — TorTok would hold
   a permanent balance of creator earnings, which the amended
   principle explicitly rejects.
 - **Smart contract on-chain pool (Ethereum / Solana).** Non-
-  custodial for tortok but forces crypto UX on every fan.
+  custodial for TorTok but forces crypto UX on every fan.
   Contradicts Decision 0007's "frictionless familiar signup."
 - **Abandon the first-party pool and keep only the general
   primitive.** Possible but the release-plan discussion settled
@@ -209,7 +209,7 @@ fully knowable yet?
   "what's the positive fan monetization story?" Punting it leaves
   that story unanswered through Phase A and B.
 - **Take a platform revenue cut.** Ruled out by wedge alignment.
-  Tortok's position is creator-and-audience-in-control; a platform
+  TorTok's position is creator-and-audience-in-control; a platform
   cut contradicts the story we're telling. Revisit only if
   operational costs demand it, and as a separate explicit decision.
 

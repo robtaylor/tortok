@@ -1,10 +1,10 @@
-# Spike — Can CI run a throwaway atproto PDS that tortok signs in to and ingests from?
+# Spike — Can CI run a throwaway atproto PDS that TorTok signs in to and ingests from?
 
-**Status:** Resolved (2026-11-10) — YES; Bluesky's `@atproto/dev-env` starts a PLC and a PDS in-process on GitHub's Linux and macOS runners in under a second, allows unlimited app-password logins, and tortok's ingest backfills records from it with only its PLC URL changed.
+**Status:** Resolved (2026-11-10) — YES; Bluesky's `@atproto/dev-env` starts a PLC and a PDS in-process on GitHub's Linux and macOS runners in under a second, allows unlimited app-password logins, and TorTok's ingest backfills records from it with only its PLC URL changed.
 
 ## Question
 
-Can a CI job run its own PLC directory and PDS, create a test account, sign in to it with an app password as often as end-to-end tests need, publish an `app.tortok.video.post` record with blobs, and have tortok's ingest index that record?
+Can a CI job run its own PLC directory and PDS, create a test account, sign in to it with an app password as often as end-to-end tests need, publish an `app.tortok.video.post` record with blobs, and have TorTok's ingest index that record?
 
 ## Why this is in question
 
@@ -16,8 +16,8 @@ Script: `test-network/spike.mjs` on branch `spike/test-pds`, run locally and by 
 
 - **Q1.** Do a PLC and a PDS start on a runner? `TestNetworkNoAppView` from `@atproto/dev-env` 0.7.5, on fixed ports 2582 (PLC) and 2583 (PDS).
 - **Q2.** Does a test account accept repeated app-password logins? Create an account, create an app password, log in 25 times with fresh agents.
-- **Q3.** Does the PDS accept a tortok record with its blobs? Upload a JPEG thumbnail and an `application/x-bittorrent` blob, create the record.
-- **Q4.** Does tortok's ingest backfill it? Run `AtprotoIngest.backfill()` from the backend build against a real Postgres, with `IdentityResolver({ plcDirectory })` pointed at the local PLC.
+- **Q3.** Does the PDS accept a TorTok record with its blobs? Upload a JPEG thumbnail and an `application/x-bittorrent` blob, create the record.
+- **Q4.** Does TorTok's ingest backfill it? Run `AtprotoIngest.backfill()` from the backend build against a real Postgres, with `IdentityResolver({ plcDirectory })` pointed at the local PLC.
 - **Q5.** Does the PDS serve what the app will need next? Fetch the torrent blob with `com.atproto.sync.getBlob`, and the OAuth authorization-server metadata.
 
 ## Decision matrix
@@ -26,7 +26,7 @@ Script: `test-network/spike.mjs` on branch `spike/test-pds`, run locally and by 
 |---|---|---|
 | Q1 fails | No hermetic PDS on hosted runners | Dev-only DID sign-in for Detox; revisit with a hosted test PDS |
 | Q2 fails | Rate limits apply even locally | Pass one login's tokens into every launch |
-| Q3 or Q4 fails | The PDS works for sign-in but not for tortok content | Use it for sign-in only; fixtures keep coming from the legacy feed |
+| Q3 or Q4 fails | The PDS works for sign-in but not for TorTok content | Use it for sign-in only; fixtures keep coming from the legacy feed |
 | All pass | CI can own a whole atproto network | Detox signs in for real against the throwaway PDS; 2.5B onward tests ingest end to end |
 
 ## Outcome
@@ -42,7 +42,7 @@ All five passed, locally and on both `ubuntu-latest` and `macos-latest`, in abou
 Constraints and findings:
 
 - `@atproto/dev-env` and `@atproto/pds` need **Node 22 or later**. That prompted moving the backend and tracker to Node 22 (PR #20).
-- The test account's handle (`alice.test`) has no DNS, so tortok's resolver stores its handle as null. End-to-end tests that show a handle need either a handle the runner can resolve or a test-only way to trust it.
+- The test account's handle (`alice.test`) has no DNS, so TorTok's resolver stores its handle as null. End-to-end tests that show a handle need either a handle the runner can resolve or a test-only way to trust it.
 - The install is about 390 MB of dependencies, so CI should cache it.
 - The spike caught a real bug: `AtprotoIngest.backfill()` returned before pruning and saving the profile when run without `start()`. It was fixed in PR #17, with a test that fails on the old code.
 - A local PDS isn't on the relay, so Jetstream never sees its records. End-to-end tests rely on backfill; the live Jetstream path stays covered by the backend integration tests.

@@ -20,9 +20,9 @@ The Lexicon also had an optional `hlsFallbackUrl`, left from the Swift-era HLS d
 
 ## Decision
 
-1. **Add `torrentBlob` to `app.tortok.video.post`.** It's an optional blob holding the post's `.torrent` file, with MIME type `application/x-bittorrent` and a 1 MB size limit. tortok's own publishing path (the fixture script now, Unit 3 later) always sets it.
+1. **Add `torrentBlob` to `app.tortok.video.post`.** It's an optional blob holding the post's `.torrent` file, with MIME type `application/x-bittorrent` and a 1 MB size limit. TorTok's own publishing path (the fixture script now, Unit 3 later) always sets it.
 2. **Clients verify it.** A client computes the infohash of the blob's info dictionary and uses the blob only if it matches the record's `infoHash`. A wrong blob is ignored, and the client falls back to the magnet.
-3. **AppViews serve it like a thumbnail.** tortok's AppView stores the blob's CID and hands clients a URL on its content-addressed blob route, cached by Cloudflare (Phase 3 Unit 2.5B). A post without `torrentBlob` is still indexed and falls back to the magnet.
+3. **AppViews serve it like a thumbnail.** TorTok's AppView stores the blob's CID and hands clients a URL on its content-addressed blob route, cached by Cloudflare (Phase 3 Unit 2.5B). A post without `torrentBlob` is still indexed and falls back to the magnet.
 4. **Remove `hlsFallbackUrl`.** Records that still carry it stay valid; nothing reads it.
 5. **Both changes stay on the existing NSID,** because neither invalidates an existing record (Decision 0012, item 5).
 
