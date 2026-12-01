@@ -59,7 +59,7 @@ Today the session authorises nothing. The AppView's API is public, so the app ca
 
 ## Backend
 
-The backend holds no accounts, passwords or sessions, and every route is public and read-only ([backend](backend.md#auth)). It knows an author only as the DID in a record it indexed.
+The backend holds no accounts, passwords or sessions, and every route is public and read-only ([backend](backend.md#http-surface)). It knows an author only as the DID in a record it indexed.
 
 ## Test sign-in
 
