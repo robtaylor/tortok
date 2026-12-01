@@ -53,7 +53,7 @@ None of this is in the repo. The DNS records, the Pages custom domain, the cache
 Plain settings are in files in the repo. Secrets are in Fly, or in `.env` files that git ignores.
 
 - **Production's plain settings** are under `[env]` in `backend/fly.toml` and `tracker/fly.toml`.
-- **The Fly secrets on `tortok-api`**, as `fly secrets list` gives them, are `DATABASE_URL`, `NODE_ENV`, `ALLOWED_ORIGINS` and `INSTANCE_DOMAIN`. Two more are read by no code, left from the legacy backend: `JWT_SECRET` and `INSTANCE_NAME`.
+- **The Fly secrets on `tortok-api`**, as `fly secrets list` gives them, are `DATABASE_URL`, `NODE_ENV`, `ALLOWED_ORIGINS` and `INSTANCE_DOMAIN`.
 - **Three `.env` files** hold the rest, each made from the example beside it: the root `.env` for the repo's scripts, `backend/.env` for a local backend, and `tortok/.env.local` for the app.
 - **A maintainer's root `.env` also holds credentials that no script reads** and that are used by hand, such as the device rental's API key.
 - **The workflows use no repository secret**, only the token GitHub gives each run.
@@ -128,7 +128,6 @@ Only the AppView is watched. Nothing checks the tracker beyond Fly's own `/stats
 | Schema rehearsal | Decision 0016's commitment 10 and Decision 0017's item 8 have a promotion first boot the candidate image against a restored production backup. There is no staging to boot it in, and nothing restores a backup. | [Environments plan](../plans/environments-staging-production-and-their-checks.md), WS4 |
 | A second tracker region | Decision 0008 puts the tracker in two regions. Both machines are in `lhr`. | None yet |
 | Deploy scripts and CI for the tracker and the site | Each is deployed by hand with no check before or after. | None yet |
-| Leftover secrets | `JWT_SECRET` and `INSTANCE_NAME` on `tortok-api` are read by nothing. | None yet |
 | The database's image | `tortok-db` runs `postgres-flex` 17.2 and Fly offers 17.7. | None yet |
 | A self-hosting guide | Decision 0017's item 5 asks for one, and Decision 0008's L4 for a seeder image others can run. Neither exists. | [federation](federation.md#implementation-status) |
 

@@ -452,9 +452,9 @@ status. None is fixed, and each wants a decision or a small pull request:
   the seeding policy, and what it adds is never removed. Web sign-in also
   looks unable to finish. Neither was watched in a browser (`client.md`,
   Web; `auth-signup.md`, Deferred).
-- **Leftovers in production:** the secrets `JWT_SECRET` and
-  `INSTANCE_NAME` on `tortok-api`, which nothing reads, and a Postgres
-  image update Fly offers (`infrastructure.md`, Deferred).
+- **Leftovers in production:** a Postgres image update Fly offers
+  (`infrastructure.md`, Deferred). The unused secrets came off
+  `tortok-api` on 2026-12-01.
 
 ## Critical context
 
