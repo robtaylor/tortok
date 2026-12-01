@@ -123,7 +123,7 @@ jobs:
           "$(go env GOPATH)/bin/simslim" on "$udid" --boot-timeout 15m --spawn-timeout 5m
           xcrun simctl bootstatus "$udid" -b
           "$(go env GOPATH)/bin/simslim" measure "$udid"
-          xcrun simctl install "$udid" tortok/ios/build/Build/Products/Release-iphonesimulator/tortok.app
+          xcrun simctl install "$udid" tortok/ios/build/Build/Products/Release-iphonesimulator/TorTok.app
           xcrun simctl launch "$udid" com.anonymous.tortok
           sleep 90
           xcrun simctl terminate "$udid" com.anonymous.tortok || true

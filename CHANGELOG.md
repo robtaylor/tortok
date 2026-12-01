@@ -46,6 +46,7 @@ deciding whether to upgrade.
 
 ### Changed
 
+- The app is called TorTok on the home screen, as it is on its sign-in screen. It was installed as "tortok".
 - A bridged Bluesky video starts almost at once when you swipe to it: the app loads the next one while the current one plays. On a slow Android phone it shows in about a tenth of a second; started cold it took 1.2 to 1.4 seconds. The first video after opening the app, and one you swipe back to, still start cold.
 - When the feed fails to load, the app's log now says why. The screen still says only that it failed.
 - The app's local video server logs the port it listens on and each request with its answer, and what serving it cost: bytes sent, time to the first byte, and time spent writing.

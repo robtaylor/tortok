@@ -36,16 +36,16 @@ module.exports = {
   apps: {
     'ios.debug': {
       type: 'ios.app',
-      binaryPath: 'ios/build/Build/Products/Debug-iphonesimulator/tortok.app',
+      binaryPath: 'ios/build/Build/Products/Debug-iphonesimulator/TorTok.app',
       build:
-        'cd ios && xcodebuild -workspace tortok.xcworkspace -scheme tortok -configuration Debug -sdk iphonesimulator -derivedDataPath build',
+        'cd ios && xcodebuild -workspace TorTok.xcworkspace -scheme TorTok -configuration Debug -sdk iphonesimulator -derivedDataPath build',
     },
     'ios.release': {
       type: 'ios.app',
-      binaryPath: 'ios/build/Build/Products/Release-iphonesimulator/tortok.app',
+      binaryPath: 'ios/build/Build/Products/Release-iphonesimulator/TorTok.app',
       build:
         IOS_CCACHE +
-        'cd ios && xcodebuild -workspace tortok.xcworkspace -scheme tortok -configuration Release -sdk iphonesimulator -derivedDataPath build -quiet $XCODE_CCACHE',
+        'cd ios && xcodebuild -workspace TorTok.xcworkspace -scheme TorTok -configuration Release -sdk iphonesimulator -derivedDataPath build -quiet $XCODE_CCACHE',
     },
     'android.release': {
       type: 'android.apk',
