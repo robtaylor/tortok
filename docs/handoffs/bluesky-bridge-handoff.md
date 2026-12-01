@@ -427,9 +427,8 @@ status. None is fixed, and each wants a decision or a small pull request:
   2026-11-28). The coturn image, the Fly app, the credentials route and
   the smoke check's test of it are removed. Left: the app is to name its
   own STUN servers, Cloudflare's among them (item 3, a few lines and a
-  test); and after the removal is deployed, `TURN_SECRET` can come off
-  `tortok-api` with the two other leftover secrets (`p2p-torrent.md`,
-  Trackers and TURN; `infrastructure.md`, Deferred).
+  test). The removal was deployed on 2026-12-01, and `TURN_SECRET` came
+  off `tortok-api` that day (`p2p-torrent.md`, Trackers and TURN).
 - **The smoke check tests no native post in production.** It takes its
   items from the 50 newest, and all 50 are bridged, so the `.torrent`,
   webseed and piece checks run on nothing and pass (`backend.md`,

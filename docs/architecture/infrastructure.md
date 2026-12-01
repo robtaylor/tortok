@@ -68,7 +68,7 @@ Plain settings are in files in the repo. Secrets are in Fly, or in `.env` files 
 | Where | What is there |
 |---|---|
 | `backend/fly.toml`, `[env]` | The AppView's plain settings: `PORT`, `TRACKER_URLS`, `INGEST_SEED_DIDS`, `PUBLIC_BASE_URL`, `BRIDGE_ENABLED` |
-| Fly secrets on `tortok-api` | `DATABASE_URL`, `NODE_ENV`, `ALLOWED_ORIGINS`, `INSTANCE_DOMAIN`. Also `TURN_SECRET`, `JWT_SECRET` and `INSTANCE_NAME`, which no code reads: they're left from the relay and the legacy backend |
+| Fly secrets on `tortok-api` | `DATABASE_URL`, `NODE_ENV`, `ALLOWED_ORIGINS`, `INSTANCE_DOMAIN`. Also `JWT_SECRET` and `INSTANCE_NAME`, which no code reads: they're left from the legacy backend |
 | `tracker/fly.toml` | The tracker's `PORT` |
 | Root `.env` (from `.env.example`) | What the repo's scripts read: the test account's handle and app password for `seed-fixtures.mjs`, the Cloudflare account and token for `deploy-web.sh`, the R2 keys and bucket for `upload-test-clips.mjs` |
 | `backend/.env` (from `backend/.env.example`) | A local backend's settings ([backend](backend.md#deployment-and-configuration)) |
@@ -247,7 +247,7 @@ The rest a person looks at by hand:
 | Schema rehearsal | Decision 0016's commitment 10 and Decision 0017's item 8 have a promotion first boot the candidate image against a restored production backup. There is no staging to boot it in, and nothing restores a backup. | [Environments plan](../plans/environments-staging-production-and-their-checks.md), WS4 |
 | A second tracker region | Decision 0008 puts the tracker in two regions. Both machines are in `lhr`. | None yet |
 | Deploy scripts and CI for the tracker and the site | Each is deployed by hand with no check before or after. | None yet |
-| Leftover secrets | `TURN_SECRET`, `JWT_SECRET` and `INSTANCE_NAME` on `tortok-api` are read by nothing. | None yet |
+| Leftover secrets | `JWT_SECRET` and `INSTANCE_NAME` on `tortok-api` are read by nothing. | None yet |
 | The database's image | `tortok-db` runs `postgres-flex` 17.2 and Fly offers 17.7. | None yet |
 | A self-hosting guide | Decision 0017's item 5 asks for one, and Decision 0008's L4 for a seeder image others can run. Neither exists. | [federation](federation.md#implementation-status) |
 
