@@ -10,7 +10,7 @@
 // Usage (Node 22+, after `npm ci` in tortok/):
 //
 //   node scripts/oauth-signup-spike.mjs url [entryway]
-//     Push the authorization request the tortok app would send (its own
+//     Push the authorization request the TorTok app would send (its own
 //     client_id and app.tortok: redirect, display=touch, prompt=create) and
 //     print the URL the app would open. Nothing is created.
 //

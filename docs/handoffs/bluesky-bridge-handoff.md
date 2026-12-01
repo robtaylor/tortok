@@ -13,7 +13,7 @@ See docs/handoff-discipline.md for the migration table.
 -->
 
 This is the working note for the thread that built the Bluesky bridge,
-the part of the backend that brings Bluesky's video posts into tortok's
+the part of the backend that brings Bluesky's video posts into TorTok's
 feed, and switched it on in production. That work is finished and
 deployed. The note stays open for what it left behind: the follow-ups
 below, starting with the architecture docs and then Unit 3, publishing
@@ -355,7 +355,7 @@ The post that couldn't be stored, 2026-11-22 to 24:
   stalled`. Nothing acted on it: the alert was an email to the repository
   owner, and no session was running. Since 2026-11-24 a failing check
   opens one issue labelled `smoke-failure`, and that starts a Claude Code
-  scheduled task ("tortok production watch", in the owner's claude.ai
+  scheduled task ("TorTok production watch", in the owner's claude.ai
   account) which looks into it and comments on the issue. The same task
   runs daily at 07:00 UTC. It has no access to Fly.
 - PR #58 fixed it on the 24th.
@@ -422,7 +422,7 @@ Found on 2026-11-28 while checking the area docs against the code. Each
 is written down in the area doc named, under Constraints or Implementation
 status. None is fixed, and each wants a decision or a small pull request:
 
-- **tortok runs no TURN relay**
+- **TorTok runs no TURN relay**
   ([Decision 0027](../architecture/decisions/0027-tortok-runs-no-turn-relay.md),
   2026-11-28). The coturn image, the Fly app, the credentials route and
   the smoke check's test of it are removed. Left: the app is to name its

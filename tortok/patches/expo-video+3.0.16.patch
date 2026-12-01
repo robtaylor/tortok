@@ -8,10 +8,10 @@ index 7e213f7..d027580 100644
  import okhttp3.OkHttpClient
 +import java.net.Proxy
 +
-+// tortok patch: a source on this device is fetched straight from it, whatever
++// TorTok patch: a source on this device is fetched straight from it, whatever
 +// proxy the network or a VPN has set. Android sends loopback requests to a
 +// proxy too, and a proxy can't reach an address on the phone, so a source
-+// served from the app itself (tortok's torrent bridge on 127.0.0.1) never
++// served from the app itself (TorTok's torrent bridge on 127.0.0.1) never
 +// loaded on such a phone. Every other source takes the system's proxy as before.
 +private fun isOnThisDevice(host: String?): Boolean = host == "127.0.0.1" || host == "localhost"
  

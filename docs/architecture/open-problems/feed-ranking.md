@@ -4,9 +4,9 @@
 **Must resolve by:** Ramp graduation in [`release-plan.md`](../../plans/release-plan.md). Beta can ship the curated feed that is the same for everyone, but keeping engine creators' audiences coming back needs some personalisation. The client already records watch time, completion, loops and skips on the device (`tortok/lib/watchHistory.ts`, built in Unit 2.5D), with no decision record behind which signals it keeps, so the data exists when ranking arrives.
 **Blocks:** any personalised or ranked feed; predictive prefetch.
 **Related decision records:** Decision 0010 (the bridge), Decision 0013 (moderation), Decision 0017 (the AppView's database is a rebuildable index), Decision 0022 (clients learn sources from their AppView), Decision 0023 (what the bridge indexes).
-**Related open problems:** `view-counting.md` (the signals, and what tortok may hold); `signed-out-feed.md` (what signed-out users get).
+**Related open problems:** `view-counting.md` (the signals, and what TorTok may hold); `signed-out-feed.md` (what signed-out users get).
 
-This page is about how a viewer's feed could come to fit what they like to watch. Today everyone sees the same feed, newest first. It's open because tortok wants that fit without a server collecting what each person watches, and no decision yet says how.
+This page is about how a viewer's feed could come to fit what they like to watch. Today everyone sees the same feed, newest first. It's open because TorTok wants that fit without a server collecting what each person watches, and no decision yet says how.
 
 ## The problem
 
@@ -17,7 +17,7 @@ Short-video apps keep people through ranking. TikTok is widely reported to rank 
 - **What it says the phone sends:** on-device models read motion sensors, battery, charging, brightness, mute and "over 50 other variables", and send them to the server with every request.
 - **What it says the models do with it:** predict when the user is about to skip everything, then fetch an "emergency batch" and fall back to live video. They also detect that the user has dozed off, and predict the next app open so the app can start in the background.
 
-That is ranking optimised for time spent, using context the user never sees leave the phone. tortok wants the benefit, a feed that fits the person, without that model. Its pitch is to creators who feel buried by opaque algorithms (`release-plan.md`), and `view-counting.md` already says per-user watch history is not data tortok wants to hold.
+That is ranking optimised for time spent, using context the user never sees leave the phone. TorTok wants the benefit, a feed that fits the person, without that model. Its pitch is to creators who feel buried by opaque algorithms (`release-plan.md`), and `view-counting.md` already says per-user watch history is not data TorTok wants to hold.
 
 ## Constraints
 
@@ -42,9 +42,9 @@ Any candidate must meet these.
 | Watch time, completion, loops, skips | The client only; the player observes them |
 | Likes, reposts, replies, follows | Public atproto records (`app.bsky.feed.like`, `app.bsky.graph.follow`, …); any AppView can count them, and the client knows its own |
 | Shares, profile visits | The client only. `app.bsky.feed.sendInteractions` has events for them, but sending them breaks constraint 1 unless they're aggregated anonymously (see `view-counting.md`) |
-| Saves | No atproto record yet. Bluesky's bookmarks are private to its own AppView. tortok would keep its own locally |
+| Saves | No atproto record yet. Bluesky's bookmarks are private to its own AppView. TorTok would keep its own locally |
 | Comment depth | Public reply records |
-| Caption, hashtags, language | The record: `caption` and `hashtags` on a tortok post, `text`, tags and `langs` on a bridged Bluesky one. A tortok record has no language field, and the index stores no language |
+| Caption, hashtags, language | The record: `caption` and `hashtags` on a TorTok post, `text`, tags and `langs` on a bridged Bluesky one. A TorTok record has no language field, and the index stores no language |
 | Context: time, day, charging, network, headphones | The device, with no permission prompt |
 | Context: activity (still, walking, in a vehicle) | The device, behind an OS permission (Motion & Fitness on iOS, `ACTIVITY_RECOGNITION` on Android), so opt-in |
 
@@ -53,7 +53,7 @@ Any candidate must meet these.
 1. **Global curation (today).** Newest first plus popularity thresholds, the same for everyone. No behaviour data. Fails the goal of fitting the person; stays as the always-available alternative of constraint 6.
 2. **A Following feed** from the user's atproto follows. They're public records on Jetstream, though the AppView doesn't subscribe to them today: its two subscriptions ask only for video posts. Cheap and not algorithmic; a good second tab whatever else is chosen.
 3. **A personalised feed ranked by the AppView** from signals the client reports. This is what centralised apps do. It breaks constraint 1.
-4. **Choice of feed generators.** The client lists several atproto feed generators, tortok's and third parties', and the user picks. Rankers on a server still need the user's signals, so under constraint 1 they can only supply candidates.
+4. **Choice of feed generators.** The client lists several atproto feed generators, TorTok's and third parties', and the user picks. Rankers on a server still need the user's signals, so under constraint 1 they can only supply candidates.
 5. **Ranking on the device.** The AppView serves a candidate pool: a few hundred recent and popular posts, already moderated, each with features (hashtags, author, duration, language, public counts). The client ranks them with its local history and context. Collaborative signals ("people like you…") are limited to what public counts and anonymous aggregates give.
 6. **Ranking on the device, driven by a recipe in a small language.** Like 5, but the ranking is a program the user can read, edit, swap and share.
 
@@ -92,4 +92,4 @@ None of these has been evaluated yet.
 - **Sieve** (RFC 5228): a deliberately non-Turing-complete language for filters that users write and servers run.
 - **CEL** and **JSONLogic:** bounded, side-effect-free expression languages with JavaScript implementations.
 - **Bluesky's custom feeds** (`app.bsky.feed.generator`, `getFeedSkeleton`) and `sendInteractions`.
-- **EU Digital Services Act:** reportedly requires very large platforms to offer a recommender not based on profiling. Not binding on tortok, but in line with constraint 6.
+- **EU Digital Services Act:** reportedly requires very large platforms to offer a recommender not based on profiling. Not binding on TorTok, but in line with constraint 6.

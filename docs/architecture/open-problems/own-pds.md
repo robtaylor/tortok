@@ -13,7 +13,7 @@ scope), Decision 0007 (signup UX), Decision 0017 (the AppView reads the network,
 not one PDS) and Decision 0026 (proposed: a button that creates a Bluesky
 account).
 
-This page is about whether tortok should run its own PDS, the server
+This page is about whether TorTok should run its own PDS, the server
 that holds a person's atproto account and the records they publish.
 Today it runs none: people sign in with the account they already have.
 The question is parked, and this page records what running a PDS would
@@ -73,7 +73,7 @@ These costs stay, fork or no fork:
   key for its `did:plc`.
 - Email delivery on the critical path.
 - Hosting duties. These are ordinary atproto accounts, so we'd host
-  whatever they post to any atproto app, not only tortok video. Takedowns
+  whatever they post to any atproto app, not only TorTok video. Takedowns
   and abuse reports arrive at the PDS.
 - Signup spam. Invite codes and hCaptcha are the stock tools. Anything
   more, such as the rest of Decision 0007's ladder, is ours to build in

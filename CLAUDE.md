@@ -19,7 +19,7 @@ tortok-specific extension (`open-problems/`).
 | **Spike** | `docs/architecture/decisions/spikes/<topic>.md` | Forever, marked Resolved | *Did this idea work?* |
 | **Plan** | `docs/plans/<topic>.md` | Updated as work lands; finished ones move to `plans/archive/` | *What's next, in what order?* |
 | **Handoff** | `docs/handoffs/<topic>-handoff.md` | Ephemeral; folded into the others, then deleted | *What's in flight right now?* |
-| **Open problem** *(tortok extension)* | `docs/architecture/open-problems/<name>.md` | Until the forcing phase decides it; then becomes a decision and is deleted | *What must we decide, by which phase?* |
+| **Open problem** *(TorTok extension)* | `docs/architecture/open-problems/<name>.md` | Until the forcing phase decides it; then becomes a decision and is deleted | *What must we decide, by which phase?* |
 
 The rule the rest depends on: **information has exactly one home, and the
 handoff is the only doc that gets deleted.** Everything that survives a
@@ -37,7 +37,7 @@ Before doing any non-trivial work, read (in this order):
    conventions. Decisions live at `decisions/NNNN-*.md` and are
    immutable past-tense records of *why*. If a choice is recorded here,
    it is the decision; do not re-litigate without a reason.
-3. **`docs/architecture/open-problems/`** — tortok extension: things we
+3. **`docs/architecture/open-problems/`** — TorTok extension: things we
    have deliberately *not* decided yet, each with a `Must resolve by:`
    header naming the phase that forces it. Index at
    `open-problems/README.md`.
@@ -101,7 +101,7 @@ needs neither tool, and runs in CI beside the linter. How it works is in
 | "We chose X over Y because Z" | a new decision record (past tense) |
 | "X is decided but not built yet" | the area doc's `## Implementation status`, plus a plan |
 | "Validate assumption A before accepting Decision NNNN" | a new spike, time-boxed |
-| "We must decide X, forced by phase N; here are the candidates" | an `open-problems/<name>.md` file (tortok extension) |
+| "We must decide X, forced by phase N; here are the candidates" | an `open-problems/<name>.md` file (TorTok extension) |
 | "What's in flight on thread T and what's next" | `docs/handoffs/<t>-handoff.md` |
 | "What shipped in this version" | `CHANGELOG.md` `[Unreleased]` |
 

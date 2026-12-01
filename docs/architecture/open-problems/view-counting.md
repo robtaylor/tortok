@@ -10,15 +10,15 @@ sell deals on numbers nobody trusts. Treat this as something creators' income de
 **Blocks:** any feed ranking that uses views; any creator's ability
 to negotiate external sponsorships using our numbers; any federated
 pool→payout formula that distributes by view share.
-**Related decision records:** Decision 0002 (AT Protocol federation), Decision 0005 (AppView), Decision 0003 and Decision 0019 (identity; no accounts or keys of tortok's own), Decision 0007 (spam prevention), Decision 0011 (monetization), Decision 0013 (moderation), Decision 0017 (the AppView's database is a rebuildable index).
+**Related decision records:** Decision 0002 (AT Protocol federation), Decision 0005 (AppView), Decision 0003 and Decision 0019 (identity; no accounts or keys of TorTok's own), Decision 0007 (spam prevention), Decision 0011 (monetization), Decision 0013 (moderation), Decision 0017 (the AppView's database is a rebuildable index).
 **Related open problems:** `monetization.md` (the central reason this
 problem matters); `signed-out-feed.md` (whether views can come
 from people who haven't signed in).
 
-This page is about how tortok could count a video's views in a way
+This page is about how TorTok could count a video's views in a way
 creators and sponsors can trust. Nothing counts views today. It's open
 because much of a video travels between viewers' phones, where no server
-can count it, and because tortok doesn't want a record of what each
+can count it, and because TorTok doesn't want a record of what each
 person watches.
 
 ## The problem
@@ -150,7 +150,7 @@ anonymous tokens, the pattern behind Privacy Pass (IETF RFCs 9576–9578).
    funder can recount a post's views, verify every signature and reject
    double-spends.
 
-The transport can be `sendInteractions` (see below) with a tortok event
+The transport can be `sendInteractions` (see below) with a TorTok event
 such as `#interactionWatched` carrying the token instead of the caller's
 DID. Clients spend tokens in batches at random delays, so timing can't link
 a token to the IP address that fetched the video. Approach 2's
@@ -194,12 +194,12 @@ The log format, where it is published, and how auditors fetch a shard are
 still open.
 
 A hosted service that sells funders verified stats from these logs is a
-possible tortok income stream; see "Other mechanisms" in
+possible TorTok income stream; see "Other mechanisms" in
 [`monetization.md`](monetization.md).
 
 **Pros.** Meets the privacy, verifiability and decentralisation
 constraints together. Each funder sets its own trust policy instead of
-trusting tortok's number. Builds on standardised cryptography.
+trusting TorTok's number. Builds on standardised cryptography.
 
 **Cons.** Issuers are trusted not to mint tokens for accounts they
 invented (several issuers, or PDS-run issuance, spread that trust). A
@@ -232,7 +232,7 @@ That is ready-made plumbing for approach 1. Three points apply:
   Not yet verified.
 - `interactionSeen` means the item appeared on screen, not that it was
   watched. The event field's values are a known-values list, not a closed
-  set, so tortok can add its own, e.g. `app.tortok.feed.defs#interactionWatched`
+  set, so TorTok can add its own, e.g. `app.tortok.feed.defs#interactionWatched`
   with the watched duration.
 - The counts still live on one AppView, as operator-local data under
   Decision 0017, so other AppViews must trust them. The transport doesn't
@@ -264,7 +264,7 @@ numbers. Neither claim has been checked against TikTok's own pages.
   over a minute long, and count one view per account per video. Ads,
   promotion and fraud are excluded.
 
-The split fits tortok's approach 1: a cheap, generous public number, and a
+The split fits TorTok's approach 1: a cheap, generous public number, and a
 strict, per-account number for anything money depends on. Per-account
 dedup needs an account behind each view, which is one reason not to count
 signed-out views ([`signed-out-feed.md`](signed-out-feed.md)).
@@ -276,7 +276,7 @@ that meets the privacy, verifiability and decentralisation constraints
 together. It is not the first step:
 
 - **Now through Phase 4: approach 1.** Clients report through
-  `sendInteractions` with a tortok `#interactionWatched` event. Counts stay
+  `sendInteractions` with a TorTok `#interactionWatched` event. Counts stay
   private and serve ranking and creators' own dashboards. Shape the event
   so a token field can be added without a new format. None of this is
   built, and [`feed-ranking.md`](feed-ranking.md), written three days
@@ -321,7 +321,7 @@ These weights are a starting point, not a decision.
    views from the publisher's own DID.
 5. **Sybil fleet.** One operator runs 10k cheap accounts. Approaches
    1, 2, and 3 all break here without account-creation friction; that
-   friction is the account's PDS's to apply, not tortok's (Decision 0019,
+   friction is the account's PDS's to apply, not TorTok's (Decision 0019,
    item 3), which is why the defence above sits in issuance policy.
 
 ## Unresolved sub-questions

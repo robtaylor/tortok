@@ -2,7 +2,7 @@
 
 **Status:** Active — the current phase (Decision 0006 Phase 3).
 
-This is the plan for Phase 3, which moves tortok onto the AT Protocol (atproto), the open network that Bluesky runs on. People sign in with the account they already have, a video post becomes a record in its author's own repository, and tortok's backend becomes an AppView, an index of those records. The plan lists the work as units and says which are done; Unit 3, publishing from the app, is next.
+This is the plan for Phase 3, which moves TorTok onto the AT Protocol (atproto), the open network that Bluesky runs on. People sign in with the account they already have, a video post becomes a record in its author's own repository, and TorTok's backend becomes an AppView, an index of those records. The plan lists the work as units and says which are done; Unit 3, publishing from the app, is next.
 
 ## Status (2026-11-28)
 
@@ -437,7 +437,7 @@ Afterwards the only way content reaches the app is through atproto.
     on, every client change updates the Detox tests it
     affects, on both platforms, in the same pull request.
 13. ✅ **AppView URL setting.** An in-app AppView base-URL setting,
-    defaulting to tortok's, replaces the build-time `EXPO_PUBLIC_API_URL`
+    defaulting to TorTok's, replaces the build-time `EXPO_PUBLIC_API_URL`
     (decision 4 below).
 14. ✅ **AppView custom domain.** Serve the `tortok-api` Fly app as
     `appview.tortok.app`: a Fly certificate plus a DNS record in the
@@ -765,7 +765,7 @@ All preserved on the `unit-2.5-attempt-1` tag. Checked against `main` on
 - The `bridged_posts` table and the `source` discriminator column.
 - The `videos` ⊕ `bridged_posts` UNION in the feed query.
 - The HLS → MP4 remux, R2 mirroring and 16 KB bridged pieces (no
-  re-hosting under decision 2). Piece size for tortok's own content is
+  re-hosting under decision 2). Piece size for TorTok's own content is
   still open; see the transport open problem's constraints.
 
 #### Risks
@@ -785,7 +785,7 @@ All preserved on the `unit-2.5-attempt-1` tag. Checked against `main` on
 
 1. **Seeder: remove it.** 2.5C deletes `SeederService`, its
    `backend/content/` fixture and the `/seeder/stats` route, and sets the
-   API back to `auto_stop_machines = "stop"`. Whether tortok runs an
+   API back to `auto_stop_machines = "stop"`. Whether TorTok runs an
    always-on peer is now wholly a question for
    [`cross-deployment-transport.md`](../architecture/open-problems/cross-deployment-transport.md).
 2. **Bridge: keep Decision 0010.** Bridged posts play from Bluesky's HLS

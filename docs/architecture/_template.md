@@ -1,6 +1,6 @@
 # <Area name>
 
-One to three sentences in plain words: what this part of tortok is and what it's for. Explain a specialist term in a few words the first time it appears.
+One to three sentences in plain words: what this part of TorTok is and what it's for. Explain a specialist term in a few words the first time it appears.
 
 *This page gives the design: the parts, what each promises, and what the code can't tell you. For how a part works, read the source each section names. The reasons are in the [decisions](#decisions-behind-this) at the end, what isn't built yet is under [Implementation status](#implementation-status), and terms such as PDS and AppView are in the [glossary](../glossary.md).*
 

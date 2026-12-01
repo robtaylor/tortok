@@ -11,7 +11,7 @@ signed-out onboarding design.
 (sign-in with an existing PDS through OAuth).
 **Related open problems:** `view-counting.md`.
 
-This page is about whether someone can watch tortok's feed before they sign
+This page is about whether someone can watch TorTok's feed before they sign
 in. It's open because the answer shapes a new user's first screen, how
 production can be tested, and whose views can be counted.
 
@@ -30,7 +30,7 @@ on. It is a test build's switch and decides nothing here.
 
 Letting people watch before signing in, as TikTok does, has three pulls:
 
-- **New users.** Someone can see what tortok is before creating or linking an
+- **New users.** Someone can see what TorTok is before creating or linking an
   atproto account.
 - **Testing.** A smoke test of the real app against production could check the
   feed and playback without logging in. That avoids the dev account's limit of

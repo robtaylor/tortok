@@ -1,20 +1,20 @@
 # Monetization
 
-Monetization is how creators get paid. None of it is built: tortok serves no ads, takes no payments and holds nobody's money, and nothing in the code lets a creator say where they want to be paid. This page says what has been decided.
+Monetization is how creators get paid. None of it is built: TorTok serves no ads, takes no payments and holds nobody's money, and nothing in the code lets a creator say where they want to be paid. This page says what has been decided.
 
 *This page gives what is decided. The reasons are in the [decisions](#decisions-behind-this) at the end, and what is still undecided is in [`open-problems/monetization.md`](open-problems/monetization.md).*
 
 ## In short
 
 - **Nothing is built.** The code has no payment field, no payout record, no creator profile screen and no view counts.
-- **The direction is decided.** [Decision 0011](decisions/0011-monetization-architecture.md) puts payout behind an interface, and commits tortok to a first-party "support open content" pool whose payment rail, the service that moves the money, isn't chosen ([What the decision fixes](#what-the-decision-fixes)).
+- **The direction is decided.** [Decision 0011](decisions/0011-monetization-architecture.md) puts payout behind an interface, and commits TorTok to a first-party "support open content" pool whose payment rail, the service that moves the money, isn't chosen ([What the decision fixes](#what-the-decision-fixes)).
 
 ## What the decision fixes
 
-- tortok takes no cut and doesn't profit from holding creators' money (item 2).
+- TorTok takes no cut and doesn't profit from holding creators' money (item 2).
 - A creator's payout destinations are a record in their own repo, and which rail moves the money is a detail of each pool (item 1).
 - Each fan decides how their share of the pool is split, so the pool doesn't wait on trustworthy view counts (item 3).
-- The pool waits on two prerequisites: Apple's written position on App Store guideline 3.1.1, and whether tortok incorporates in the US (items 5 and 6).
+- The pool waits on two prerequisites: Apple's written position on App Store guideline 3.1.1, and whether TorTok incorporates in the US (items 5 and 6).
 
 ## Implementation status
 

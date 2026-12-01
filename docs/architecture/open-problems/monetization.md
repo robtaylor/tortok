@@ -15,9 +15,9 @@ creator payout destinations.
 **Decision 0011 (monetization architecture)**, Decision 0012 (sets the payout
 records' NSIDs), Decision 0013 (moderation, DMCA).
 
-This page is about how creators on tortok get paid, and what part tortok
-plays in it. The approach is decided: tortok serves no ads and takes no
-cut, creators earn mostly outside the app, and tortok will run one pool
+This page is about how creators on TorTok get paid, and what part TorTok
+plays in it. The approach is decided: TorTok serves no ads and takes no
+cut, creators earn mostly outside the app, and TorTok will run one pool
 that fans pay into and split among the creators they choose (Decision
 0011). Still open are the record in which a creator says where to be
 paid, and which payment system, called the rail below, the pool uses.
@@ -25,14 +25,14 @@ paid, and which payment system, called the rail below, the pool uses.
 ## The philosophy (decided)
 
 *This section was written before Decision 0011 and holds for everything
-except the first-party pool. Decision 0011 commits tortok to operating
+except the first-party pool. Decision 0011 commits TorTok to operating
 that pool (item 2), names Stripe with USDC on Base as the leading rail
 (item 4), which brings creator onboarding and KYC identity checks with
 it, and makes the US-incorporation question a prerequisite (item 6). So
 "does not custody creator money" and "does not store payout PII" below
 are true today, when nothing is built, and stop being true of the pool
 if that rail is chosen.
-What the decision keeps is that tortok takes no cut and doesn't profit
+What the decision keeps is that TorTok takes no cut and doesn't profit
 from holding creators' money.*
 
 **TorTok is an attention platform, not a monetization platform.**
@@ -81,7 +81,7 @@ no creator profile screen ([monetization](../monetization.md)):
 
 **Status:** Not yet designed.
 **Must resolve by:** Phase 4. It was first set for Phase 3 on the
-assumption that tortok would run its own PDS; v1 uses each creator's
+assumption that TorTok would run its own PDS; v1 uses each creator's
 existing PDS instead (`own-pds.md`), and the Phase 3 plan doesn't
 schedule it. The records live in the creator's own repo either way.
 
@@ -135,7 +135,7 @@ The user-facing value: "anyone should be able to run a creator pool"
 — a collective of fans contributes to a pool, and the pool operator
 distributes to creators based on some formula (views, likes,
 engagement, equal split). TorTok does not operate these pools. TorTok
-provides the substrate the pool operator reads from. (The one pool tortok
+provides the substrate the pool operator reads from. (The one pool TorTok
 does operate is sub-problem C.)
 
 What TorTok needs to expose for this to work:
@@ -210,7 +210,7 @@ engagement signals the pool formula reads from.
 
 ## Sub-problem C: First-party "support open content" pool
 
-**Status:** Direction set by Decision 0011: tortok operates this pool,
+**Status:** Direction set by Decision 0011: TorTok operates this pool,
 takes no cut, and each fan allocates their own share. The rail is open,
 gated on prerequisites P1 and P2.
 **Must resolve by:** Before any subscription / pool product is
@@ -242,7 +242,7 @@ Why it doesn't simply collapse into Sub-problem B's "anyone can run
 a pool" model: this one is *first-party*. TorTok would publish it,
 brand it, and onboard fans into it as the default monetization
 surface. That contradicted the principle in this file that "TorTok does not
-operate the pool." Decision 0011 item 2 resolved it: tortok operates this
+operate the pool." Decision 0011 item 2 resolved it: TorTok operates this
 one pool, and the principle stands for pools that others run
 (sub-problem B).
 
@@ -257,7 +257,7 @@ one pool, and the principle stands for pools that others run
 2. **Stripe + stablecoin (USDC on Base) payouts.** Fans pay by card
    into a tortok-operated Stripe account; Stripe's "Stablecoin
    Payouts for Connect" disburses USDC to each creator's Base wallet
-   on a programmable schedule. Tortok holds fiat briefly while a
+   on a programmable schedule. TorTok holds fiat briefly while a
    distribution batches, then everything exits to creator-controlled
    addresses.
 3. **Lightning / Bitcoin native.** Subscribers fund a pool wallet
@@ -266,12 +266,12 @@ one pool, and the principle stands for pools that others run
    Sub-problem A). TorTok holds no fiat, no bank rails, no KYC
    exposure. Smaller addressable audience (Lightning-literate
    creators and fans).
-4. **Patreon for tortok itself.** TorTok has a Patreon; subscriber
-   funds flow there; tortok pays creators. **Rules itself out** —
-   tortok would be custodying creator money, which the existing
+4. **Patreon for TorTok itself.** TorTok has a Patreon; subscriber
+   funds flow there; TorTok pays creators. **Rules itself out** —
+   TorTok would be custodying creator money, which the existing
    philosophy explicitly rejects.
 5. **Smart contract (Ethereum / Solana) pool.** Fan funds, on-chain
-   distribution by signed allocation. Fully non-custodial for tortok.
+   distribution by signed allocation. Fully non-custodial for TorTok.
    Punishingly narrow user base; introduces crypto-UX that
    contradicts "frictionless familiar signup" from Decision 0007.
 
@@ -296,7 +296,7 @@ rails have real blockers; neither is a drop-in answer.
   host has publicly taken a creator-economy pool-distribution project.
 - **Not designed for the "click to create your own pool" pattern.**
   The fiscal-host model fundamentally requires host approval per
-  project. A general primitive where any tortok user spins up a pool
+  project. A general primitive where any TorTok user spins up a pool
   in one click is incompatible with how fiscal hosts work.
 - **Transparency-by-default is a feature but also a constraint.**
   All transactions public; fan anonymity not supported without host
@@ -307,7 +307,7 @@ rails have real blockers; neither is a drop-in answer.
 - **"Stablecoin Payouts for Connect" is in private preview.** Self-
   serve application exists but production availability for a new
   platform is gated on Stripe approval. No public case studies of a
-  creator-subscription-to-USDC flow at scale; tortok would be an
+  creator-subscription-to-USDC flow at scale; TorTok would be an
   early production reference.
 - **Creator KYC is required (accepted as acceptable, 2026-04-17).**
   Payouts go to Stripe Connect Express accounts. Creators cannot
@@ -321,9 +321,9 @@ rails have real blockers; neither is a drop-in answer.
   compromise, (c) nothing prevents a later non-KYC rail (Lightning,
   direct wallet) from being added in parallel once the product is
   established.
-- **Platform (tortok) must be US-incorporated today.** Stablecoin
+- **Platform (TorTok) must be US-incorporated today.** Stablecoin
   payouts are US-only on the platform side at 2026-04 availability.
-  Incorporating tortok as a US entity is a decision that exists
+  Incorporating TorTok as a US entity is a decision that exists
   outside monetization and has its own implications (tax residency,
   legal exposure, US App Store entity requirements).
 - **Effective fee is ~7.4% to creator.** $10 card payment yields
@@ -333,9 +333,9 @@ rails have real blockers; neither is a drop-in answer.
   Lightning.
 - **Chargeback asymmetry.** USDC leaves Stripe irrevocably; a fan
   chargeback 60 days later cannot claw funds back from the creator's
-  wallet. Tortok eats the loss or pursues the creator off-platform.
+  wallet. TorTok eats the loss or pursues the creator off-platform.
   Operational policy required before launch.
-- **Tortok does temporarily custody fiat.** Stripe holds the pool
+- **TorTok does temporarily custody fiat.** Stripe holds the pool
   balance between collection and distribution. This is a softening
   of the "TorTok does not custody creator money" principle — not a
   violation if framed carefully ("custody is transient and
@@ -343,7 +343,7 @@ rails have real blockers; neither is a drop-in answer.
   accepted, not quietly dropped.
 - **Apple App Store Guideline 3.1.1 risk is real.** An in-app
   "support open content" subscription that ultimately unlocks or
-  supports content on tortok is plausibly interpreted as an in-app
+  supports content on TorTok is plausibly interpreted as an in-app
   purchase of digital content, requiring Apple IAP at 30%. No public
   precedent for this exact shape. Requires Apple written position
   before building; if Apple says IAP, the flow becomes web-only —
@@ -379,7 +379,7 @@ rail for crypto-native creators rather than a V1 primary candidate.
 record. In short: the payout layer sits behind an interface, with
 Sub-problem A's Lexicon as the contract; the first-party pool is a
 committed product; the V1 rail waits on two prerequisites, Apple's
-written position on Guideline 3.1.1 (P1) and whether tortok
+written position on Guideline 3.1.1 (P1) and whether TorTok
 incorporates in the US (P2); Stripe+USDC-on-Base is the leading rail,
 with Lightning as an optional parallel one; and "click to create your
 own pool" (Sub-problem B) is V2.
@@ -388,12 +388,12 @@ own pool" (Sub-problem B) is V2.
 
 - **Tipping (one-off).** Genuinely creator-aligned, complementary to
   the pool. Requires per-creator destination per Sub-problem A; with
-  a fiscal host or Lightning, tortok still does not custody. Worth
+  a fiscal host or Lightning, TorTok still does not custody. Worth
   shipping as a parallel mechanism to the pool, not a replacement.
 - **Premium creator features (tortok-side monetization).** Power-user
-  features creators pay tortok directly for (e.g., higher-resolution
+  features creators pay TorTok directly for (e.g., higher-resolution
   uploads, longer videos, hosted seeder dashboards). Doesn't tax
-  creators' fan revenue, gives tortok an income stream that doesn't
+  creators' fan revenue, gives TorTok an income stream that doesn't
   depend on extracting from creators or running ads. Defer to its
   own decision; not blocking the release plan.
 - **Verified engagement stats for funders (tortok-side monetization).**
@@ -403,12 +403,12 @@ own pool" (Sub-problem B) is V2.
   creator money (Decision 0011). Three conditions keep it from
   undermining the design:
   - The verifier stays open source and anyone can run the same service
-    against the public token logs; tortok sells the hosted convenience
+    against the public token logs; TorTok sells the hosted convenience
     (reports, vetted trust tiers, fraud analysis, an API with an SLA),
     not exclusive access to truth.
   - The token issuer is a separate service with its own published keys,
     and funders can choose to count only tokens from issuers other than
-    tortok's, which answers the conflict of interest in tortok counting
+    TorTok's, which answers the conflict of interest in TorTok counting
     and auditing itself.
   - It runs on `tortok.org` or `tortok.app`, never `tortok.net`, which
     is reserved for user content (see

@@ -3,7 +3,7 @@
 // `expo prebuild` because android/ is generated, not committed.
 //
 // The community @config-plugins/detox does the same, but supports Expo only
-// up to SDK 53. This covers what tortok needs:
+// up to SDK 53. This covers what TorTok needs:
 // - Detox's Android library, from the local Maven repo inside node_modules;
 // - the test instrumentation runner and the build type the tests run against;
 // - the DetoxTest JUnit entry point in androidTest/.

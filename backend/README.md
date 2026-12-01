@@ -1,6 +1,6 @@
-# tortok backend
+# TorTok backend
 
-The Node + TypeScript Express AppView behind the tortok client, deployed on
+The Node + TypeScript Express AppView behind the TorTok client, deployed on
 Fly.io as `tortok-api`. It indexes `app.tortok.video.post` records from the
 atproto network and serves them as a read-only feed with their blobs. It has
 no accounts and no write routes.

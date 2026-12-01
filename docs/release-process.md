@@ -1,8 +1,8 @@
 # Release process
 
-How a tortok release is made: when to cut one, how versions are numbered, and the steps a maintainer follows. The process is lightweight by design.
+How a TorTok release is made: when to cut one, how versions are numbered, and the steps a maintainer follows. The process is lightweight by design.
 
-tortok is an application, not a published package: an Expo (React Native) client for iOS / Android / web, a Node + TypeScript backend that is an atproto AppView, and a tracker on Fly.io. A "release" is a client build submitted to the app stores (and the web deploy) together with the backend/infra deploy that supports it, tagged with a `CHANGELOG` entry — not a crates.io / npm / PyPI publication. The operational launch plan and its gating criteria live in [`docs/plans/release-plan.md`](plans/release-plan.md).
+TorTok is an application, not a published package: an Expo (React Native) client for iOS / Android / web, a Node + TypeScript backend that is an atproto AppView, and a tracker on Fly.io. A "release" is a client build submitted to the app stores (and the web deploy) together with the backend/infra deploy that supports it, tagged with a `CHANGELOG` entry — not a crates.io / npm / PyPI publication. The operational launch plan and its gating criteria live in [`docs/plans/release-plan.md`](plans/release-plan.md).
 
 ## When to release
 

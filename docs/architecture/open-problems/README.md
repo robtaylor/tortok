@@ -1,6 +1,6 @@
 # Open problems
 
-An open problem is a design question tortok has deliberately not answered
+An open problem is a design question TorTok has deliberately not answered
 yet. Each one sets out the candidate answers and names the development phase
 that will force a choice. This page lists them, along with smaller decisions
 that are deferred and what is out of scope for the first version.
@@ -11,10 +11,10 @@ naming the phase that forces the decision. The phases are in the table in
 [decision record](../decisions/README.md) and its file is deleted: the
 decision is the permanent home, and the file was scaffolding.
 
-> **This kind of doc is a tortok extension.** The stock Claude Project
+> **This kind of doc is a TorTok extension.** The stock Claude Project
 > Discipline has five kinds (architecture reference, decision, spike, plan,
 > handoff) and no home for a decision that is deliberately not made yet and is
-> forced by a known future phase. tortok's phased development depends on
+> forced by a known future phase. TorTok's phased development depends on
 > exactly that, so it keeps one. **Upstream follow-up:** propose this "open
 > problem" kind, or a documented stock way to express a phase-gated forced
 > decision, to `claude-project-discipline`.
@@ -25,13 +25,13 @@ decision is the permanent home, and the file was scaffolding.
   trust, without tracking viewers.** Resolve by the Phase 4 AppView cutover,
   or earlier if feed ranking uses view counts. Under the external
   monetization model (see `monetization.md`) this becomes the single most
-  important signal tortok provides to creators.
+  important signal TorTok provides to creators.
 - **[Monetization](monetization.md): how creators get paid.** The philosophy
   is decided, and Decision 0011 sets the architecture's direction:
   interface-first, a first-party pool committed, and Stripe+USDC-on-Base the
   leading candidate for the V1 rail. Two prerequisites remain open before a
   V1 rail is committed: Apple's written position on App Store Guideline
-  3.1.1, and the tortok US-incorporation decision. Sub-problem A, the
+  3.1.1, and the TorTok US-incorporation decision. Sub-problem A, the
   payout-destination Lexicon, is unblocked and resolves by Phase 4,
   independently of the rail.
 - **[Transport across deployments](cross-deployment-transport.md): where
@@ -51,9 +51,9 @@ decision is the permanent home, and the file was scaffolding.
   personal, meaning behaviour and context modes, stays on the device, which
   ranks moderated candidates from the AppView with an explainable, shareable
   recipe in a small bounded language.
-- **[tortok's own PDS](own-pds.md): whether tortok should run one.** Parked.
+- **[TorTok's own PDS](own-pds.md): whether TorTok should run one.** Parked.
   v1 uses users' existing atproto identities, typically on `bsky.social`, and
-  no tortok PDS is in scope. The file documents what a stock PDS covers, what
+  no TorTok PDS is in scope. The file documents what a stock PDS covers, what
   running one would still cost, the risks taken on, and the triggers that
   would force a revisit and a new decision record.
 
@@ -123,7 +123,7 @@ not forgotten; each gets a real record when the phase that forces it arrives.
   [`client.md`](../client.md#implementation-status) for what recording must
   re-enable. Publishing a video the user already has is not out of scope: it
   is Phase 3 Unit 3.
-- **Direct platform monetization via ads or paid content.** tortok serves no
+- **Direct platform monetization via ads or paid content.** TorTok serves no
   ads, hosts no paid content, and takes no cut of creator earnings. Creators
   monetize externally, plus the first-party fan-allocated pool (Decision
   0011). Nothing publishes engagement signals yet

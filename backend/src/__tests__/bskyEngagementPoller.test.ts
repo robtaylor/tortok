@@ -178,7 +178,7 @@ test('opted-out authors are recorded and their posts dropped: !no-unauthenticate
     .toEqual([{ subject: profileUri(ALICE), src: ALICE, subject_cid: '' }]);
 });
 
-test("an excluded author's bridged posts all go, due or not; their tortok posts and other authors' stay", async () => {
+test("an excluded author's bridged posts all go, due or not; their TorTok posts and other authors' stay", async () => {
   const inAnHour = new Date(NOW.getTime() + HOUR);
   await bridged(ALICE, 'due');
   await bridged(ALICE, 'later', HOUR, inAnHour);

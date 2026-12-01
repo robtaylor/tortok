@@ -1,6 +1,6 @@
 # Moderation
 
-Moderation is what keeps a post out of the feed. tortok moderates at the AppView, its index of the network: it can decline to index a record or drop a row it holds, and it can't delete anything from the PDS, the server that holds an author's account. Today the only moderation in the code belongs to the Bluesky bridge, so this page is mostly about bridged posts, and about what nothing moderates yet.
+Moderation is what keeps a post out of the feed. TorTok moderates at the AppView, its index of the network: it can decline to index a record or drop a row it holds, and it can't delete anything from the PDS, the server that holds an author's account. Today the only moderation in the code belongs to the Bluesky bridge, so this page is mostly about bridged posts, and about what nothing moderates yet.
 
 *This page gives the design. How the bridge applies it is in [backend](backend.md#bluesky-bridge) and the source named here. The reasons are in the [decisions](#decisions-behind-this) at the end, what isn't built yet is under [Implementation status](#implementation-status), and terms such as PDS and AppView are in the [glossary](../glossary.md).*
 
@@ -26,7 +26,7 @@ One rule, `backend/src/services/bridgePolicy.ts`, is applied when a post arrives
 
 An excluded author loses every bridged post at once. Every post is checked again at least daily, so a label or opt-out added later takes the posts out within a day or two ([Decision 0024](decisions/0024-the-bridge-keeps-only-the-posts-it-still-re-reads.md)). The feed adds one guard: it serves a bridged post only while its check is under a day overdue, so a stopped poller empties the feed of bridged posts within two days ([Decision 0025](decisions/0025-the-feed-leaves-out-a-bridged-post-whose-check-is-overdue.md)).
 
-The labels come from two places: authors' self-labels, and what Bluesky's AppView returns, which is Bluesky's own moderation labeler. The backend stores every one it reads (`backend/src/atproto/labels.ts`). It subscribes to no labeler and tortok runs none. Labels stay in the backend: a feed item carries none.
+The labels come from two places: authors' self-labels, and what Bluesky's AppView returns, which is Bluesky's own moderation labeler. The backend stores every one it reads (`backend/src/atproto/labels.ts`). It subscribes to no labeler and TorTok runs none. Labels stay in the backend: a feed item carries none.
 
 ## Native posts
 
@@ -54,7 +54,7 @@ Item numbers are [Decision 0013](decisions/0013-moderation-strategy.md)'s. Its "
 |---|---|---|
 | Sign-up kept to the team | Nothing enforces it. The app can't publish, and that is the only limit: any other atproto client can write a valid record today, and production would index and serve it. | [Phase 3 plan](../plans/phase-3-atproto.md), Unit 3 |
 | Labeler subscriptions (items 1, 2, 4) | Neither the backend nor the app subscribes to a labeler, and labels aren't passed to the app. | Launch criteria, in the [release plan](../plans/release-plan.md)'s list from Decision 0013 |
-| A tortok labeler and its review queue (items 5, 10, 12) | tortok runs no labeler, no Ozone and no queue. | Decision 0013 puts Ozone in Phase 4 |
+| A TorTok labeler and its review queue (items 5, 10, 12) | TorTok runs no labeler, no Ozone and no queue. | Decision 0013 puts Ozone in Phase 4 |
 | Classifier at upload (item 10) | Nothing uploads a video, so nothing classifies one. | Launch criteria; follows Unit 3 |
 | User reports (item 10) | No report endpoint and no report button. | None yet |
 | Illegal-content floor for native posts (item 7) | Nothing can refuse or remove a native record. | None yet |

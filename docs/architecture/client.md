@@ -1,6 +1,6 @@
 # Client (Expo / React Native)
 
-The client is the tortok app: one codebase in `tortok/` that runs on iOS, Android and the web. It signs a person in with the atproto account they already have, shows a vertical feed of short videos, and plays them. It's written in TypeScript on React Native and Expo, the toolkit that builds one React Native app for all three platforms.
+The client is the TorTok app: one codebase in `tortok/` that runs on iOS, Android and the web. It signs a person in with the atproto account they already have, shows a vertical feed of short videos, and plays them. It's written in TypeScript on React Native and Expo, the toolkit that builds one React Native app for all three platforms.
 
 *This page gives the client's design: its parts, what each promises, and what the code can't tell you. For how a part works, read the source each section names. The reasons are in the [decisions](#decisions-behind-this) at the end, what isn't built yet is under [Implementation status](#implementation-status), and terms such as PDS and AppView are in the [glossary](../glossary.md).*
 
@@ -47,7 +47,7 @@ Login is atproto OAuth against the user's own PDS, using the PAR and DPoP extens
 
 `tortok/lib/api.ts` talks to the AppView, whose routes are described in [backend](backend.md#http-surface). It makes unauthenticated GETs, since the AppView's API is read-only. Each feed item says how to play it ([backend](backend.md#videos-and-feed)).
 
-Which AppView the app reads is the user's choice, held in `tortok/stores/appview.ts`. The feed's query key includes it, so a change loads the new AppView's feed. Until the user picks one, the build's default applies: `EXPO_PUBLIC_API_URL` if the build sets it, else in dev the Metro host's address on port 8080, else tortok's AppView, `https://appview.tortok.app`.
+Which AppView the app reads is the user's choice, held in `tortok/stores/appview.ts`. The feed's query key includes it, so a change loads the new AppView's feed. Until the user picks one, the build's default applies: `EXPO_PUBLIC_API_URL` if the build sets it, else in dev the Metro host's address on port 8080, else TorTok's AppView, `https://appview.tortok.app`.
 
 The user enters another on the Profile screen (`tortok/app/(tabs)/profile.tsx`), which also shows the signed-in handle and DID and the sign-out button. The address must serve a feed before it is saved, and release builds take only `https`, apart from the build's own default. The choice persists in MMKV, since it isn't secret.
 

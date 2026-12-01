@@ -32,7 +32,7 @@ const feed = (body: unknown, status = 200) =>
 const servesFeed = () => feed({ videos: [], nextCursor: null, hasMore: false });
 
 describe('the build default', () => {
-  it("is tortok's AppView in a release build", () => {
+  it("is TorTok's AppView in a release build", () => {
     const m = load();
     expect(m.DEFAULT_APPVIEW_URL).toBe(m.TORTOK_APPVIEW_URL);
     expect(m.useAppViewStore.getState().url).toBe(m.TORTOK_APPVIEW_URL);
@@ -92,8 +92,8 @@ describe('setUrl', () => {
   });
 
   it.each([
-    ['an error status', feed({ videos: [] }, 502), 'isn’t answering as a tortok AppView'],
-    ['a server with no feed', feed({ status: 'healthy' }), 'isn’t answering as a tortok AppView'],
+    ['an error status', feed({ videos: [] }, 502), 'isn’t answering as a TorTok AppView'],
+    ['a server with no feed', feed({ status: 'healthy' }), 'isn’t answering as a TorTok AppView'],
     ['an unreachable server', (async () => { throw new TypeError('Network request failed'); }) as typeof fetch, 'Couldn’t reach'],
   ])('refuses %s and keeps the current AppView', async (_, fetchImpl, message) => {
     const m = load();

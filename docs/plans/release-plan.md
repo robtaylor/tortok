@@ -1,8 +1,8 @@
-# tortok release plan
+# TorTok release plan
 
 **Status:** Active — launch plan, first dated 2026-04-17.
 
-This is the plan for launching tortok: the public story, the three
+This is the plan for launching TorTok: the public story, the three
 release stages (Beta, Ramp and 1.0) and what must be true before Beta
 opens, and the five tracks of work that run alongside, from creator
 outreach to monetization. It builds on the architecture decisions in
@@ -42,7 +42,7 @@ What the architecture lets us prove if asked:
 - Creator's follow graph is portable (AT Proto)
 - Creator's posts are signed records in their own repo, so no single
   company holds them. The video bytes are a different story: today they
-  depend on tortok's R2 origin (see
+  depend on TorTok's R2 origin (see
   [`cross-deployment-transport.md`](../architecture/open-problems/cross-deployment-transport.md))
 - Platform doesn't take a cut of creator earnings (monetization
   philosophy + Sub-problem C of `monetization.md`)
@@ -118,7 +118,7 @@ Substack/long-form essay, seed creators amplifying.
 sign-up beyond the team, and other docs point here for them. None is met:
 
 - A classifier (NSFWJS, tier 1) in the upload pipeline.
-- Bluesky's default labelers subscribed by every tortok client. Decision
+- Bluesky's default labelers subscribed by every TorTok client. Decision
   0023 revises this for bridged posts in v1: the bridge reads labels
   through Bluesky's AppView and subscribes to no labeler.
 - A DMCA agent registered with the US Copyright Office.
@@ -130,7 +130,7 @@ sign-up beyond the team, and other docs point here for them. None is met:
 - A named senior manager for the Online Safety Act.
 
 Decision 0013 says sign-up stays invite-only until all eight hold. The
-Beta above has no invite-only phase, and tortok has no sign-up of its own
+Beta above has no invite-only phase, and TorTok has no sign-up of its own
 to gate since Decision 0019: any atproto account signs in, and the AppView
 indexes any account's valid record. Which of the two stands, and what a
 gate would be, is not settled
@@ -166,16 +166,16 @@ publicly complaining about TikTok and Instagram suppression.
 Outreach script lives in **section "Outreach copy" below**.
 
 Decision 0010 changes the ask economics. We are *not* asking creators to
-move — we are showing them their content already plays in tortok.
+move — we are showing them their content already plays in TorTok.
 The hand-email is closer to "would you also post natively for the
 durability/portability upgrade?" — much smaller commitment.
 
 ### Track 2 — Guerilla marketing
 
-Highest-leverage move: **show, don't tell.** Every tortok video
-embedded in a Bluesky thread is an ad for tortok; every bridged
-Bluesky video that "looks better in the tortok player" is an ad for
-tortok. Make embeds and bridges flawless before any other marketing.
+Highest-leverage move: **show, don't tell.** Every TorTok video
+embedded in a Bluesky thread is an ad for TorTok; every bridged
+Bluesky video that "looks better in the TorTok player" is an ad for
+TorTok. Make embeds and bridges flawless before any other marketing.
 
 Beyond that:
 
@@ -206,12 +206,12 @@ Explicitly **not** doing:
 Two directions, and the plan depends on both.
 
 **Inbound (Decision 0010, Phase 3 Unit 2.5D):** Bluesky video posts render natively
-in the tortok feed. This is the cold-start solution — a new tortok
+in the TorTok feed. This is the cold-start solution — a new TorTok
 user sees real content from real creators on day one without us
 having onboarded a single tortok-native creator.
 
-**Outbound (not built, and in no unit of the Phase 3 plan):** tortok
-video posts embed natively in Bluesky timelines. Every shared tortok URL on Bluesky
+**Outbound (not built, and in no unit of the Phase 3 plan):** TorTok
+video posts embed natively in Bluesky timelines. Every shared TorTok URL on Bluesky
 becomes a recruitment surface. This is the reason the web client must
 be production-grade by the Beta launch: Bluesky embeds open in a web
 view first, app second.
@@ -221,7 +221,7 @@ different lens." Without both, the pitch is asymmetric and feels
 parasitic in one direction.
 
 **Native upgrade funnel (not built).** Bridged posts are to include a
-creator-facing "post natively to tortok" affordance. Until Phase 3 ships
+creator-facing "post natively to TorTok" affordance. Until Phase 3 ships
 full native posting, this is a "notify when available" capture. Once
 Phase 3 ships, it's the conversion event. Today a bridged post has only
 its "via Bluesky" badge.
@@ -275,7 +275,7 @@ What this track needs to deliver before Ramp graduates:
 
 **Not blocking Beta.** Beta can launch with the wedge story
 intact and "monetization coming soon" honest. Creators don't need
-to be paid by tortok in week 1 — they need the *promise* of being
+to be paid by TorTok in week 1 — they need the *promise* of being
 paid in a way the wedge respects.
 
 ---
@@ -333,11 +333,11 @@ Working draft. Refine before any send.
 > the recent [thread/post] about [shadow-banning / suppression /
 > deplatforming / specific complaint] caught me.
 >
-> I'm building tortok — short-form video on the AT Protocol stack,
+> I'm building TorTok — short-form video on the AT Protocol stack,
 > so your follow graph is yours, your content is durable beyond any
 > single company, and the platform doesn't take a cut of what you
 > earn. Your existing Bluesky video posts already render in
-> tortok's feed (with your permission and a link back to you), so
+> TorTok's feed (with your permission and a link back to you), so
 > there's no "move" — just an option to post natively when you want
 > the durability/portability upgrade.
 >

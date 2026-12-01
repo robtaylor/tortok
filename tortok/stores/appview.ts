@@ -11,7 +11,7 @@ import { MMKV } from 'react-native-mmkv';
 const URL_KEY = 'appviewUrl';
 const settings = new MMKV({ id: 'tortok-settings' });
 
-/** tortok's own AppView. */
+/** TorTok's own AppView. */
 export const TORTOK_APPVIEW_URL = 'https://appview.tortok.app';
 
 /** Builds for development and e2e, which talk to local backends over http. */
@@ -25,7 +25,7 @@ const LOCAL_BUILD = __DEV__ || process.env.EXPO_PUBLIC_E2E === '1';
  *      hostUri is that machine as the simulator, emulator or LAN device sees
  *      it; the backend listens on 8080. Never production, so dev builds
  *      can't touch it by accident.
- *   3. Otherwise tortok's AppView.
+ *   3. Otherwise TorTok's AppView.
  */
 function buildDefault(): string {
   const env = process.env.EXPO_PUBLIC_API_URL;
@@ -81,7 +81,7 @@ async function checkServesFeed(base: string, fetchImpl: typeof fetch): Promise<v
   }
   const body = res.ok ? await res.json().catch(() => null) : null;
   if (!Array.isArray((body as { videos?: unknown } | null)?.videos)) {
-    throw new AppViewUrlError(`${base} isn’t answering as a tortok AppView`);
+    throw new AppViewUrlError(`${base} isn’t answering as a TorTok AppView`);
   }
 }
 

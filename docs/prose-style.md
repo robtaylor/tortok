@@ -18,6 +18,7 @@ A pull request that opens "Renamed `fetchFeed` and added a retry" leaves the rea
 A reader should be able to stop after the first screen and still have the picture, then go deeper only where they need to.
 
 - An architecture page opens with its intro, then `## In short`: four to eight bullets, each a plain sentence or two, each linking to the section that has the detail. Its main diagram follows.
+- The project's name is TorTok. Lowercase `tortok` is for identifiers only: paths, domains, package and app names, Lexicon names.
 - An architecture page gives the design and leaves the mechanics to the code. A sentence stays if it would survive a refactor that keeps the design, or if it says something no file does.
 - A section leads with its main point, and so does a paragraph.
 - Keep a paragraph to one idea, two to five sentences. A bullet that has grown into a paragraph becomes a sub-section.

@@ -104,7 +104,7 @@ jobs:
             # mdBook takes the title from here over book.toml's. Nothing in the
             # build names the commit, so a push that changes no docs builds the
             # same site again and publishes nothing.
-            export MDBOOK_BOOK__TITLE="tortok (pull request $PR)"
+            export MDBOOK_BOOK__TITLE="TorTok (pull request $PR)"
           fi
           uv run docs/scripts/build-book.py --ref "$REF"
       - name: Publish the site or the preview, or remove the preview

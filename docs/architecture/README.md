@@ -1,27 +1,27 @@
-# How tortok works
+# How TorTok works
 
-tortok is a short-form video app with no platform in the middle. Accounts and posts live on the AT Protocol network, the one Bluesky runs on, and viewers' phones pass video to each other. This page shows the whole system on one screen, follows one video through it, and then points to the page that covers each part in depth.
+TorTok is a short-form video app with no platform in the middle. Accounts and posts live on the AT Protocol network, the one Bluesky runs on, and viewers' phones pass video to each other. This page shows the whole system on one screen, follows one video through it, and then points to the page that covers each part in depth.
 
 The terms that come from the AT Protocol and from BitTorrent, such as PDS, AppView and webseed, are in the [glossary](../glossary.md).
 
 ## The system
 
-![Everything that runs when someone watches tortok: the app, what tortok runs, and what others run](diagrams/system-context.svg)
+![Everything that runs when someone watches TorTok: the app, what TorTok runs, and what others run](diagrams/system-context.svg)
 
-*Who talks to whom at run time. An arrow points from the side that opens the connection. Blue is what tortok runs, grey what others run, green a viewer's device. Source: [`diagrams/system-context.d2`](diagrams/system-context.d2).*
+*Who talks to whom at run time. An arrow points from the side that opens the connection. Blue is what TorTok runs, grey what others run, green a viewer's device. Source: [`diagrams/system-context.d2`](diagrams/system-context.d2).*
 
-tortok is three things it builds and a network it joins.
+TorTok is three things it builds and a network it joins.
 
 - **The app** (`tortok/`) signs a user in against their own PDS, the server that holds their account. It reads a feed from an AppView and plays it. A native post plays as a torrent, with pieces from the content origin and from other viewers. A post bridged from Bluesky plays Bluesky's own HLS stream.
 - **The AppView** (`backend/`) is an index, not a store. It reads every repo's commits from Jetstream, keeps the video posts in Postgres, and serves them as a read-only feed. It holds no accounts and no video.
-- **The delivery pieces** are a content origin on R2 and a tracker. tortok runs no TURN relay.
-- **The atproto network** holds everything a user owns: their identity, their records and their blobs, on a PDS tortok doesn't run.
+- **The delivery pieces** are a content origin on R2 and a tracker. TorTok runs no TURN relay.
+- **The atproto network** holds everything a user owns: their identity, their records and their blobs, on a PDS TorTok doesn't run.
 
 A post's video bytes are in none of the atproto parts. A record names a torrent, and the bytes come from the content origin and from peers.
 
 ## One video, start to finish
 
-This is the path of a native post, a video posted to tortok itself. Each step links to the page with the detail, and [federation](federation.md) draws the whole path as one diagram.
+This is the path of a native post, a video posted to TorTok itself. Each step links to the page with the detail, and [federation](federation.md) draws the whole path as one diagram.
 
 1. **It's published.** The video file goes to the content origin, and a record describing it goes into the author's own repository on their PDS. The record carries a magnet link, which names the video's torrent. Today a script does this for the test clips, and the app can't publish yet ([federation](federation.md#publishing)).
 2. **The AppView hears of it.** The backend follows Jetstream, a stream of every new record on the network. It checks the record, stores a row for it in its index, and looks up the author ([backend](backend.md#atproto-ingest)).
@@ -29,7 +29,7 @@ This is the path of a native post, a video posted to tortok itself. Each step li
 4. **The video plays.** On a phone the app loads the torrent. Pieces come over HTTP from the content origin and, when other viewers have them, from those viewers. Every piece is checked against its hash, so a bad source can slow a video down and can't change it ([p2p-torrent](p2p-torrent.md#torrent-engine)).
 5. **The viewer passes it on.** While the app is open, a phone on Wi-Fi with enough battery keeps the videos it has just watched for a while and sends pieces of them to other viewers ([p2p-torrent](p2p-torrent.md#client-seeding-policy)).
 
-A video posted to Bluesky takes a shorter path. The bridge in the backend picks out Bluesky's square and portrait video posts and puts the ones with enough likes, reposts or followers in the feed. The app plays them from Bluesky's own video service, and tortok doesn't copy them ([backend](backend.md#bluesky-bridge)).
+A video posted to Bluesky takes a shorter path. The bridge in the backend picks out Bluesky's square and portrait video posts and puts the ones with enough likes, reposts or followers in the feed. The app plays them from Bluesky's own video service, and TorTok doesn't copy them ([backend](backend.md#bluesky-bridge)).
 
 ## Each part in depth
 
@@ -37,7 +37,7 @@ They're in a reading order: the network a post is published to, the app, the ind
 
 | Page | What it covers |
 |---|---|
-| [Federation (atproto)](federation.md) | Identity, the record a post is, how the parts speak atproto, and what tortok depends on others to run |
+| [Federation (atproto)](federation.md) | Identity, the record a post is, how the parts speak atproto, and what TorTok depends on others to run |
 | [Client (Expo / React Native)](client.md) | The app: screens, sign-in, the feed and player, web, tests |
 | [Backend / AppView](backend.md) | The one backend process: routes, database, ingest, the Bluesky bridge, its deployment |
 | [P2P & torrent engine](p2p-torrent.md) | The torrent engine in the app, the content origin, the tracker, seeding, device testing |
@@ -69,7 +69,7 @@ The picture a page embeds, `diagrams/<name>.svg`, is rendered from the source an
 bash docs/scripts/render-diagrams.sh
 ```
 
-Rendering needs `d2` (`brew install d2`). `diagrams/_style.d2` holds the shared look, which every diagram imports: blue is what tortok runs, grey what others run, green what is on a viewer's device, and a cylinder is stored data. A dashed outline marks something that exists and isn't used. What a dashed line means is said in each diagram's header.
+Rendering needs `d2` (`brew install d2`). `diagrams/_style.d2` holds the shared look, which every diagram imports: blue is what TorTok runs, grey what others run, green what is on a viewer's device, and a cylinder is stored data. A dashed outline marks something that exists and isn't used. What a dashed line means is said in each diagram's header.
 
 | Diagram | Shows | In |
 |---|---|---|

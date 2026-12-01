@@ -14,7 +14,7 @@
 //   (Decision 0023), and only while it keeps re-reading them: a row whose
 //   check is more than a day overdue is left out until it is read again
 //   (Decision 0025). Their author is the `profiles` row if ingest has one for
-//   the DID (a tortok author who also posts on Bluesky), else the bridge's
+//   the DID (a TorTok author who also posts on Bluesky), else the bridge's
 //   `bridge_authors` row, with Bluesky's CDN avatar.
 //
 // `id` is always the record's AT-URI; its collection tells the two apart.

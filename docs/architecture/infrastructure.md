@@ -1,6 +1,6 @@
 # Infrastructure and operations
 
-This page says what tortok runs and where: production, the stacks a developer starts for development and tests, the checks a pull request runs, and where settings and secrets are kept. It also says how each piece is deployed and watched, so someone with the credentials can find and operate any of it. What each piece does is on its own page, linked from the table of pieces.
+This page says what TorTok runs and where: production, the stacks a developer starts for development and tests, the checks a pull request runs, and where settings and secrets are kept. It also says how each piece is deployed and watched, so someone with the credentials can find and operate any of it. What each piece does is on its own page, linked from the table of pieces.
 
 *This page gives the map, and the facts about production that are in no file. For how a script or workflow works, read the file each section names. The reasons are in the [decisions](#decisions-behind-this) at the end, what isn't built yet is under [Implementation status](#implementation-status), and terms such as PDS and AppView are in the [glossary](../glossary.md).*
 
@@ -132,8 +132,8 @@ Only the AppView is watched. Nothing checks the tracker beyond Fly's own `/stats
 
 ## Decisions behind this
 
-- [Decision 0008 — Seeder, storage, and CDN infrastructure](decisions/0008-seeder-storage-cdn.md) — R2 as the origin and tortok's own tracker on Fly.
+- [Decision 0008 — Seeder, storage, and CDN infrastructure](decisions/0008-seeder-storage-cdn.md) — R2 as the origin and TorTok's own tracker on Fly.
 - [Decision 0016 — Testing strategy](decisions/0016-testing-strategy-where-each-kind-of-test-lives.md) — two environments, one read-only smoke check, direct production deploys until public release.
 - [Decision 0021 — End-to-end tests run on GitHub-hosted runners](decisions/0021-e2e-on-hosted-runners.md) — the throwaway stack each end-to-end job starts.
-- [Decision 0027 — tortok runs no TURN relay](decisions/0027-tortok-runs-no-turn-relay.md) — why tortok runs no TURN relay, and no coturn.
+- [Decision 0027 — TorTok runs no TURN relay](decisions/0027-tortok-runs-no-turn-relay.md) — why TorTok runs no TURN relay, and no coturn.
 - [Decision 0005 — Backend stays Node + TypeScript; evolves into an AppView](decisions/0005-backend-node-appview.md) — the one backend process this infrastructure serves.

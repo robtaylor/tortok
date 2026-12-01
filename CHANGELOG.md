@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to tortok are recorded here. The format follows
+All notable changes to TorTok are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project uses
 [Semantic Versioning](https://semver.org/). See `docs/release-process.md`
 for how a release is cut.
@@ -20,7 +20,7 @@ deciding whether to upgrade.
 ### Added
 
 - The docs are published as a browsable site at <https://robtaylor.github.io/tortok/>, built from `main` with the diagrams rendered. Every pull request that changes the docs gets a preview of its own, linked from a comment on the pull request and removed when it closes. `uv run docs/scripts/build-book.py` builds the same site locally with mdBook and d2, and fails on a link that leads nowhere.
-- The docs read from an overview down to the detail. The docs site's sidebar is a reading order for someone new: what tortok is, how it works, each part in depth, the decisions, what comes next and how to work on it. "How tortok works" follows one video through the system, a glossary explains the AT Protocol and BitTorrent terms, and every architecture page opens with a plain summary, "In short", before its detail.
+- The docs read from an overview down to the detail. The docs site's sidebar is a reading order for someone new: what TorTok is, how it works, each part in depth, the decisions, what comes next and how to work on it. "How TorTok works" follows one video through the system, a glossary explains the AT Protocol and BitTorrent terms, and every architecture page opens with a plain summary, "In short", before its detail.
 - The app logs one `[playback]` record for each video watched: how long it took to start, each stall and its length, and the longest the app was held up. `npm run playback:report -- <device log>` turns a phone's log into start times and stall figures for bridged and native posts. Nothing is sent anywhere.
 - `npm run perf:apk` builds the Android app for measuring playback on a real phone: it opens the feed without sign-in and mixes production's five test clips into the newest posts, so both kinds of playback are measured. Workflow `perf-apk` builds the same APK on demand. User builds are unchanged.
 - The backend runs the Bluesky bridge's firehose and engagement poller when `BRIDGE_ENABLED=true`. It is off by default, and setting it back to `false` switches the bridge off without a code change. Production runs it, so the feed starts to include bridged Bluesky posts (Phase 3 Unit 2.5D).
@@ -29,7 +29,7 @@ deciding whether to upgrade.
 - The backend has the Bluesky bridge's engagement poller: it re-checks bridged posts against Bluesky, drops ones that are deleted, labelled NSFW or by authors who opted out (`!no-unauthenticated` or `#nobridge`), and lets a post into the feed once it has 50 likes, 10 reposts or an author with 5,000 followers. Thresholds are configurable (Phase 3 Unit 2.5D, Decision 0023).
 - The backend has the Bluesky bridge's firehose: it picks portrait and square video posts off Bluesky's Jetstream, stores their self-labels, and skips NSFW posts and opted-out authors (Phase 3 Unit 2.5D, Decision 0023).
 - A `labels` table stores every atproto label the AppView sees, ready for the Bluesky bridge (Phase 3 Unit 2.5D, Decision 0023). The labels that keep a bridged post out are configurable with `BRIDGE_NSFW_LABELS`.
-- Profile has an AppView setting: the app reads its feed from `https://appview.tortok.app` by default, and you can point it at another tortok AppView. A new address is checked before it's saved (Phase 3 Unit 2.5C, Decision 0017).
+- Profile has an AppView setting: the app reads its feed from `https://appview.tortok.app` by default, and you can point it at another TorTok AppView. A new address is checked before it's saved (Phase 3 Unit 2.5C, Decision 0017).
 - CI runs the app's typecheck and unit tests (`npm test` in `tortok/`).
 - The feed shows `app.tortok.video.post` records indexed from the network, not the legacy video table. Authors show as their verified handle, else their display name. Posters and `.torrent` files come from a new blob route, `GET /blob/:did/:cid`, which checks every blob against its CID and serves it as immutable, so Cloudflare can cache it for good (Phase 3 Unit 2.5B).
 - Feed items list extra trackers (and, once mirrors exist, webseeds) that the app adds to each torrent, so new sources need no app release (Decision 0022).
@@ -40,7 +40,7 @@ deciding whether to upgrade.
 - Backend deploys are blue-green: traffic moves to a new machine only once it's serving, which needs Postgres.
 - End-to-end tests run in CI on every pull request that changes code, on the iOS simulator and the Android emulator: sign-in, the feed, playback, pause, swiping, tabs, profile and sign-out (Detox, against a throwaway local stack with its own atproto PDS; Decision 0021).
 - CI on GitHub Actions: the backend typecheck and Jest suite (with a Postgres 17 service) and the doc linter run on every pull request and push to `main`.
-- tortok is licensed under Apache-2.0 (`LICENSE`), and the repository is public.
+- TorTok is licensed under Apache-2.0 (`LICENSE`), and the repository is public.
 - `scripts/seed-prod-test-content.mjs` publishes the Big Buck Bunny test clips to an environment (R2 upload + feed rows), each playable from its R2 webseed with no seeder.
 - `scripts/webseed-only-test.mjs` checks that a torrent downloads completely from its webseed with all peer discovery off.
 
@@ -56,7 +56,7 @@ deciding whether to upgrade.
 - Native build logs are mostly quiet: dependencies' compiler warnings are suppressed at `expo prebuild` (iOS from about 3,700 to about 580, Android from about 730 to about 5). `TORTOK_NATIVE_WARNINGS=1` brings them back.
 - The backend and tracker run on Node 22 (was Node 18, out of support since April 2025), in their Docker images and in CI.
 - Production backend (`tortok-api` on Fly.io) keeps one machine running at all times, so the in-process origin seeder no longer stops when traffic idles.
-- Backend seeder announces only to tortok's own trackers (`TRACKER_URLS`; local tracker in dev, `tortok-tracker.fly.dev` in production), not public `wss://` trackers.
+- Backend seeder announces only to TorTok's own trackers (`TRACKER_URLS`; local tracker in dev, `tortok-tracker.fly.dev` in production), not public `wss://` trackers.
 - Content is served from `content.tortok.net`, the R2 bucket's custom domain behind Cloudflare's cache, instead of the rate-limited `r2.dev` URL. Production webseeds, torrent files and posters use it.
 - Production's native content is the five Big Buck Bunny test clips; the stale April test video is gone. Detox feed/navigation tests updated to match.
 - The public R2 bucket now sends CORS headers for `GET`/`HEAD` with `Range`, so the web client can use the webseed.
@@ -67,7 +67,7 @@ deciding whether to upgrade.
 
 ### Removed
 
-- tortok's TURN relay (Decision 0027). Nothing could reach the server, which had no IP address, and the app never asked for its credentials. The Fly app `tortok-turn`, the `coturn/` image, the AppView's `GET /turn/credentials` route, the smoke check's test of it and `scripts/init-dev-secrets.sh` are gone, and so is the `TURN_SECRET` secret on the AppView. `scripts/dev-up.sh` no longer makes a `backend/.env`; the backend runs without one. A viewer who can't reach a peer plays from the webseed, as before.
+- TorTok's TURN relay (Decision 0027). Nothing could reach the server, which had no IP address, and the app never asked for its credentials. The Fly app `tortok-turn`, the `coturn/` image, the AppView's `GET /turn/credentials` route, the smoke check's test of it and `scripts/init-dev-secrets.sh` are gone, and so is the `TURN_SECRET` secret on the AppView. `scripts/dev-up.sh` no longer makes a `backend/.env`; the backend runs without one. A viewer who can't reach a peer plays from the webseed, as before.
 - The legacy native backend: email/password sign-up and login (`/auth/*`), JWT auth and `JWT_SECRET`, the create, like, view and URL-rewrite routes, `/.well-known/tortok`, and the `users`, `videos`, `hashtags`, `video_hashtags`, `follows`, `likes` and `views` tables, which are dropped on boot. Content reaches the AppView only through atproto (Phase 3 Unit 2.5C).
 - The backend's in-process WebTorrent seeder, `/seeder/stats`, `/content/*` and the HLS fixture behind them. R2 webseeds deliver the content; the API machine stays always-on for ingest.
 - `scripts/seed-prod-test-content.mjs` and `test-content/seed-db.mjs`, which wrote the legacy `videos` table, `scripts/webseed-only-test.mjs`, whose check `npm run smoke` now makes on every feed item, and `scripts/r2-smoke-test.mjs`, a credentials check written for the Phase 0b seeder. `scripts/upload-test-clips.mjs` (`npm run upload:test-clips`) keeps the R2 upload.

@@ -4,7 +4,7 @@
 # gitignored. See "The docs as a site" in docs/architecture/infrastructure.md.
 
 [book]
-title = "tortok"
+title = "TorTok"
 src = ".book/src"
 
 [build]

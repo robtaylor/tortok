@@ -1,10 +1,10 @@
 # Decisions
 
-A decision record captures one choice worth understanding later: the situation, the options considered, and the reasons for the one taken. It's the *why* behind a piece of tortok. What the code does now is in the [architecture pages](../README.md), one per area. Each decision links forward to the page it shaped, and each page links back to the decisions behind it.
+A decision record captures one choice worth understanding later: the situation, the options considered, and the reasons for the one taken. It's the *why* behind a piece of TorTok. What the code does now is in the [architecture pages](../README.md), one per area. Each decision links forward to the page it shaped, and each page links back to the decisions behind it.
 
 ## Where to start
 
-Five records explain most of tortok's shape:
+Five records explain most of TorTok's shape:
 
 - [0002](0002-atproto-federation.md): why accounts and posts live on the AT Protocol.
 - [0001](0001-webtorrent-end-to-end.md): why video moves as WebTorrent torrents.
@@ -37,7 +37,7 @@ A record describes a choice at the moment it was made, in the past tense. It isn
 | [0007](0007-signup-and-spam-prevention.md) | Signup UX and spam prevention | Accepted (partial) |
 | [0008](0008-seeder-storage-cdn.md) | Seeder, storage, and CDN infrastructure | Accepted (partial) |
 | [0009](0009-client-seeding-policy.md) | Phase 2 client seeding scope and policy | Accepted (partial) |
-| [0010](0010-bluesky-video-bridge.md) | Bridge Bluesky video posts into the tortok feed (inbound federation) | Accepted (partial) |
+| [0010](0010-bluesky-video-bridge.md) | Bridge Bluesky video posts into the TorTok feed (inbound federation) | Accepted (partial) |
 | [0011](0011-monetization-architecture.md) | Monetization architecture — interface-first payout, first-party pool committed, V1 rail gated on Apple + US-incorporation prerequisites | Accepted (partial) |
 | [0012](0012-lexicon-namespace.md) | Lexicon namespace governance | Accepted |
 | [0013](0013-moderation-strategy.md) | Moderation strategy — atproto labelers, illegal-content floor, UK age-verification gate | Accepted (partial) |
@@ -54,7 +54,7 @@ A record describes a choice at the moment it was made, in the past tense. It isn
 | [0024](0024-the-bridge-keeps-only-the-posts-it-still-re-reads.md) | The bridge keeps only the posts it still re-reads | Accepted |
 | [0025](0025-the-feed-leaves-out-a-bridged-post-whose-check-is-overdue.md) | The feed leaves out a bridged post whose check is overdue | Accepted |
 | [0026](0026-the-sign-in-screen-offers-to-create-a-bluesky-account.md) | The sign-in screen offers to create a Bluesky account | Proposed |
-| [0027](0027-tortok-runs-no-turn-relay.md) | tortok runs no TURN relay | Accepted (partial) |
+| [0027](0027-tortok-runs-no-turn-relay.md) | TorTok runs no TURN relay | Accepted (partial) |
 
 `uv run docs/scripts/doctool.py lint` checks this table against the decision files.
 

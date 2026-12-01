@@ -1,6 +1,6 @@
 # Auth & signup
 
-tortok has no accounts of its own. A person signs in with the atproto account they already have, usually a Bluesky one, on the server that holds it, and the app never sees their password. This page covers that sign-in, what the app keeps from it, and what tortok doesn't check.
+TorTok has no accounts of its own. A person signs in with the atproto account they already have, usually a Bluesky one, on the server that holds it, and the app never sees their password. This page covers that sign-in, what the app keeps from it, and what TorTok doesn't check.
 
 *This page gives the design. How sign-in is built is in [client](client.md#authentication) and the source it names. The reasons are in the [decisions](#decisions-behind-this) at the end, what isn't built yet is under [Implementation status](#implementation-status), and terms such as PDS and AppView are in the [glossary](../glossary.md).*
 
@@ -18,9 +18,9 @@ The login screen asks for a Bluesky handle. The app resolves it through `https:/
 
 ![Signing in on a phone: the app, the handle resolver, the system browser, the user's PDS and tortok.app](diagrams/oauth-sign-in.svg)
 
-*Signing in on iOS or Android. The protocol steps are the OAuth package's; tortok's code is the first step and the last three. Source: [`diagrams/oauth-sign-in.d2`](diagrams/oauth-sign-in.d2).*
+*Signing in on iOS or Android. The protocol steps are the OAuth package's; TorTok's code is the first step and the last three. Source: [`diagrams/oauth-sign-in.d2`](diagrams/oauth-sign-in.d2).*
 
-tortok is a public OAuth client, meaning one that holds no secret. Its `client_id` is the address of a metadata document it serves, `https://tortok.app/.well-known/oauth-client-metadata.json`. The app bundles a copy.
+TorTok is a public OAuth client, meaning one that holds no secret. Its `client_id` is the address of a metadata document it serves, `https://tortok.app/.well-known/oauth-client-metadata.json`. The app bundles a copy.
 
 What the app keeps from a sign-in is the DID and the handle as the user typed it.
 
@@ -36,7 +36,7 @@ What the app keeps from a sign-in is the DID and the handle as the user typed it
 
 There is none. An account is created, and recovered, on the user's PDS. Any atproto account on any PDS can sign in: nothing in the app or the backend holds an allowlist, an invite check or an age check.
 
-tortok has no spam prevention of its own either. Signup spam is the PDS's to stop ([Decision 0007](decisions/0007-signup-and-spam-prevention.md), as revised by Decision 0019). The AppView indexes every valid record from any account, and has no rate limits.
+TorTok has no spam prevention of its own either. Signup spam is the PDS's to stop ([Decision 0007](decisions/0007-signup-and-spam-prevention.md), as revised by Decision 0019). The AppView indexes every valid record from any account, and has no rate limits.
 
 ## Sessions
 
@@ -75,7 +75,7 @@ The end-to-end tests can't drive the system browser that OAuth opens. So an end-
 | Rate limits | Decisions 0007 and 0019 (item 3) keep per-user rate limits at the AppView. None exist, at its ingest or at its endpoints. | None yet |
 | Age verification | Decision 0013's UK age gate isn't built. | [moderation](moderation.md) |
 | A way in without an account | The login screen has no sign-up action. A "Create a Bluesky account" button, which opens Bluesky's sign-up inside the OAuth flow, is proposed and not built. | [Decision 0026](decisions/0026-the-sign-in-screen-offers-to-create-a-bluesky-account.md) (Proposed) and its [spike](decisions/spikes/creating-a-bluesky-account-inside-the-sign-in-flow.md) |
-| tortok's own signup | tortok runs no PDS, so it can't create accounts. | [`open-problems/own-pds.md`](open-problems/own-pds.md) |
+| TorTok's own signup | TorTok runs no PDS, so it can't create accounts. | [`open-problems/own-pds.md`](open-problems/own-pds.md) |
 
 ## Decisions behind this
 

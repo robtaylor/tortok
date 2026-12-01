@@ -66,7 +66,7 @@ export async function deleteBridged(db: QueryFn, uri: string): Promise<boolean> 
 
 /**
  * Delete every bridged row by these authors, and return how many there were.
- * Only bridged rows: an author's own tortok posts aren't the bridge's to drop.
+ * Only bridged rows: an author's own TorTok posts aren't the bridge's to drop.
  */
 export async function deleteBridgedBy(db: QueryFn, dids: string[]): Promise<number> {
   if (dids.length === 0) return 0;

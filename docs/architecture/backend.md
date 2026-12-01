@@ -1,6 +1,6 @@
 # Backend / AppView
 
-The backend (`backend/`) is the server behind tortok's feed. It's an AppView: in AT Protocol (atproto) terms, a service that reads the records people publish and keeps its own index of them. It indexes the `app.tortok.video.post` records that authors publish on their PDS, the server that holds an account and its data, and serves them to the app as a read-only feed.
+The backend (`backend/`) is the server behind TorTok's feed. It's an AppView: in AT Protocol (atproto) terms, a service that reads the records people publish and keeps its own index of them. It indexes the `app.tortok.video.post` records that authors publish on their PDS, the server that holds an account and its data, and serves them to the app as a read-only feed.
 
 *This page gives the backend's design: its parts, what each promises, and what the code can't tell you. For how a part works, read the source each section names. The reasons are in the [decisions](#decisions-behind-this) at the end, what isn't built yet is under [Implementation status](#implementation-status), and terms such as PDS and AppView are in the [glossary](../glossary.md).*
 
@@ -121,7 +121,7 @@ The thresholds and the ages are settings, which `backend/.env.example` lists wit
 
 ## Deployment and configuration
 
-Production is the Fly app `tortok-api` (`backend/fly.toml`, `backend/Dockerfile`), reached publicly as `appview.tortok.app`. [Infrastructure](infrastructure.md) maps everything tortok runs. These facts are in no file:
+Production is the Fly app `tortok-api` (`backend/fly.toml`, `backend/Dockerfile`), reached publicly as `appview.tortok.app`. [Infrastructure](infrastructure.md) maps everything TorTok runs. These facts are in no file:
 
 - **One machine, always on.** The count is set with `fly scale count`, not in `fly.toml`. A stopped machine would miss Jetstream events, and a gap longer than Jetstream holds is lost for accounts that aren't known.
 - **Deploys are by hand**, with `npm run deploy:backend` from a clean `main`. Nothing deploys on merge, so a merged change to the feed's shape fails the smoke check until it is deployed.

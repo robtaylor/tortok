@@ -1,6 +1,6 @@
 # P2P & torrent engine
 
-This page covers how a tortok video's bytes get from where they're stored to the player. A native post is delivered as a torrent: the video is cut into pieces, each with a hash to check it against, so the app can take pieces from other viewers and from a plain HTTP copy at the same time. Viewers pass on what they've just watched, which is the peer-to-peer (P2P) part, and the HTTP copy keeps a video playing when no other viewer has it.
+This page covers how a TorTok video's bytes get from where they're stored to the player. A native post is delivered as a torrent: the video is cut into pieces, each with a hash to check it against, so the app can take pieces from other viewers and from a plain HTTP copy at the same time. Viewers pass on what they've just watched, which is the peer-to-peer (P2P) part, and the HTTP copy keeps a video playing when no other viewer has it.
 
 *This page gives the design of video delivery: its parts, what each promises, and what the code can't tell you. For how a part works, read the source each section names. The reasons are in the [decisions](#decisions-behind-this) at the end, what isn't built yet is under [Implementation status](#implementation-status), and terms such as webseed and tracker are in the [glossary](../glossary.md).*
 
@@ -9,7 +9,7 @@ This page covers how a tortok video's bytes get from where they're stored to the
 - **Only native posts use the torrent engine.** A post bridged from Bluesky plays over plain HTTP ([client](client.md#feed-and-player)).
 - **On a phone the video is downloaded by WebTorrent**, a BitTorrent library, and served to the player by a small HTTP server on the phone ([Torrent engine](#torrent-engine)).
 - **Every torrent names a webseed**, an HTTP copy of the file, which is enough on its own ([Content origin and webseed](#content-origin-and-webseed)).
-- **tortok runs one tracker**, which introduces viewers of a video to each other, and no seeder or relay ([Trackers and TURN](#trackers-and-turn)).
+- **TorTok runs one tracker**, which introduces viewers of a video to each other, and no seeder or relay ([Trackers and TURN](#trackers-and-turn)).
 - **A phone passes on only what it has just watched**, in the foreground, on Wi-Fi and with enough battery ([Client seeding policy](#client-seeding-policy)).
 - **On web the browser plays the webseed over plain HTTP** ([On web](#on-web)).
 - **A phone has no fallback when the engine fails**: the post stays on its poster ([Implementation status](#implementation-status)).
@@ -21,7 +21,7 @@ This page covers how a tortok video's bytes get from where they're stored to the
 
 ## Torrent engine
 
-tortok uses **WebTorrent end to end** (Decision 0001): a BitTorrent library in JavaScript whose peers connect over WebRTC, the peer-to-peer connection built into browsers. The app's code is in `tortok/lib/webtorrent/`, and `client.ts` is the torrent manager. What it promises:
+TorTok uses **WebTorrent end to end** (Decision 0001): a BitTorrent library in JavaScript whose peers connect over WebRTC, the peer-to-peer connection built into browsers. The app's code is in `tortok/lib/webtorrent/`, and `client.ts` is the torrent manager. What it promises:
 
 - **A torrent is added from its `.torrent` file**, its full description, fetched from the AppView's blob route (Decision 0020). When that doesn't load, the manager uses the magnet link, a short link that names the torrent. Pieces then come from the webseed and from other viewers at the same time.
 - **The AppView's extra webseeds and trackers are added to the torrent's own** (Decision 0022).
@@ -47,7 +47,7 @@ On web the engine isn't in the playback path: `useP2PUrl.ts` returns the magnet'
 
 ## Content origin and webseed
 
-The content origin is the HTTP copy of every video. Each torrent carries its address as a **webseed**, so the client pulls pieces over HTTP when no peers are available. That is sufficient on its own: with no seeder and no tracker, a client downloads complete, verified content ([webseed-only spike](decisions/spikes/webseed-only-origin.md)). tortok runs no origin seeder, meaning no always-on peer of its own.
+The content origin is the HTTP copy of every video. Each torrent carries its address as a **webseed**, so the client pulls pieces over HTTP when no peers are available. That is sufficient on its own: with no seeder and no tracker, a client downloads complete, verified content ([webseed-only spike](decisions/spikes/webseed-only-origin.md)). TorTok runs no origin seeder, meaning no always-on peer of its own.
 
 In production the origin is Cloudflare **R2**, an object store, served through the bucket's custom domain `content.tortok.net` behind Cloudflare's cache (Decision 0008).
 
@@ -63,16 +63,16 @@ Two rules decide whether a webseed works for a torrent:
 
 ## Trackers and TURN
 
-A tracker is a server that the viewers of a torrent report to, so that it can introduce them to each other. tortok runs its own (`tracker/server.js`, the layer Decision 0008 calls L3), and tortok's torrents announce to no public tracker. The [Phase 2 spike](decisions/spikes/phase-2-p2p-offload.md) records why.
+A tracker is a server that the viewers of a torrent report to, so that it can introduce them to each other. TorTok runs its own (`tracker/server.js`, the layer Decision 0008 calls L3), and TorTok's torrents announce to no public tracker. The [Phase 2 spike](decisions/spikes/phase-2-p2p-offload.md) records why.
 
 - **It is the Fly app `tortok-tracker`**, reached as `wss://tortok-tracker.fly.dev` and deployed by hand ([infrastructure](infrastructure.md)). It accepts announces for any torrent.
 - **No test exercises `tracker/server.js`.** The local stacks run a different file, `test-content/tracker.mjs`.
-- **The rule against public trackers is about tortok's own torrents.** The client announces to every tracker a record names, and fetches from any webseed it names.
+- **The rule against public trackers is about TorTok's own torrents.** The client announces to every tracker a record names, and fetches from any webseed it names.
 
 ### Getting through NAT
 
-- **NAT traversal uses other people's STUN servers.** A STUN server tells a device behind a NAT, a router that shares one public address among many devices, how it looks from outside. The app makes its WebTorrent client with no options, so WebRTC gets the peer library's defaults: Google's and Twilio's public STUN, and no TURN (`@thaunknown/simple-peer`). tortok has no account or agreement with either. The app is to name its own ([Decision 0027](decisions/0027-tortok-runs-no-turn-relay.md), item 3), and doesn't yet.
-- **tortok runs no TURN relay**, the server that carries the traffic of two devices that can't connect directly ([Decision 0027](decisions/0027-tortok-runs-no-turn-relay.md)). Two such phones exchange no pieces, and each plays from the webseed.
+- **NAT traversal uses other people's STUN servers.** A STUN server tells a device behind a NAT, a router that shares one public address among many devices, how it looks from outside. The app makes its WebTorrent client with no options, so WebRTC gets the peer library's defaults: Google's and Twilio's public STUN, and no TURN (`@thaunknown/simple-peer`). TorTok has no account or agreement with either. The app is to name its own ([Decision 0027](decisions/0027-tortok-runs-no-turn-relay.md), item 3), and doesn't yet.
+- **TorTok runs no TURN relay**, the server that carries the traffic of two devices that can't connect directly ([Decision 0027](decisions/0027-tortok-runs-no-turn-relay.md)). Two such phones exchange no pieces, and each plays from the webseed.
 
 ## Client seeding policy
 
@@ -94,7 +94,7 @@ Decision 0014 sets three tiers of testing on devices, and Decisions 0015, 0016 a
 
 ## Implementation status
 
-**Implemented:** WebTorrent playback through the bridge, prefetch and the seeding policy on iOS and Android (`tortok/lib/webtorrent/`), webseeds on R2, and tortok's own tracker (`tracker/`).
+**Implemented:** WebTorrent playback through the bridge, prefetch and the seeding policy on iOS and Android (`tortok/lib/webtorrent/`), webseeds on R2, and TorTok's own tracker (`tracker/`).
 
 **Deferred:**
 
@@ -104,7 +104,7 @@ Decision 0014 sets three tiers of testing on devices, and Decisions 0015, 0016 a
 | The app's own STUN servers | Decided and not built ([Trackers and TURN](#trackers-and-turn)). | [Decision 0027](decisions/0027-tortok-runs-no-turn-relay.md), item 3 |
 | Checking a `.torrent` on the phone | Decided and not built. The app adds whatever the blob route returns, and doesn't check that it describes the video the record's `infoHash` names. | [Decision 0020](decisions/0020-torrent-metadata-as-pds-blob.md), item 2 |
 | Decision 0008's layers L1, L2 and L4 | Decided and not in effect. L1 stores each video as HLS, a playlist of short segments; the origin holds one MP4 for each. L2's seeder ran, and was destroyed after the webseed-only spike. L4's seeder image for others to run was never written. | [Decision 0018](decisions/0018-content-origin-mp4-webseeds.md) (proposed) would record all three |
-| Sources across deployments | Open: mirrors or seeders, and with that whether tortok runs an always-on peer at all; the content key layout; and piece size. | [`cross-deployment-transport.md`](open-problems/cross-deployment-transport.md) |
+| Sources across deployments | Open: mirrors or seeders, and with that whether TorTok runs an always-on peer at all; the content key layout; and piece size. | [`cross-deployment-transport.md`](open-problems/cross-deployment-transport.md) |
 | Seeding policy | The shortfalls under [Client seeding policy](#client-seeding-policy). | [Phase 3 plan](../plans/phase-3-atproto.md#not-in-any-unit), for the gate |
 | Torrents on web | Prefetch and the seeding policy add torrents on web, where nothing plays or removes them, so the web seeding rules govern nothing. | [client](client.md#web) |
 | Device testing | Only tier 1's Detox half runs ([Device testing](#device-testing)). The one measurement, 89–91% of bytes from peers, was two simulators on one machine ([Phase 2 spike](decisions/spikes/phase-2-p2p-offload.md)). Whether phones seed reliably behind real NAT, and what share peers deliver there, hasn't been measured. | Decisions 0014 and 0015 |

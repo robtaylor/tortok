@@ -52,7 +52,7 @@ export function clipFiles(clip) {
 }
 
 /**
- * Build a clip's single-file torrent: tortok's trackers only, and a BEP-19
+ * Build a clip's single-file torrent: TorTok's trackers only, and a BEP-19
  * webseed that is the file's own URL on the origin. No `name:` option, so the
  * name stays the file's basename. The info dictionary, and so the infohash,
  * depends only on the file, not on the trackers or webseed. Returns the

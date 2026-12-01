@@ -300,7 +300,7 @@ describe('opt-out (Decision 0023 item 4)', () => {
     expect(await indexed()).toEqual([]);
   });
 
-  test("opting out of the bridge leaves the author's own tortok posts alone", async () => {
+  test("opting out of the bridge leaves the author's own TorTok posts alone", async () => {
     await db.query(
       `INSERT INTO posts (at_uri, did, collection, rkey, cid, magnet_link, record_created_at)
        VALUES ($1, $2, $3, 'native', 'bafynative', 'magnet:?xt=urn:btih:${INFO_HASH}', NOW())`,
