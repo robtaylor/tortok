@@ -116,6 +116,7 @@ Decision 0014 sets three tiers of testing on devices, and Decisions 0015, 0016 a
 - [Decision 0008](decisions/0008-seeder-storage-cdn.md) — seeder, storage, and CDN infrastructure (R2 origin, four layers).
 - [Decision 0009](decisions/0009-client-seeding-policy.md) — Phase 2 client seeding scope and policy.
 - [Decision 0018](decisions/0018-content-origin-mp4-webseeds.md) _(proposed)_ — one MP4 per video on R2 as the webseed; no origin seeder.
+- [Decision 0028](decisions/0028-a-record-names-its-video-by-hash-alone-the-appview-supplies-its-sources.md) _(proposed)_ — a record names its video by hash alone, files are stored under that hash, and the AppView supplies every source.
 - [Decision 0020](decisions/0020-torrent-metadata-as-pds-blob.md) — posts carry their `.torrent` as a PDS blob, so they start with no peer.
 - [Decision 0022](decisions/0022-clients-learn-extra-video-sources-from-their-appview.md) — each feed item lists extra webseeds and trackers from the AppView, merged into WebTorrent.
 - [Decision 0014](decisions/0014-device-testing-strategy.md) — device testing strategy (three tiers).
