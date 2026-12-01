@@ -6,3 +6,12 @@
 .chapter > li.part-title ~ li.chapter-item {
   padding-inline-start: 1em;
 }
+
+/* The README gives its clip twice: as a <video>, and as a still that links to
+   the clip. GitHub drops a <video> whose file it doesn't host, so there only
+   the still shows. Here the player works, so the still is left out. The
+   selector starts at .content to outrank mdBook's own rule for a link that
+   holds an image. */
+.content video + a:has(> img) {
+  display: none;
+}

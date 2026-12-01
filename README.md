@@ -16,7 +16,8 @@ so that no company sits between creators and their audiences:
 - Video plays peer to peer. Viewers help deliver it to the next viewer, so
   the app gets cheaper to run as it grows.
 
-https://github.com/user-attachments/assets/d9eb9ba5-e437-4ddc-8b65-629eb1b8fed0
+<video src="https://content.tortok.net/site/feed-2026-12-01.mp4" poster="https://content.tortok.net/site/feed-2026-12-01.jpg" controls muted playsinline width="270"></video>
+<a href="https://content.tortok.net/site/feed-2026-12-01.mp4"><img src="https://content.tortok.net/site/feed-2026-12-01.jpg" width="270" alt="The TorTok feed on a phone, playing a test clip. Select it to watch a 16-second clip."></a>
 
 ## Why TorTok exists
 
