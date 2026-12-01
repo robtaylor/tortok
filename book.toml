@@ -20,6 +20,8 @@ use-default-preprocessors = false
 [output.html]
 git-repository-url = "https://github.com/robtaylor/tortok"
 no-section-label = true
+# The site's own few rules, on top of mdBook's stylesheet.
+additional-css = ["docs/scripts/site.css"]
 
 # The print page is the whole site again in one file.
 [output.html.print]
