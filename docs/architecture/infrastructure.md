@@ -44,6 +44,8 @@ Fly runs each app as one or more machines, its name for a small virtual machine.
 
 Cloudflare holds two zones, its name for a domain it manages. `tortok.app` has the site, at the domain itself, and the AppView's name, `appview.tortok.app`. `tortok.net` has the content origin's, `content.tortok.net`.
 
+The bucket also holds the README's demo clip and its still, under `site/`. They were put there by hand with the R2 keys, under dated names, so a new recording gets a new name and the README's links change with it.
+
 None of this is in the repo. The DNS records, the Pages custom domain, the cache rule, the SSL mode, the bucket's domain and its CORS rule were all set in the dashboard or through the API. [backend](backend.md#deployment-and-configuration) records the AppView's settings and why Bot Fight Mode stays off.
 
 ## Configuration and secrets
