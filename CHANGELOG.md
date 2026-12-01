@@ -82,6 +82,7 @@ deciding whether to upgrade.
 
 ### Fixed
 
+- The feed's end-to-end tests try a swipe again when the Android emulator loses one. A lost swipe failed one run on `main`.
 - The README's quickstart works on a fresh clone as far as a running app. It left out `npm install` at the repo root, which the content server's imports need, and the first build of the app. Its status now says what production's feed shows, and what works only in part: web, and the seeding limits.
 - A fresh clone's backend starts. `backend/.env.example` set `DATABASE_URL` and `TRACKER_URLS` to nothing, `scripts/dev-up.sh` copied that file to `backend/.env`, and the backend refuses both when they are set but empty. The example now leaves them commented out with their defaults.
 - The Android end-to-end job no longer fails when the emulator's launcher is slow to start. Android put "Pixel Launcher isn't responding" over the app, and every test then failed waiting for the app's window. The job closes any such dialog before the tests begin (`scripts/e2e-android-dialogs.sh`), and fails with the dialog's name if one won't close.

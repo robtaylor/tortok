@@ -118,19 +118,25 @@ export async function tapVideoUntil(state: string, attempts = 3) {
 }
 
 /**
- * Swipe the feed up, one item at a time, until `target` is visible. The feed
- * pages and snaps, so Detox's scroll-until (`whileElement().scroll()`)
- * doesn't step it reliably; this swipes instead. A crashed app is rethrown at
- * once rather than read as "not there yet".
+ * Swipe the feed one item at a time, up unless told otherwise, until `target`
+ * is visible. The feed pages and snaps, so Detox's scroll-until
+ * (`whileElement().scroll()`) doesn't step it reliably; this swipes instead.
+ * The Android emulator now and then loses a swipe, so a caller that expects
+ * one swipe to do it allows two. A crashed app is rethrown at once rather
+ * than read as "not there yet".
  */
-export async function swipeFeedUntil(target: Detox.IndexableNativeElement, maxSwipes: number) {
+export async function swipeFeedUntil(
+  target: Detox.IndexableNativeElement,
+  maxSwipes: number,
+  direction: 'up' | 'down' = 'up',
+) {
   for (let i = 0; ; i++) {
     try {
       await waitFor(target).toBeVisible().withTimeout(i === 0 ? 1000 : 5000);
       return;
     } catch (err) {
       if (i >= maxSwipes || /crash/i.test(String(err))) throw err;
-      await element(by.id('videoFeed')).swipe('up', 'fast', 0.8);
+      await element(by.id('videoFeed')).swipe(direction, 'fast', 0.8);
     }
   }
 }
