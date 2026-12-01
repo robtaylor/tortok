@@ -49,23 +49,14 @@ leaves loses their followers. tortok aims to change that default.
 
 ## How it fits together
 
-```
- client (Expo: iOS, Android, web)
-   │  sign in with atproto OAuth ──────────────► user's PDS (e.g. bsky.social)
-   │  publish post records ────────────────────► user's PDS
-   │  read the feed ◄── AppView ◄── relay ◄───── every PDS
-   │
-   └─ play video: WebTorrent swarm of other viewers
-                  + HTTP webseed on R2 (content.tortok.net)
-                  + tortok's tracker
-```
+A post is a signed `app.tortok.video.post` record in the creator's own
+repository, carrying a magnet link. The app reads a feed of those records from
+an AppView, and plays each video from other viewers and from an HTTP copy on
+Cloudflare R2. Every piece of the torrent is hash-checked. A bad peer or
+mirror can slow delivery down, but it can't serve the wrong video.
 
-A post is a signed `app.tortok.video.post` record in the creator's repo,
-carrying a magnet link. Every piece of the torrent is hash-checked. A bad peer
-or mirror can slow delivery down, but it can't serve the wrong video.
-
-[`docs/architecture/README.md`](docs/architecture/README.md) draws the system
-as it runs today, with every service and who talks to whom.
+[How tortok works](https://robtaylor.github.io/tortok/docs/architecture/README.html)
+draws the whole system and follows one video through it.
 
 ## Where it is today
 
