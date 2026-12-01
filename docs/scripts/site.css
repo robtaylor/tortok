@@ -6,3 +6,10 @@
 .chapter > li.part-title ~ li.chapter-item {
   padding-inline-start: 1em;
 }
+
+/* The README's clip is a GitHub attachment. GitHub signs a link to it for each
+   reader of its own pages, and it can't be fetched from anywhere else, so here
+   the player would have nothing to play. The site leaves it out. */
+video[src^="https://github.com/user-attachments/"] {
+  display: none;
+}
