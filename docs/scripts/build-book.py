@@ -124,6 +124,17 @@ def rewrite_links(text: str, source: Path, staged: set[Path], repo_url: str, ref
     return apply_edits(text, edits)
 
 
+# A line that is nothing but a link to a GitHub attachment is how the README
+# embeds its clip: GitHub turns such a line into a player, and plays nothing
+# from a <video> tag written by hand. mdBook would print the address, so the
+# site gets the player written out.
+ATTACHED_CLIP = re.compile(r"^(https://github\.com/user-attachments/assets/[0-9a-f-]+)[ \t]*$", re.MULTILINE)
+
+
+def embed_clips(text: str) -> str:
+    return ATTACHED_CLIP.sub(r'<video src="\1" controls muted playsinline style="max-height: 640px"></video>', text)
+
+
 def title_of(path: Path) -> str:
     """A page's first heading."""
     for line in (REPO / path).read_text().splitlines():
@@ -298,7 +309,7 @@ def main() -> int:
         dest = src / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         if rel.suffix == ".md":
-            dest.write_text(rewrite_links((REPO / rel).read_text(), rel, staged, repo_url, args.ref))
+            dest.write_text(embed_clips(rewrite_links((REPO / rel).read_text(), rel, staged, repo_url, args.ref)))
         else:
             shutil.copyfile(REPO / rel, dest)
     (src / "SUMMARY.md").write_text(summary)
