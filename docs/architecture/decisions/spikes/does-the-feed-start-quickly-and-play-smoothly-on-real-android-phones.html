@@ -1,0 +1,389 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Does the feed start quickly and play smoothly on real Android phones? - TorTok</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../../../css/chrome-d279d366.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../../../docs/scripts/site-dfe11b68.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../../../searchindex-98e7ff13.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../../../toc-2a130d53.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">TorTok</h1>
+
+                    <div class="right-buttons">
+                        <a href="https://github.com/robtaylor/tortok" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="spike--does-the-feed-start-quickly-and-play-smoothly-on-real-android-phones"><a class="header" href="#spike--does-the-feed-start-quickly-and-play-smoothly-on-real-android-phones">Spike — Does the feed start quickly and play smoothly on real Android phones?</a></h1>
+<p><strong>Status:</strong> Resolved (2026-11-28) — YES; after three fixes found on the way, both kinds of post start within the bar on a low-end and a flagship Android phone, with no stalls. This is the question of tier 2 in <a href="../0014-device-testing-strategy.html">Decision 0014</a>, answered once by hand.</p>
+<!--
+At resolution, update Status to one of:
+  Resolved (YYYY-MM-DD) — YES; <one-line outcome>
+  Resolved (YYYY-MM-DD) — NO; <one-line outcome>
+  Resolved (YYYY-MM-DD) — PARTIAL; <one-line outcome>
+And fill in the Outcome section below. A resolved spike is never deleted
+or archived; the decision that follows from it cites it.
+-->
+<h2 id="question"><a class="header" href="#question">Question</a></h2>
+<p>On real Android phones, from low-end to recent, does a feed video start quickly and then play without stalling, for both kinds of playback: a bridged post’s HLS stream and a native post’s torrent?</p>
+<h2 id="why-this-is-in-question"><a class="header" href="#why-this-is-in-question">Why this is in question</a></h2>
+<p>No real Android phone has run the app. It has run on the Android emulator and the iOS simulator, and Phase 2’s offload measurement used two iOS simulators (<a href="phase-2-p2p-offload.html">the Phase-2 spike</a>).</p>
+<p>The torrent path is the one to worry about. WebTorrent runs on the app’s JavaScript thread and hands the video to the player through a local TCP bridge (<a href="../../p2p-torrent.html#torrent-engine">p2p-torrent</a>), so on a slow phone it competes with the interface for that thread. Phase 3 Unit 3 lets people publish native posts, and a published record can’t be changed, so a problem with torrent playback is cheaper to find before then.</p>
+<h2 id="approach"><a class="header" href="#approach">Approach</a></h2>
+<ul>
+<li><strong>The build.</strong> <code>npm run perf:apk</code> makes a release build for phones (arm64) that opens the feed without sign-in, since nobody can sign in on a rented phone. It reads production and loads the 30 newest posts with production’s five test clips mixed in, one after every second post. Without that the run would hold no native posts: the newest posts are all bridged. <a href="../../client.html#testing">Client, Testing</a> describes it.</li>
+<li><strong>The measurement.</strong> The app logs one <code>[playback]</code> record for each video watched: the time from the video becoming the active item to a playing picture, each stall after that and how long it lasted, and the longest the app was held up. <code>npm run playback:report -- &lt;device log&gt;</code> turns a phone’s log into figures for each kind.</li>
+<li><strong>The phones.</strong> Rented by the month from TestMu AI (formerly LambdaTest), on its plan for manual sessions on real devices, which records frame rate, CPU and memory during a session and keeps the device’s log. Three to start: a low-end phone, a mid-range one and a recent one.</li>
+</ul>
+<p>Sub-questions, cheapest first:</p>
+<ul>
+<li><strong>Q1.</strong> Does the build install, open the feed and play both kinds on each phone?</li>
+<li><strong>Q2.</strong> How long do videos take to start, and how often do they stall, on the rental’s own network? Swipe through all 35 videos, leaving each to play for about ten seconds, then press Home: a video’s record is written when it is left or the app leaves the foreground.</li>
+<li><strong>Q3.</strong> The same on a connection throttled to something like 4G, if a single-device session can be throttled. The rental’s network is a data centre’s, so Q2 is the best case.</li>
+</ul>
+<p>What this can’t show:</p>
+<ul>
+<li><strong>Dropped video frames.</strong> The player doesn’t report them, and the rental’s frame rate counts the interface’s frames, not the video’s. The session recording is the only evidence.</li>
+<li><strong>Peers on home networks.</strong> Phones in a data centre say nothing about WebRTC between phones behind home routers.</li>
+</ul>
+<h2 id="decision-matrix"><a class="header" href="#decision-matrix">Decision matrix</a></h2>
+<p>The bar, agreed 2026-11-27: on each phone and for each kind, half of videos start within 1 second and nine in ten within 2.5 seconds; stalls take under 1% of the time spent playing; no video fails.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Outcome</th><th>Means</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td>Q1 fails on a phone</td><td>The app doesn’t run there</td><td>Fix it before anything else</td></tr>
+<tr><td>Both kinds meet the bar on all three phones</td><td>Playback is good enough to build on</td><td>Unit 3 goes ahead</td></tr>
+<tr><td>HLS meets the bar, torrents don’t</td><td>The torrent engine on a phone is the problem</td><td>Find where the time goes from the records (<code>urlMs</code>, <code>readyMs</code>, stalls, hold-ups) and fix or re-plan it before Unit 3 publishes anything</td></tr>
+<tr><td>Neither meets the bar</td><td>The feed or the player is the problem, whatever the source</td><td>Fix the player before Unit 3</td></tr>
+<tr><td>Q2 meets the bar, Q3 doesn’t</td><td>It works on a fast connection only</td><td>Decide what a slow connection should get (a lower rendition, more prefetch) before public release, not before Unit 3</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="findings"><a class="header" href="#findings">Findings</a></h2>
+<p>(Filled in as the spike runs. Terse — these are evidence, not narrative.)</p>
+<ul>
+<li>2026-11-27: the build and the report work end to end on the Android emulator (API 35, arm64, on a Mac). The feed opened signed out from production with the test clips mixed in, and the report read the records out of <code>adb logcat</code>. The emulator had been up for five days and was barely responding, so its figures say nothing about a phone. One thing to watch for: the one torrent clip it played stalled twice, for 5 seconds of 13.</li>
+<li>2026-11-27, first two phones (TestMu AI; Moto G54 5G, Android 15, Dimensity 7020; Pixel 8, Android 14; build <code>ecea959</code>, reading production):
+<ul>
+<li>
+<p><strong>Q1 passes for bridged posts.</strong> The build installed and opened the feed signed out on both. On the Pixel 8 a bridged post started in 2.3 s as the first video after launch and in 1.1 s on a second visit, played 32 s and 9 s, and stalled once for 10 ms. The longest hold-up on either phone was 59 ms; the emulator’s were 1 to 2 s.</p>
+</li>
+<li>
+<p><strong>Q1 fails for torrents, on both phones.</strong> The player gets HTTP 500 for the bridge’s address within seconds and shows “Failed to load video”. On the Pixel the address was ready 9 ms after the clip became active, so the torrent had already been added. On the Moto, WebTorrent logged the whole clip fetched from the webseed (3.4 MB, 1 peer). The bridge has no code that answers 500. Neither phone has a Wi-Fi proxy (<code>dumpsys wifi</code> says “Proxy settings: NONE” for every network, and <code>dumpsys connectivity</code> names none). The same APK plays these clips on the emulator.</p>
+</li>
+<li>
+<p><strong>The cause is the rental’s network, and it shows a gap in the app.</strong> A second build logged the bridge’s port, each request it got and each answer, and asked a failed source what it says. On the Pixel 8 the bridge listened and got no request at all. The app’s own prefetch <code>fetch</code> of the bridge’s address came back HTTP 500 in 75 ms, and the body of the 500 was <code>dial tcp 127.0.0.1:39073: connect: connection refused</code>: the wording of a Go program that tried to connect to that address from somewhere that isn’t the phone. So the phones send the app’s HTTP requests through a proxy, loopback included, although no Wi-Fi proxy is set. Torrents can’t be measured on these phones until requests to the bridge skip the proxy, and a phone whose VPN or network sets a proxy would fail the same way.</p>
+</li>
+<li>
+<p><strong>With requests to the bridge skipping the proxy, torrents play on all three phones.</strong> The player’s HTTP client now connects straight to loopback addresses, and prefetch reads the torrent without a request (<a href="../../p2p-torrent.html#torrent-engine">p2p-torrent</a>). Same day, same production feed, one swipe every 10 s, on the rental’s network (<code>npm run playback:report</code>):</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Phone</th><th>Kind</th><th>Videos started</th><th>Start: median</th><th>90th percentile</th><th>Stalls</th><th>Longest hold-up</th></tr>
+</thead>
+<tbody>
+<tr><td>Pixel 8, Android 14</td><td>bridged (HLS)</td><td>12</td><td>1.2 s</td><td>1.7 s</td><td>none</td><td>959 ms</td></tr>
+<tr><td>Pixel 8, Android 14</td><td>torrent</td><td>5</td><td>0.8 s</td><td>1.0 s</td><td>none</td><td>1.2 s</td></tr>
+<tr><td>Moto G54 5G, Android 15</td><td>bridged (HLS)</td><td>16</td><td>1.3 s</td><td>1.7 s</td><td>none</td><td>235 ms</td></tr>
+<tr><td>Moto G54 5G, Android 15</td><td>torrent</td><td>6</td><td>0.9 s</td><td>1.1 s</td><td>none</td><td>946 ms</td></tr>
+<tr><td>Moto G22, Android 12</td><td>bridged (HLS)</td><td>13</td><td>1.4 s</td><td>2.3 s</td><td>none</td><td>1.3 s</td></tr>
+<tr><td>Moto G22, Android 12</td><td>torrent</td><td>5</td><td>3.0 s</td><td>3.4 s</td><td>none</td><td>3.8 s</td></tr>
+</tbody>
+</table>
+</div>
+</li>
+<li>
+<p><strong>Against the proposed bar:</strong> nothing stalled and nothing failed. Bridged posts start a little over the 1 s median on all three phones. Torrents start sooner than bridged posts on the Pixel 8 and the Moto G54, and miss the bar by a wide margin on the Moto G22.</p>
+</li>
+<li>
+<p><strong>The torrent path holds the app up, and on a slow phone that is the start time.</strong> With a torrent clip active the app’s timers ran 0.9 to 1.2 s late on the Pixel 8, 0.7 to 0.9 s on the Moto G54 and 3.0 to 3.8 s on the Moto G22, every time. With a bridged post they ran 18 to 141 ms late, apart from the first video after launch on the two Motorolas (235 ms and 1.3 s) and one post on the Pixel, two after a torrent clip, at 959 ms. On the Moto the playback address was ready within 35 ms of the clip becoming active (it had been prefetched), yet the player took 2.3 to 3.3 s to be ready, about as long as the hold-up. Swipes made during it landed late: the torrent clips stayed up 13 to 19 s on a 10 s clock, and the next post was twice swiped past within a second or so.</p>
+</li>
+<li>
+<p><strong>A lead on why, from reading the code, not yet measured:</strong> the player asked the bridge for the whole file four times in five seconds on the Pixel (<code>no range → 200 OK, 2917841 bytes</code> each). Players loop, <code>expo-video</code> buffers 50 s ahead and keeps no cache, so it would fetch each repeat of a 20 s clip again. The bridge writes every byte through the JavaScript thread, base64-encoding each chunk, and doesn’t wait when the socket is full, so a file already in memory is pumped in one run that timers can’t interrupt. To measure first: the time spent writing, for each request; then one run with looping off.</p>
+</li>
+<li>
+<p><strong>Measured: what serving a clip costs, and how often the player asks.</strong> The bridge now logs each request’s cost. On the Moto G22 the player asked for the 2.9 MB test clip four times back to back, then again about every 20 s as it looped. Each time the bridge wrote 179 chunks and spent 3.1 to 3.2 s of the JavaScript thread doing it, almost all of each request’s 3.2 s, so the thread was held for nearly 13 s from the start of every torrent clip.</p>
+</li>
+<li>
+<p><strong>With the player’s cache on, it asks once.</strong> Same phone, same clip, 30 s of looping: one request (3.3 s writing, 7.0 s in all). The longest hold-up fell from 3.2 s to 1.8 s and the start from 2.5 s to 2.3 s. Still over the bar: the one request holds the thread while it runs, and the clip was ready to play only 1.9 s after the request arrived, though the player needs about a second of video, some 160 KB.</p>
+</li>
+<li>
+<p><strong>Why the start was slow (2026-11-28).</strong> Same phone, cache on, bridge unchanged: the clip became active at 0 ms, the player’s request reached the bridge at 98 ms, the first 256 KB had been written by 410 ms, and the bridge finished writing at 3,323 ms. The app saw the player ready at 3,338 ms and showed the video at 3,394 ms. The player had what it needed within half a second; the app, writing the rest of the file in one run, couldn’t act on it.</p>
+</li>
+<li>
+<p><strong>With the bridge writing 16 KB at a time and waiting for the socket to take each write, torrents meet the bar on the slow phone and start sooner on the fast one.</strong> One swipe every 10 s (<code>npm run playback:report</code>):</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Phone</th><th>Build</th><th>Kind</th><th>Videos started</th><th>Start: median</th><th>90th percentile</th><th>Stalls</th><th>Longest hold-up</th></tr>
+</thead>
+<tbody>
+<tr><td>Moto G22</td><td>2026-11-27, as first measured</td><td>torrent</td><td>5</td><td>3.0 s</td><td>3.4 s</td><td>none</td><td>3.8 s</td></tr>
+<tr><td>Moto G22</td><td>2026-11-28, cache and waiting</td><td>torrent</td><td>5</td><td>0.5 s</td><td>0.7 s</td><td>none</td><td>144 ms</td></tr>
+<tr><td>Pixel 8</td><td>2026-11-27, as first measured</td><td>torrent</td><td>5</td><td>0.8 s</td><td>1.0 s</td><td>none</td><td>1.2 s</td></tr>
+<tr><td>Pixel 8</td><td>2026-11-28, cache and waiting</td><td>torrent</td><td>5</td><td>0.2 s</td><td>0.2 s</td><td>none</td><td>37 ms</td></tr>
+<tr><td>Moto G22</td><td>2026-11-27, as first measured</td><td>bridged (HLS)</td><td>13</td><td>1.4 s</td><td>2.3 s</td><td>none</td><td>1.3 s</td></tr>
+<tr><td>Moto G22</td><td>2026-11-28, cache and waiting</td><td>bridged (HLS)</td><td>11</td><td>1.3 s</td><td>1.4 s</td><td>none</td><td>1.6 s, the first video after launch; 146 ms after it</td></tr>
+<tr><td>Pixel 8</td><td>2026-11-27, as first measured</td><td>bridged (HLS)</td><td>12</td><td>1.2 s</td><td>1.7 s</td><td>none</td><td>959 ms</td></tr>
+<tr><td>Pixel 8</td><td>2026-11-28, cache and waiting</td><td>bridged (HLS)</td><td>12</td><td>1.4 s</td><td>1.8 s</td><td>none</td><td>50 ms</td></tr>
+</tbody>
+</table>
+</div>
+<p>On the Moto G22 serving the clip took 5.7 s in all, with the same 3.4 s spent writing, now in pieces. The Moto G22 rows are the code as merged. The Pixel 8 rows are from its first form, which paused the stream until the socket drained; with the test clips’ 16 KB pieces the two write the same way, and a Moto G22 run of that form gave 0.5 s, 1.0 s and 105 ms.</p>
+</li>
+<li>
+<p><strong>A bridged post that is next is now loaded while the one before it plays, and meets the bar.</strong> Its player takes the stream behind the poster; swiped to, it only has to play (<a href="../../client.html#feed-and-player">client</a>). Time from the swipe to the video showing, 2026-11-28:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Phone</th><th>Started cold</th><th>Warmed</th></tr>
+</thead>
+<tbody>
+<tr><td>Moto G22</td><td>1.3 s median before; 2.1 to 3.6 s for the three that still start cold</td><td>8 posts, 37 to 282 ms, median 96 ms</td></tr>
+<tr><td>Pixel 8</td><td>1.2 to 1.4 s median before; 0.9 and 1.6 s for the two that still start cold</td><td>9 posts, 16 to 66 ms, median 26 ms</td></tr>
+</tbody>
+</table>
+</div>
+<p>Torrents were unchanged in the same runs (Moto G22 0.4 to 0.75 s, Pixel 8 0.1 to 0.2 s), the longest hold-up after the first video was 88 ms on the Moto and 92 ms on the Pixel, and nothing stalled or failed. The Moto G22 figures are the code as merged; the Pixel 8 run was of the same behaviour before review, and for a warmed post that had looped its record took a loop’s first frame for the start, so its figures are the poster giving way. The posts still starting cold are the first after launch and ones gone back to.</p>
+</li>
+<li>
+<p><strong>Left open:</strong> a warmed bridged post that fails (Bluesky answers 404 for many) is retried when it becomes active; no failing post came up in these runs, so that path is checked by reading only. The next bridged post is buffered whether or not it is watched. The Moto G54 hasn’t been run again with any of these changes. Q3, a throttled connection, hasn’t been run. Every torrent figure is from the same five 20 s, 2.9 MB clips. The base64 step is still plain JavaScript, so a larger file costs the thread in proportion: waiting for each write, the Moto G22 passes about 4 Mbit/s, and the test clips are about 1.2 Mbit/s, so a clip encoded much above that would stall there. A torrent’s pieces can be far larger than 16 KB, which is why the bridge splits what it writes; no torrent with larger pieces has been played on a phone.</p>
+</li>
+<li>
+<p><strong>The rental’s sessions were unreliable late on 2026-11-27:</strong> three in a row ended within a minute of starting, as the browser driving them lost its connection. They worked again the next morning. Cause not established.</p>
+</li>
+<li>
+<p><strong>Most of the bridged posts seen didn’t play, and it wasn’t the phone.</strong> Six of the seven bridged posts the two sessions reached were one Bluesky account’s (<code>did:plc:i4kc2u5tmcitzuufubhsp62l</code>, the account behind that morning’s smoke failures), and Bluesky answered 404 for each video. Their captions carry adult hashtags. So few bridged starts were measured.</p>
+</li>
+<li>
+<p><strong>The rental’s tools.</strong> A session has a live device log with a text filter, which shows lines that arrive after the filter is set, and a restricted <code>adb shell</code>: <code>input</code>, <code>dumpsys</code>, <code>getprop</code> and <code>grep</code> run; <code>logcat</code> and <code>settings</code> are refused. The profiling switch isn’t offered until TestMu’s support enables it for the account. A swipe on the streamed screen needs pointer events in steps; a single drag is ignored.</p>
+</li>
+<li>
+<p><strong>Seen in passing:</strong> a release build logs <code>rn-webrtc</code> debug lines, dozens for each peer connection. The root layout drops them in development only.</p>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="outcome"><a class="header" href="#outcome">Outcome</a></h2>
+<p>Yes, after three fixes the phones showed were needed: the player skips any proxy for the app’s own bridge, the bridge writes 16 KB at a time and waits for each write (with the player caching what it fetched), and the next bridged post loads while the one before it plays. On a Moto G22 and a Pixel 8, swiping forward through production’s feed, native posts start in about 0.5 s and 0.2 s and bridged posts in about 0.1 s and under 0.1 s, against a bar of 1 s at the median and 2.5 s for nine in ten; nothing stalled or failed, and the app was never held up for more than 0.2 s after its first video. It was accepted as passed on 2026-11-28 without Q3 (a throttled connection) or a second run of the Moto G54. Unit 3 carries three things forward: a slow phone passes about 4 Mbit/s through the bridge, so what people may upload needs a bitrate cap below that; no torrent with pieces larger than 16 KB has been played on a phone; and iOS was never measured.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../../../docs/architecture/decisions/spikes/creating-a-bluesky-account-inside-the-sign-in-flow.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../../../docs/architecture/decisions/spikes/phase-2-p2p-offload.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../../../docs/architecture/decisions/spikes/creating-a-bluesky-account-inside-the-sign-in-flow.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../../../docs/architecture/decisions/spikes/phase-2-p2p-offload.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../../../mark-09e88c2c.min.js"></script>
+        <script src="../../../../searcher-09f2665d.js"></script>
+
+        <script src="../../../../clipboard-1626706a.min.js"></script>
+        <script src="../../../../highlight-abc7f01d.js"></script>
+        <script src="../../../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

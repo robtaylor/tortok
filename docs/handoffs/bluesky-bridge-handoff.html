@@ -1,0 +1,722 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Bluesky bridge - TorTok</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../docs/scripts/site-dfe11b68.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-98e7ff13.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-2a130d53.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">TorTok</h1>
+
+                    <div class="right-buttons">
+                        <a href="https://github.com/robtaylor/tortok" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="handoff--bluesky-bridge-unit-25-done-playback-checked-on-phones-the-architecture-docs-next-then-unit-3"><a class="header" href="#handoff--bluesky-bridge-unit-25-done-playback-checked-on-phones-the-architecture-docs-next-then-unit-3">Handoff — Bluesky bridge (Unit 2.5 done; playback checked on phones; the architecture docs next, then Unit 3)</a></h1>
+<p><strong>Created:</strong> 2026-11-13
+<strong>Working tree:</strong> clean (untracked <code>.DS_Store</code>, <code>.idea/</code>, <code>backend/.expo/</code> are not ours to touch; Critical context lists the local leftovers)
+<strong>Branch:</strong> <code>main</code></p>
+<!--
+Reminder: a handoff is ephemeral. At resolution, everything below that
+needs to outlive this file migrates into a docs/architecture/ (area doc, decision, spike) or
+docs/plans/ home, and this file is then `git rm`'d in the same commit as the migration.
+
+See docs/handoff-discipline.md for the migration table.
+-->
+<p>This is the working note for the thread that built the Bluesky bridge,
+the part of the backend that brings Bluesky’s video posts into TorTok’s
+feed, and switched it on in production. That work is finished and
+deployed. The note stays open for what it left behind: the follow-ups
+below, starting with the architecture docs and then Unit 3, publishing
+from the app.</p>
+<h2 id="goal--next-up"><a class="header" href="#goal--next-up">Goal &amp; next-up</a></h2>
+<p><strong>Goal of this session:</strong> check the bridge in production after its
+switch-on, do step 22 of <a href="../plans/phase-3-atproto.html">plan 2.5D</a>, the
+integration tests, and finish 2.5E. All done: Unit 2.5 is closed, and the
+Decision 0024 and 0025 builds are deployed (2026-11-20).</p>
+<p>Production then stopped the bridge twice, and both causes are fixed and
+deployed (follow-up 5 has the detail):</p>
+<ul>
+<li>From 2026-11-19 Jetstream left the bridge’s connection open and silent
+for 26 hours. PR #57.</li>
+<li>From 2026-11-22 one Bluesky post with a NUL in its text held the stream
+for 36 hours. PR #58.</li>
+</ul>
+<p>Since then, on 2026-11-27 and 28:</p>
+<ul>
+<li>The smoke check samples bridged items across authors, after one
+account’s dead videos failed it (PR #64).</li>
+<li>Feed playback was measured on rented Android phones. Three fixes came
+out of it, and the <a href="../architecture/decisions/spikes/does-the-feed-start-quickly-and-play-smoothly-on-real-android-phones.html">playback spike</a>
+resolved yes (PRs #65 to #71).</li>
+<li>Unit 3’s groundwork was started, then paused on 2026-11-28 so that the
+architecture docs are finished first (follow-ups 1 and 2).</li>
+</ul>
+<p><strong>Next session should pick up:</strong></p>
+<ol>
+<li><strong>The architecture docs</strong> (follow-up 1): to be finished before Unit 3
+goes further, decided 2026-11-28. Every area doc is written and was
+checked against the code again that day, with diagrams; two decisions
+are still Proposed. The check’s findings in the code are follow-up 8.</li>
+<li><strong>Unit 3’s groundwork</strong> (follow-up 2): paused with seven choices put
+and none answered. Nothing is built.</li>
+<li><strong>The poller, where one failure still fails a whole batch</strong>
+(follow-up 3): the one cause found is fixed; the shape wants a design.</li>
+<li><strong>The database’s growth</strong> (follow-up 4): resized on 2026-11-24, which
+buys months; the design that stops the growth is still to do.</li>
+<li><strong>Watch the bridge</strong> (follow-up 5).</li>
+<li><strong>The sign-up button</strong>: one real sign-up, then Decision 0026
+(follow-up 6).</li>
+<li><strong>Small things waiting on the project owner</strong> (follow-up 7).</li>
+</ol>
+<p><strong>Verification command:</strong></p>
+<pre><code class="language-sh">curl -s https://appview.tortok.app/health
+# Expect: "ingest":"ok","bridge":"ok", and sha 455e0a2… or a later backend commit
+fly logs -a tortok-api --no-tail | grep -E '\[(bridge|poller)\]' | tail -3
+# Expect: [poller] checked=… lines every 15 s or so; no "stalled". One
+# "resyncing" is a failure the stream recovered from; a run of them isn't.
+# A "skipped" line names an event that kept failing: read why
+gh run list --workflow smoke.yml --limit 3
+# Expect: success
+(cd backend &amp;&amp; npx jest) # Expect: 187 passed
+npm run test:scripts     # Expect: 46 passed
+(cd tortok &amp;&amp; npx jest)  # Expect: 61 passed
+</code></pre>
+<h2 id="done-this-session"><a class="header" href="#done-this-session">Done this session</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Commit</th><th>Subject</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>250e025</code> (PR #50)</td><td>the Bluesky bridge end to end; an excluded author loses every post [step 22]</td><td><code>bskyBridge.test.ts</code>; the poller and firehose now delete every bridged row of an excluded author. Deployed 2026-11-13</td></tr>
+<tr><td>(PR #51)</td><td><code>federation.md</code> and <code>auth-signup.md</code> written in full [2.5E step 19]</td><td>each claim checked against the code</td></tr>
+<tr><td>(PR #51)</td><td>the end-to-end run [2.5E step 18]</td><td>recorded under step 18 in the plan; no code change</td></tr>
+<tr><td>(PR #51)</td><td>Unit 2.5 closed [2.5E steps 20 and 21]</td><td>the <code>unit-2.5-attempt-1</code> tag stays; Decision 0023 is Accepted (partial); phase status in <code>CLAUDE.md</code> and the plan</td></tr>
+<tr><td><code>f13e034</code> (PR #54; decided in PR #52)</td><td>Decision 0024: the bridge keeps only posts it still re-reads</td><td>a bridged post is deleted at 30 days, ages count from indexing, an excluded author is re-read at their next post. Deployed 2026-11-20</td></tr>
+<tr><td><code>a211f48</code> (PR #55)</td><td>Decision 0025: the feed leaves out a bridged post whose check is overdue</td><td>a post is served only while its check is under a day late, so a stopped poller or the off switch empties the feed of bridged posts within two days. Deployed 2026-11-20</td></tr>
+<tr><td><code>a57b1a0</code> (PR #56)</td><td>Decision 0026 proposed, with its spike</td><td>a “Create a Bluesky account” button; one spike step left (follow-up 6)</td></tr>
+<tr><td><code>d73593a</code> (PR #57)</td><td>a silent or flooding Jetstream socket no longer stalls the stream or loses events</td><td>found by the deploy; see follow-up 5. Deployed 2026-11-20</td></tr>
+<tr><td><code>08dcaec</code> (PR #58)</td><td>one event that can’t be handled no longer holds a Jetstream stream</td><td>an event that fails three times running with the database up is skipped; NULs dropped where network JSON is parsed; reconnects back off unless the socket worked. Deployed 2026-11-24</td></tr>
+<tr><td><code>455e0a2</code> (PR #60)</td><td>the poller’s AppView requests are sized to fit</td><td>a full batch of long addresses got 414 every time and blocked every other check; deleting the post a failing batch fails on was tried first and dropped (follow-up 3). Deployed 2026-11-24</td></tr>
+<tr><td>(no commit)</td><td>Bot Fight Mode switched off for <code>tortok.app</code></td><td>it challenged GitHub’s runners, so every scheduled smoke run failed; a manual run passed afterwards. <code>backend.md</code> Constraints says why it stays off</td></tr>
+<tr><td><code>8e06d04</code> (PR #62)</td><td>a failing smoke check opens one issue for the incident</td><td>the issue starts the production watch (follow-up 5)</td></tr>
+<tr><td><code>13e4256</code> (PR #64)</td><td>the smoke check samples bridged items across authors, from the 50 newest</td><td>one account’s dead videos had failed it (issue #63); a dead video is a warning unless no sampled author’s video plays</td></tr>
+<tr><td><code>3fa8ad4</code> (PR #65)</td><td>a playback record per video, and a build for measuring it on real phones</td><td><code>npm run perf:apk</code> and <code>npm run playback:report</code>; <code>client.md</code>, Testing</td></tr>
+<tr><td><code>3803a84</code> (PR #67)</td><td>native posts play on an Android phone that has a proxy</td><td>the player skips any proxy for the app’s own bridge; an <code>expo-video</code> patch, built from source</td></tr>
+<tr><td><code>f0b5d38</code> (PR #68)</td><td>on Android a native post is fetched from the bridge once</td><td>the player caches it; the bridge logs what it served</td></tr>
+<tr><td><code>5a3abe9</code> (PR #69)</td><td>the bridge writes 16 KB at a time and waits for each write</td><td>with PR #68, native posts on a Moto G22 start in 0.5 s at the median, down from 3.0 s</td></tr>
+<tr><td><code>7b768a2</code> (PR #70)</td><td>the next bridged post loads while the one before it plays</td><td>a bridged post swiped forward to shows in about 0.1 s</td></tr>
+<tr><td>(PRs #66 and #71)</td><td>the playback spike’s findings, and its resolution</td><td>resolved yes on 2026-11-28; Q3 and iOS were left out</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="open-follow-ups-priority-ordered"><a class="header" href="#open-follow-ups-priority-ordered">Open follow-ups (priority-ordered)</a></h2>
+<h3 id="1-the-architecture-docs-before-unit-3-docs-small-now"><a class="header" href="#1-the-architecture-docs-before-unit-3-docs-small-now">1. The architecture docs, before Unit 3 (docs, small now)</a></h3>
+<p>Decided 2026-11-28: the architecture docs are finished before Unit 3
+goes further. What “finished” covers wasn’t listed. A check of
+<code>docs/architecture/</code> that day found four things unfinished.</p>
+<p>Done, in PR #72 (open on 2026-11-28): <code>moderation.md</code> and
+<code>monetization.md</code> were stubs and are written in full. Two things the
+moderation write-up found bear on Unit 3:</p>
+<ul>
+<li>Nothing enforces Decision 0013’s rule that sign-up stays with the team
+until its launch criteria are met. Any account signs in and any
+account’s records are indexed. The limit today is that the app can’t
+publish, and Unit 3 removes it.</li>
+<li>An operator has no way to keep a native post out of the feed. A row
+deleted by hand comes back at the next boot’s backfill.</li>
+</ul>
+<p>It also found that the Phase 3 plan says <code>release-plan.md</code> tracks the
+default labeler subscriptions as a Beta criterion, and the release plan
+doesn’t list it. Neither plan was changed.</p>
+<p>Done on 2026-11-28, in the pull request that follows #72: every area doc
+was checked against the code again, claim by claim, and corrected. A new
+area doc, <a href="../architecture/infrastructure.html"><code>infrastructure.md</code></a>, maps
+what runs where, the deploys, secrets, CI, the local stacks and the
+scripts. Twelve diagrams in D2 are embedded in the area docs and indexed
+in the architecture README. What the check found in the code, and didn’t
+fix, is follow-up 8.</p>
+<p>Done after that, in a pull request of its own at the top of the stack: the
+rest of the docs tree was checked against the code. Four decisions went
+from Accepted to Accepted (partial), and Status lines gained links to the
+records that revise them. What is and isn’t built stays in the area docs’
+Implementation status, which gained the rows it lacked. The open problems
+lost what later decisions and code had overtaken, the Phase 3 plan records
+Unit 3’s unsettled scope and lists the work no unit holds, and the release
+plan carries Decision 0013’s launch criteria. Decision 0018’s body, still
+Proposed, was brought in line with the code so that it can be accepted as
+it stands.</p>
+<p>Left:</p>
+<ul>
+<li>Three conflicts between docs that only a decision settles. Decision
+0013 keeps sign-up invite-only until eight launch criteria hold, and
+the release plan has no invite-only phase (<code>release-plan.md</code>, Beta
+launch criteria). <code>view-counting.md</code> leans to clients reporting what
+was watched, and <code>feed-ranking.md</code> to none of it leaving the device.
+Decisions 0011 and 0012 put the payout Lexicon in Phase 3, and the
+open problem and the area doc put it in Phase 4.</li>
+<li>No plan exists for Phase 4, though area docs track rows to it.</li>
+<li>Decision 0026 is Proposed and waits on follow-up 6.</li>
+<li>The architecture README’s remaining follow-up, proposing the
+open-problem kind upstream, isn’t started.</li>
+</ul>
+<h3 id="2-unit-3s-groundwork-paused-seven-choices-to-make-large"><a class="header" href="#2-unit-3s-groundwork-paused-seven-choices-to-make-large">2. Unit 3’s groundwork, paused (seven choices to make, large)</a></h3>
+<p>Paused on 2026-11-28 for follow-up 1. Nothing is built and no choice is
+made.</p>
+<p>The plan’s Unit 3 covers the record and its blobs. Four things it
+doesn’t mention are missing from the code:</p>
+<ul>
+<li>Choosing a video. The Record tab is a placeholder, and
+<code>tortok/package.json</code> has no picker, camera or encoder package.</li>
+<li>Getting the file to the content origin. The backend only reads. The
+test clips reached R2 through a script that holds the bucket’s
+credentials.</li>
+<li>Encoding. Phone videos are often HEVC, 4K and high-bitrate. Playback
+wants one H.264 MP4 laid out for fast start.</li>
+<li>Making the torrent on the phone, which is where piece size comes in.</li>
+</ul>
+<p>The choices put on 2026-11-28, each with the recommendation given. None
+is answered:</p>
+<ol>
+<li>Scope: pick a video from the library, with no camera in the app.</li>
+<li>Encoding happens on the phone. The other option is a transcoding
+worker, which costs compute and a longer wait to publish.</li>
+<li>Upload: the app asks the backend for a one-time upload address into
+R2, and the backend checks an atproto service token against a team
+allowlist. This is a new public endpoint.</li>
+<li>Content key: <code>/v/&lt;infohash&gt;/video.mp4</code>, with the bytes checked
+against the torrent before the file is served.</li>
+<li>Piece size: one fixed size for every video. 128 KB was proposed, to
+be confirmed on the phones with one clip at 16, 64, 128 and 256 KB.</li>
+<li>Limits: 10 minutes, 720p, about 2.5 Mbit/s, H.264 with AAC.</li>
+<li>A feed rule that keeps a native post visible. About 2.2 bridged posts
+a minute reached the feed on 2026-11-27, and its first page is 10
+items.</li>
+</ol>
+<p>Choices 4 and 5 are the two that
+<a href="../architecture/open-problems/cross-deployment-transport.html"><code>cross-deployment-transport.md</code></a>
+holds open. Also asked and not answered: whether four test posts may be
+published from the dev account to production for the piece-size test.</p>
+<p>Encoder research, read from the packages’ source and docs on
+2026-11-28. Nothing was built:</p>
+<ul>
+<li><code>expo-image-picker</code> returns a video’s address, size, dimensions and
+duration. It doesn’t re-encode on Android, and on iOS only to fixed
+presets with no bitrate setting.</li>
+<li><code>react-native-compressor</code> 2.x fits best: H.264 on both platforms, a
+target bitrate and a longest edge, MIT. It needs
+<code>compressionMethod: 'manual'</code>, because <code>'auto'</code> ignores the bitrate.</li>
+<li><code>@bsky.app/video-compressor</code> is the fallback. It holds the bitrate
+more strictly and converts HDR, but its Android output isn’t laid out
+for fast start.</li>
+<li>FFmpeg builds are out: <code>ffmpeg-kit</code> is retired, and the forks are
+single-maintainer binaries.</li>
+<li>The app has to check four things the recommended package doesn’t
+promise. Fast start on Android, where a failed rewrite is silent. The
+audio codec, since Android copies the source’s. The real bitrate,
+which is a target. Length, where the 10-minute rule has to come from
+the picker’s duration.</li>
+<li>Not confirmed: that either package builds on Expo 54 and React Native
+0.81, how fast encoding is on a slow phone, and what the recommended
+package does with HDR. A short build spike on the phones would settle
+these.</li>
+</ul>
+<p>Read from the code that day: WebTorrent opens at most four connections
+to a webseed (<code>maxWebConns</code>), and the record allows 600,000 ms and 1 MB
+each for the thumbnail and torrent blobs. From the spike: a Moto G22
+passes about 4 Mbit/s through the bridge, and no torrent with pieces
+over 16 KB has played on a phone. <code>bsky.social</code>’s own blob limit is
+still to confirm, as the plan says.</p>
+<p>The TestMu plan is billed monthly from 2026-11-27, and the piece-size
+test wants those phones.</p>
+<h3 id="3-the-poller-one-failure-still-fails-a-whole-batch-a-design-medium"><a class="header" href="#3-the-poller-one-failure-still-fails-a-whole-batch-a-design-medium">3. The poller: one failure still fails a whole batch (a design, medium)</a></h3>
+<p>The poller takes the 25 longest-due posts, and a batch that throws stays
+due. One that fails every time is retried for ever, and no post behind it
+is checked again. <code>/health</code> says <code>stalled</code> after four failures and the
+feed drops the unchecked posts within two days, but unlike the stream’s
+case nothing ages the cause out (<code>backend.md</code>, Deferred).</p>
+<p>The one cause found is fixed in PR #60: Bluesky’s AppView answers 414 to
+a request URL past about 8,000 characters, and 25 posts with
+512-character record keys make one of 14,780. The requests are now sized
+to fit. No such post was in production.</p>
+<p>What is left is the shape, not a known trigger:</p>
+<ul>
+<li>A failed <code>getProfiles</code>, or one author’s row the database refuses, fails
+the whole batch.</li>
+<li>No post has a retry time of its own, so whatever fails stays at the
+head of the queue.</li>
+</ul>
+<p>Tried on 2026-11-24 and dropped: checking a failing batch in halves and
+deleting the post that fails alone. Review ran it, and it deletes good
+posts:</p>
+<ul>
+<li>With <code>getProfiles</code> failing and <code>getPosts</code> working, the posts of authors
+due a re-read fail alone, and go.</li>
+<li>Against an AppView failing 30% of its requests it deleted seven good
+posts in twelve simulated hours, with <code>/health</code> saying ok.</li>
+<li>A deleted post doesn’t come back. Decision 0025 turned down deleting
+unread posts for the same reason.</li>
+</ul>
+<p>The direction that review pointed to, not built:</p>
+<ul>
+<li>A retry time per post, in its own column, that orders the queue and
+doubles with each failure. <code>bridge_next_check_at</code> stays as it is, so
+the feed’s rule (Decision 0025) still holds, and a post is only ever
+deleted by age.</li>
+<li><code>refreshAuthors</code> taking a failure per author: those authors stay
+unread and their posts unchecked this round, and everyone else is
+checked.</li>
+</ul>
+<p>It changes the queue’s order and adds a column, so it wants a plan entry
+before code. Two smaller things of the same kind: native ingest’s
+backfill stops at a record whose insert fails, so that account’s
+backfill stops there at every boot; and a subscription with no saved
+cursor doesn’t retry a failed event, because it reconnects at the live
+end.</p>
+<p>One more for the same design, found on 2026-11-27: the bridge qualifies
+posts whose video Bluesky doesn’t serve, because the AppView returns
+them like any other. One account had 134 qualified posts and none of
+that day’s sampled ones played (<code>backend.md</code>, Deferred). The poller
+already visits every post, so fetching the playlist there, or before a
+post qualifies, is where a check would go. It is a request to
+<code>video.bsky.app</code> per post, so it wants the same plan entry.</p>
+<h3 id="4-the-database-grows-with-the-bridge-resized-a-design-left"><a class="header" href="#4-the-database-grows-with-the-bridge-resized-a-design-left">4. The database grows with the bridge (resized; a design left)</a></h3>
+<p><code>backend.md</code> (Constraints) has the facts. In short:</p>
+<ul>
+<li><code>tortok-db</code> was resized on 2026-11-24, from 256 MB and a 1 GB volume to
+512 MB and 3 GB. The database (302 MB) now fits in memory, and the
+volume is 15% full. Before, Fly’s health check for it failed on I/O
+wait a few times an hour, and the volume was filling at about 20 MB a
+day towards the 90% at which Fly Postgres turns read-only.</li>
+<li>That buys months. <code>posts</code> levels off 30 days after switch-on
+(2026-12-13); <code>bridge_authors</code> and <code>labels</code> never do.</li>
+<li>The cause of most of the writing: every check rewrites the whole
+<code>posts</code> row and an entry in each of its indexes, because
+<code>bridge_next_check_at</code> is indexed. 2.8 million such updates in eight
+days.</li>
+</ul>
+<p>What to look at: <code>fly ssh console -a tortok-db -C "df -m /data"</code> now and
+then (415 MB used on 2026-11-24), and <code>fly checks list -a tortok-db</code>.</p>
+<p>Left to build: a narrow table for the poller’s queue, so a check stops
+rewriting the <code>posts</code> row; and pruning <code>bridge_authors</code> rows with no
+posts and <code>labels</code> for subjects no longer held. It belongs with
+follow-up 3’s retry time per post: both change the poller’s queue.</p>
+<h3 id="5-watch-the-bridge-in-production-ongoing-small"><a class="header" href="#5-watch-the-bridge-in-production-ongoing-small">5. Watch the bridge in production (ongoing, small)</a></h3>
+<p>What happened, in order. <code>backend.md</code> (atproto ingest) and the CHANGELOG
+hold what lasts of it.</p>
+<p>The silent connection, 2026-11-19 and 20:</p>
+<ul>
+<li>Jetstream closed the bridge’s socket at 16:10 UTC on the 19th. The
+client reconnected, got its 5-second rewind, and then nothing: the
+connection stayed open and silent for 26 hours. Native ingest, on its
+own socket, was fine.</li>
+<li>The first restart replayed the gap faster than the bridge could take
+it. The client reconnected every two seconds and lost 25 to 45 percent
+of the events it replayed, so the bridge was switched off on the
+machine for an hour (<code>fly machine update --env BRIDGE_ENABLED=false</code>).</li>
+<li>With PR #57 deployed, the cursor was put back to the stall point and
+the gap replayed again: 29 hours of posts in 2 hours 7 minutes, with
+no queue overflow. The hours that had been missing now hold what the
+same hours held on the three days before (17:00 on the 19th: 1,784,
+against 1,562, 1,847 and 1,735; the first replay had left 1,026).</li>
+<li>The replay left 35,000 posts waiting for their first check, and the
+feed ran hours behind until the poller had worked through them, two
+hours after the replay ended.</li>
+</ul>
+<p>The post that couldn’t be stored, 2026-11-22 to 24:</p>
+<ul>
+<li>At 12:18 UTC on the 22nd a Bluesky post with a NUL in its text made
+Postgres refuse the insert. The bridge tried that one event 83,615
+times, a connection every second and a half, and indexed nothing.</li>
+<li>At 00:30 UTC on the 24th Jetstream no longer held the event, and the
+bridge went on by itself. It replayed the 36 hours in 47 minutes. The
+12 minutes that had aged out with the event (12:18 to 12:30 on the
+22nd) are lost.</li>
+<li>The smoke check failed all 139 runs in that stretch with <code>bridge is stalled</code>. Nothing acted on it: the alert was an email to the repository
+owner, and no session was running. Since 2026-11-24 a failing check
+opens one issue labelled <code>smoke-failure</code>, and that starts a Claude Code
+scheduled task (“TorTok production watch”, in the owner’s claude.ai
+account) which looks into it and comments on the issue. The same task
+runs daily at 07:00 UTC. It has no access to Fly.</li>
+<li>PR #58 fixed it on the 24th.</li>
+</ul>
+<p>What to look at, and what isn’t covered yet:</p>
+<ul>
+<li><strong>Old logs.</strong> <code>fly logs</code> shows only the last 100 lines. Fly’s Grafana
+(<code>fly-metrics.net</code>, Explore, the VictoriaLogs source) keeps days of
+them, searchable; that is where the NUL was found.</li>
+<li>A <code>skipped</code> line in the log names an event the stream gave up on after
+three failures. More than 20 in an hour and the stream stops and says
+<code>stalled</code>: then the fault is in the service.</li>
+<li><code>/health</code> reports <code>ingest</code> and <code>bridge</code>, and the smoke check fails when
+either is <code>stalled</code>. It passes <code>bridge: off</code>: nothing compares the
+machine’s <code>BRIDGE_ENABLED</code> with <code>fly.toml</code>. A deploy resets it from
+<code>fly.toml</code>.</li>
+<li>Jetstream holds about 36 hours of events (36.3 measured on 2026-11-20;
+the second stall outlasted it by 12 minutes). A stall left longer
+loses posts for good.</li>
+<li>A <code>Query read timeout</code> or <code>connection timeout</code> in the log. One query
+timed out during the first replay and four connection attempts in the
+35 hours after it; each cost the stream about 2 s. They go with the
+database’s I/O pressure (follow-up 4).</li>
+<li>On 2026-11-24 the bridge held 224,740 posts, 41,000 of them served,
+and about 26,000 from each day.</li>
+<li>Off switch: <code>BRIDGE_ENABLED = "false"</code> in <code>backend/fly.toml</code>, then
+deploy.</li>
+</ul>
+<p>Drop this item once the bridge has run cleanly for a while.</p>
+<h3 id="6-a-create-a-bluesky-account-button-a-spike-step-then-a-decision"><a class="header" href="#6-a-create-a-bluesky-account-button-a-spike-step-then-a-decision">6. A “Create a Bluesky account” button (a spike step, then a decision)</a></h3>
+<p><a href="../architecture/decisions/0026-the-sign-in-screen-offers-to-create-a-bluesky-account.html">Decision 0026</a>
+is Proposed: the login screen opens Bluesky’s sign-up inside the OAuth
+flow (<code>prompt=create</code>) and the person comes back signed in. Its
+<a href="../architecture/decisions/spikes/creating-a-bluesky-account-inside-the-sign-in-flow.html">spike</a>
+is Open with one step left, Q3b: a real sign-up on <code>bsky.social</code>, which a
+person has to type.</p>
+<pre><code class="language-sh">SPIKE_OPEN=1 node scripts/oauth-signup-spike.mjs loopback
+# Opens Bluesky's sign-up in the browser. Finish it there.
+# Expect: "signed in: did=… handle=….bsky.social"
+</code></pre>
+<p>Then: record the result in the spike, resolve it, accept or rewrite
+Decision 0026, and add the build to the Phase 3 plan. When it is built
+(before Beta or after Unit 3) is not decided.</p>
+<h3 id="7-small-things-waiting-on-the-project-owner"><a class="header" href="#7-small-things-waiting-on-the-project-owner">7. Small things waiting on the project owner</a></h3>
+<p>Each was raised and has no answer yet:</p>
+<ul>
+<li>Protecting <code>main</code>, which is a repository setting.</li>
+<li>Allowing <code>appview.tortok.app</code> in the cloud environment the production
+watch runs in, so the watch can read <code>/health</code>.</li>
+<li>Asking TestMu support to switch on “Advance App Profiling”. Their docs
+say it is enabled per account.</li>
+<li>Accepting Decision 0018 (follow-up 1), and the test posts (follow-up 2).</li>
+</ul>
+<h3 id="8-what-the-docs-check-found-in-the-code-none-fixed-each-small"><a class="header" href="#8-what-the-docs-check-found-in-the-code-none-fixed-each-small">8. What the docs check found in the code (none fixed, each small)</a></h3>
+<p>Found on 2026-11-28 while checking the area docs against the code. Each
+is written down in the area doc named, under Constraints or Implementation
+status. None is fixed, and each wants a decision or a small pull request:</p>
+<ul>
+<li><strong>TorTok runs no TURN relay</strong>
+(<a href="../architecture/decisions/0027-tortok-runs-no-turn-relay.html">Decision 0027</a>,
+2026-11-28). The coturn image, the Fly app, the credentials route and
+the smoke check’s test of it are removed. Left: the app is to name its
+own STUN servers, Cloudflare’s among them (item 3, a few lines and a
+test). The removal was deployed on 2026-12-01, and <code>TURN_SECRET</code> came
+off <code>tortok-api</code> that day (<code>p2p-torrent.md</code>, Trackers and TURN).</li>
+<li><strong>The smoke check tests no native post in production.</strong> It takes its
+items from the 50 newest, and all 50 are bridged, so the <code>.torrent</code>,
+webseed and piece checks run on nothing and pass (<code>backend.md</code>,
+Deferred). Unit 3 will publish native posts into the same flood.</li>
+<li><strong>The seeding gate is lost after a trip to the background.</strong> A phone on
+mobile data or low battery then holds a torrent for every video
+watched. The byte budget also counts 2 MiB a second, so a phone holds
+three test clips, not five. Read from the code, not reproduced; no test
+covers <code>seedPolicy.ts</code> (<code>p2p-torrent.md</code>, Client seeding policy).</li>
+<li><strong>A native record dated in the future sits at the top of the feed</strong>,
+and any atproto client can write one today (<code>backend.md</code>, Constraints;
+<code>moderation.md</code>).</li>
+<li><strong>The app doesn’t check a <code>.torrent</code> against the record’s <code>infoHash</code></strong>,
+which Decision 0020 item 2 asks for (<code>p2p-torrent.md</code>, Implementation
+status).</li>
+<li><strong>Blobs can’t be loaded as images from another web origin</strong>, because
+<code>helmet</code>’s default <code>Cross-Origin-Resource-Policy: same-origin</code> is on
+them. It matters when the web build is hosted (<code>backend.md</code>,
+Constraints).</li>
+<li><strong>On web the torrent engine starts all the same</strong>, through prefetch and
+the seeding policy, and what it adds is never removed. Web sign-in also
+looks unable to finish. Neither was watched in a browser (<code>client.md</code>,
+Web; <code>auth-signup.md</code>, Deferred).</li>
+<li><strong>Leftovers in production:</strong> a Postgres image update Fly offers
+(<code>infrastructure.md</code>, Deferred). The unused secrets came off
+<code>tortok-api</code> on 2026-12-01.</li>
+</ul>
+<h2 id="critical-context"><a class="header" href="#critical-context">Critical context</a></h2>
+<ul>
+<li><strong>Rented phones</strong> (TestMu AI, once LambdaTest). The account holds one
+build, <code>tortok-perf-warm2.apk</code>, and its API keys are in the repo’s
+<code>.env</code>. No doc says how a session is driven. Start one at
+<code>applive.lambdatest.com/app</code>. A swipe needs stepped pointer and mouse
+events on the stream’s <code>video</code> element. In Device Logs, pick the app
+and type the text filter before the lines arrive, because the filter
+shows only later lines. End with “End Session”, then “Save &amp; End
+Session”. The phones send the app’s HTTP through the rental’s proxy,
+loopback included.</li>
+<li><strong>Local leftovers.</strong> <code>tortok/android/build/perf-tmp</code> (43 MB) is the
+perf build’s Metro cache. About twenty local branches belong to
+rebase-merged pull requests, which git lists as unmerged; they weren’t
+checked one by one.</li>
+<li><strong>Local iOS Detox doesn’t build on this Mac</strong>: the Pods are out of step with
+the lockfile (<code>RNReanimated</code>/<code>RNWorklets</code> sources missing). It needs
+<code>npx expo prebuild</code> in <code>tortok/</code>, not yet run. CI’s Detox is the
+authoritative run meanwhile. <code>npm ci</code> was run in the repo root and
+<code>tortok/</code>, and <code>tortok/ios/.xcode.env.local</code> now points at
+<code>/opt/homebrew/bin/node</code>.</li>
+<li><strong>The e2e build installed on the iPhone 17 Pro simulator is stale.</strong> It
+was built 2026-11-13 01:24, a minute before that <code>npm ci</code> re-applied the
+<code>bittorrent-tracker</code> patch, so it crashes (<code>Cannot read property 'protocol' of undefined</code>) when it first adds a torrent with a <code>ws://</code>
+tracker, which is the local backend’s default. Start the backend with
+<code>TRACKER_URLS=wss://tortok-tracker.fly.dev</code> to use that build, or rebuild.</li>
+<li><strong>Backend tests that touch the DB must import <code>../db</code> dynamically, after
+<code>createTestDb()</code></strong>. A static import once truncated the dev DB; the Jest
+guard in <code>db/index.ts</code> now fails such a test instead.</li>
+<li><strong>Submit handlers read the event’s text</strong>, not component state
+(<code>e.nativeEvent.text</code>): Detox’s <code>replaceText</code> + <code>tapReturnKey</code> beats the
+re-render. <code>tortok/e2e/helpers.ts</code> <code>fill</code> says so.</li>
+</ul>
+<h2 id="references"><a class="header" href="#references">References</a></h2>
+<ul>
+<li><a href="../plans/phase-3-atproto.html"><code>phase-3-atproto.md</code></a> — Unit 2.5 (the open note under step 22) and Unit 3</li>
+<li><a href="../architecture/backend.html"><code>backend.md</code></a> — the bridge as built, its tests, the public domain and the smoke check</li>
+<li><a href="../architecture/infrastructure.html"><code>infrastructure.md</code></a> — what runs where, and how to watch production</li>
+<li><a href="../architecture/federation.html"><code>federation.md</code></a>, <a href="../architecture/auth-signup.html"><code>auth-signup.md</code></a> — written in full this session</li>
+<li><a href="../architecture/decisions/0023-bridged-bluesky-posts-what-the-v1-bridge-indexes.html">Decision 0023</a>, <a href="../architecture/decisions/0010-bluesky-video-bridge.html">Decision 0010</a></li>
+<li><a href="../architecture/decisions/spikes/does-the-feed-start-quickly-and-play-smoothly-on-real-android-phones.html">The playback spike</a> and <a href="../architecture/client.html"><code>client.md</code></a> (Testing) — the phone measurements and the build that makes them</li>
+<li><a href="../architecture/open-problems/cross-deployment-transport.html"><code>cross-deployment-transport.md</code></a> — piece size and the content key layout, open until Unit 3</li>
+</ul>
+<h2 id="migration-note"><a class="header" href="#migration-note">Migration note</a></h2>
+<ul>
+<li>Follow-up 1 → the area docs hold what was written. The two findings
+for Unit 3 are in <code>moderation.md</code> (Deferred) and belong in Unit 3’s
+scope when it is confirmed.</li>
+<li>Follow-up 2 → the choices become a decision record, which also closes
+the two items <code>cross-deployment-transport.md</code> holds open. The encoder
+question becomes a spike. The plan’s Unit 3 gains the four missing
+pieces once its scope is confirmed.</li>
+<li>Follow-up 3 → <code>backend.md</code> has it under Deferred, with why deleting
+was dropped; the design wants a plan entry in the Phase 3 plan.</li>
+<li>Follow-up 4 → <code>backend.md</code> (Constraints and Deferred) has the facts
+and the resize. The design part wants a plan entry, or a decision if
+the queue moves to its own table.</li>
+<li>Follow-up 5 → both incidents and their fixes are in <code>backend.md</code> and
+the CHANGELOG; the counts are a snapshot and go with the handoff.</li>
+<li>Follow-up 6 → the spike record and Decision 0026 hold it; once the
+decision is accepted, the Phase 3 plan gets the build as a unit.</li>
+<li>Follow-up 7 → nothing to migrate; each item goes when it is answered.</li>
+<li>Follow-up 8 → each finding is already in its area doc. An item goes
+from this list when it is fixed or given a plan entry.</li>
+<li>Critical context: the two iOS notes go when prebuild is run; the test
+notes are already in code comments; the rented-phone notes go to
+<code>client.md</code> (Testing) at the next phone run.</li>
+<li>Then <code>git rm docs/handoffs/bluesky-bridge-handoff.md</code>, once the bridge
+has run cleanly for a few days, the sign-up step is done or
+rescheduled, and follow-up 2 has its homes.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../docs/architecture/open-problems/view-counting.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../CLAUDE.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../docs/architecture/open-problems/view-counting.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../CLAUDE.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

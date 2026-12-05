@@ -1,0 +1,344 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>P2P &amp; torrent engine - TorTok</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../docs/scripts/site-dfe11b68.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-98e7ff13.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-2a130d53.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">TorTok</h1>
+
+                    <div class="right-buttons">
+                        <a href="https://github.com/robtaylor/tortok" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="p2p--torrent-engine"><a class="header" href="#p2p--torrent-engine">P2P &amp; torrent engine</a></h1>
+<p>This page covers how a TorTok video’s bytes get from where they’re stored to the player. A native post is delivered as a torrent: the video is cut into pieces, each with a hash to check it against, so the app can take pieces from other viewers and from a plain HTTP copy at the same time. Viewers pass on what they’ve just watched, which is the peer-to-peer (P2P) part, and the HTTP copy keeps a video playing when no other viewer has it.</p>
+<p><em>This page gives the design of video delivery: its parts, what each promises, and what the code can’t tell you. For how a part works, read the source each section names. The reasons are in the <a href="#decisions-behind-this">decisions</a> at the end, what isn’t built yet is under <a href="#implementation-status">Implementation status</a>, and terms such as webseed and tracker are in the <a href="../glossary.html">glossary</a>.</em></p>
+<h2 id="in-short"><a class="header" href="#in-short">In short</a></h2>
+<ul>
+<li><strong>Only native posts use the torrent engine.</strong> A post bridged from Bluesky plays over plain HTTP (<a href="client.html#feed-and-player">client</a>).</li>
+<li><strong>On a phone the video is downloaded by WebTorrent</strong>, a BitTorrent library, and served to the player by a small HTTP server on the phone (<a href="#torrent-engine">Torrent engine</a>).</li>
+<li><strong>A record names its video by hash alone</strong>, and the AppView supplies a webseed, an HTTP copy of the file, which is enough on its own (<a href="#content-origin-and-webseed">Content origin and webseed</a>).</li>
+<li><strong>TorTok runs one tracker</strong>, which introduces viewers of a video to each other, and no seeder or relay (<a href="#trackers-and-turn">Trackers and TURN</a>).</li>
+<li><strong>A phone passes on only what it has just watched</strong>, in the foreground, on Wi-Fi and with enough battery (<a href="#client-seeding-policy">Client seeding policy</a>).</li>
+<li><strong>On web the browser plays the webseed over plain HTTP</strong> (<a href="#on-web">On web</a>).</li>
+<li><strong>A phone has no fallback when the engine fails</strong>: the post stays on its poster (<a href="#implementation-status">Implementation status</a>).</li>
+<li><strong>Peer delivery is measured only between simulators</strong>, never between real phones (<a href="#device-testing">Device testing</a>).</li>
+</ul>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="diagrams/playback-path.svg" alt="How a native post’s bytes reach the player: the feed item, the torrent manager, WebTorrent, the loopback bridge and the player, and the four places bytes come from"><span class="img-wrapper"><img src="diagrams/playback-path.svg" alt="How a native post’s bytes reach the player: the feed item, the torrent manager, WebTorrent, the loopback bridge and the player, and the four places bytes come from"></span></label></p>
+<p><em>A native post on iOS or Android, from the feed item to the player. Source: <a href="diagrams/playback-path.d2"><code>diagrams/playback-path.d2</code></a>.</em></p>
+<h2 id="torrent-engine"><a class="header" href="#torrent-engine">Torrent engine</a></h2>
+<p>TorTok uses <strong>WebTorrent end to end</strong> (Decision 0001): a BitTorrent library in JavaScript whose peers connect over WebRTC, the peer-to-peer connection built into browsers. The app’s code is in <code>tortok/lib/webtorrent/</code>, and <code>client.ts</code> is the torrent manager. What it promises:</p>
+<ul>
+<li><strong>A torrent is added from its <code>.torrent</code> file</strong>, its full description, fetched from the AppView’s blob route (Decision 0020), and only if its info hash is the one in the signed record. When that doesn’t load or doesn’t match, the manager uses the magnet link, a short link that names the torrent by that hash.</li>
+<li><strong>Every source comes from the AppView</strong>: its trackers and webseeds for the feed item (Decisions 0022 and 0028). Pieces come from the webseeds and from other viewers at the same time.</li>
+<li><strong>The player’s URL waits for the torrent’s first bytes</strong>, up to a time limit. Without that wait the bridge would serve an empty stream.</li>
+<li><strong>A torrent stays for as long as something holds it</strong>: the active item, prefetch for the items either side of it, or the seeding policy. It is removed, with its pieces, soon after its last hold goes.</li>
+<li><strong>Pieces are kept in memory</strong>, and nothing survives a launch.</li>
+<li><strong>A torrent is downloaded whole once it is added.</strong> Prefetch’s read decides which pieces come first; it doesn’t limit what is downloaded.</li>
+</ul>
+<h3 id="the-bridge"><a class="header" href="#the-bridge">The bridge</a></h3>
+<p>A video player loads URLs, not torrents. So on iOS and Android the app runs a small HTTP server on <code>127.0.0.1</code>, the loopback address that only the phone itself can reach, at a port the system picks, and gives the player a URL on it. The code calls it the bridge (<code>bridge.native.ts</code>). It is a different thing from the Bluesky bridge.</p>
+<ul>
+<li><strong>Serving costs the JavaScript thread</strong>, the one thread the app’s own code runs on. So the bridge writes a little at a time and waits for the socket to take each write (<a href="decisions/spikes/does-the-feed-start-quickly-and-play-smoothly-on-real-android-phones.html">the playback spike</a>).</li>
+<li><strong>Android sends requests for loopback addresses to a proxy</strong>, when the network or a VPN sets one, and a proxy can’t reach an address on the phone. So the <code>expo-video</code> patch in <code>tortok/patches/</code> has the player skip the proxy for a source on the phone, and prefetch reads the torrent’s file directly, with no request. The patch takes effect only because <code>tortok/package.json</code> has that module built from source. iOS hasn’t been checked.</li>
+</ul>
+<h3 id="polyfills-on-hermes"><a class="header" href="#polyfills-on-hermes">Polyfills on Hermes</a></h3>
+<p>Hermes, the JavaScript engine the app runs on, lacks built-ins a browser has, and <code>polyfills.native.ts</code> stands in for them. Without its <code>self</code> shim and <code>AbortSignal.timeout</code>, webseed fetches fall back to a slow WebRTC path.</p>
+<h3 id="on-web"><a class="header" href="#on-web">On web</a></h3>
+<p>On web the engine isn’t in the playback path: <code>useP2PUrl.ts</code> returns the magnet’s first webseed, else the AppView’s first extra one. No Service Worker streamer is built.</p>
+<h2 id="content-origin-and-webseed"><a class="header" href="#content-origin-and-webseed">Content origin and webseed</a></h2>
+<p>The content origin is the HTTP copy of every video, at <code>/v/&lt;infohash&gt;</code>. A record names no host: the AppView lists that address on each of its origins as a <strong>webseed</strong> for the feed item, so the client pulls pieces over HTTP when no peers are available (<a href="decisions/0028-a-record-names-its-video-by-hash-alone-the-appview-supplies-its-sources.html">Decision 0028</a>). A mirror that copies the origin’s paths can be listed beside it. That is sufficient on its own: with no seeder and no tracker, a client downloads complete, verified content (<a href="decisions/spikes/webseed-only-origin.html">webseed-only spike</a>). TorTok runs no origin seeder, meaning no always-on peer of its own.</p>
+<p>In production the origin is Cloudflare <strong>R2</strong>, an object store, served through the bucket’s custom domain <code>content.tortok.net</code> behind Cloudflare’s cache (Decision 0008).</p>
+<ul>
+<li><strong>It answers byte ranges</strong>, and allows <code>GET</code> from any web origin with the range headers exposed (checked 2026-11-28).</li>
+<li><strong>The hostname is the AppView’s choice</strong>, not the record’s, so it can change without any record changing.</li>
+</ul>
+<p>Locally <code>test-content/seeder.mjs</code> stands in for the origin (<a href="infrastructure.html#local-stacks">infrastructure</a>).</p>
+<p>Two rules decide whether a webseed works for a torrent:</p>
+<ul>
+<li><strong>A single-file torrent’s webseed is the file’s URL.</strong> A directory torrent’s is the <em>parent</em> of the torrent directory, because WebTorrent appends <code>&lt;name&gt;/&lt;file&gt;</code>.</li>
+<li><strong>A torrent built for a file never sets the <code>name:</code> option.</strong> The default fs-chunk-store resolves pieces by torrent name, so a name that differs from the file’s basename makes every piece read fail (<code>buildClipTorrent()</code> in <code>scripts/lib/test-clips.mjs</code>).</li>
+</ul>
+<h2 id="trackers-and-turn"><a class="header" href="#trackers-and-turn">Trackers and TURN</a></h2>
+<p>A tracker is a server that the viewers of a torrent report to, so that it can introduce them to each other. TorTok runs its own (<code>tracker/server.js</code>, the layer Decision 0008 calls L3), and TorTok’s torrents announce to no public tracker. The <a href="decisions/spikes/phase-2-p2p-offload.html">Phase 2 spike</a> records why.</p>
+<ul>
+<li><strong>It is the Fly app <code>tortok-tracker</code></strong>, reached as <code>wss://tortok-tracker.fly.dev</code> and deployed by hand (<a href="infrastructure.html">infrastructure</a>). It accepts announces for any torrent.</li>
+<li><strong>No test exercises <code>tracker/server.js</code>.</strong> The local stacks run a different file, <code>test-content/tracker.mjs</code>.</li>
+<li><strong>The rule against public trackers is about TorTok’s own torrents.</strong> The client announces to every tracker a record names, and fetches from any webseed it names.</li>
+</ul>
+<h3 id="getting-through-nat"><a class="header" href="#getting-through-nat">Getting through NAT</a></h3>
+<ul>
+<li><strong>NAT traversal uses other people’s STUN servers.</strong> A STUN server tells a device behind a NAT, a router that shares one public address among many devices, how it looks from outside. The app makes its WebTorrent client with no options, so WebRTC gets the peer library’s defaults: Google’s and Twilio’s public STUN, and no TURN (<code>@thaunknown/simple-peer</code>). TorTok has no account or agreement with either. The app is to name its own (<a href="decisions/0027-tortok-runs-no-turn-relay.html">Decision 0027</a>, item 3), and doesn’t yet.</li>
+<li><strong>TorTok runs no TURN relay</strong>, the server that carries the traffic of two devices that can’t connect directly (<a href="decisions/0027-tortok-runs-no-turn-relay.html">Decision 0027</a>). Two such phones exchange no pieces, and each plays from the webseed.</li>
+</ul>
+<h2 id="client-seeding-policy"><a class="header" href="#client-seeding-policy">Client seeding policy</a></h2>
+<p>Seeding is uploading pieces of a video to other viewers. The client seeds back what it has recently watched, by keeping a hold on each torrent after the viewer has moved on (<code>seedPolicy.ts</code>, <code>useSeedPolicy.ts</code>). Decision 0009’s policy bounds it: a phone holds a few torrents, each for a limited time and within a byte budget, and seeds only in the foreground, on Wi-Fi and with enough battery. The numbers are in the code, and are starting guesses.</p>
+<p>Where the code falls short of the policy, each read from the code and none measured:</p>
+<ul>
+<li><strong>The Wi-Fi and battery gate is lost after a trip to the background.</strong> Leaving the foreground clears the policy’s paused flag, and coming back doesn’t ask the conditions again. A phone that stays on mobile data or low on battery then holds a torrent for every video watched from its first return.</li>
+<li><strong>The budget counts an estimate, not bytes</strong>: a video’s duration times a fixed bitrate. A 2.9 MB test clip counts as 40 MiB.</li>
+<li><strong>No test covers <code>seedPolicy.ts</code>.</strong></li>
+</ul>
+<h2 id="device-testing"><a class="header" href="#device-testing">Device testing</a></h2>
+<p>Decision 0014 sets three tiers of testing on devices, and Decisions 0015, 0016 and 0021 revise where and how they run. Where each stands:</p>
+<ul>
+<li><strong>Tier 1, the regression gate on emulators: part built.</strong> The Detox suite runs on every pull request that changes code (<a href="client.html#testing">client</a>), but no test has two emulators peer, and none asserts anything about peers.</li>
+<li><strong>Tier 2, playback on one real device: answered once, by hand</strong>, on rented Android phones (<a href="decisions/spikes/does-the-feed-start-quickly-and-play-smoothly-on-real-android-phones.html">the playback spike</a>). Nothing runs it again, and iOS wasn’t measured.</li>
+<li><strong>Tier 3, P2P between real devices on LambdaTest/TestMu (Decision 0015): not set up.</strong></li>
+</ul>
+<h2 id="implementation-status"><a class="header" href="#implementation-status">Implementation status</a></h2>
+<p><strong>Implemented:</strong> WebTorrent playback through the bridge, prefetch and the seeding policy on iOS and Android (<code>tortok/lib/webtorrent/</code>), webseeds on R2, and TorTok’s own tracker (<code>tracker/</code>).</p>
+<p><strong>Deferred:</strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Part</th><th>Gap</th><th>Tracking</th></tr>
+</thead>
+<tbody>
+<tr><td>Fallback on native</td><td>When the engine is off (<code>EXPO_PUBLIC_USE_P2P=0</code>), fails to start, or can’t add a torrent, a native post stays on its poster. Nothing plays the webseed directly on iOS or Android.</td><td>None yet</td></tr>
+<tr><td>The app’s own STUN servers</td><td>Decided and not built (<a href="#trackers-and-turn">Trackers and TURN</a>).</td><td><a href="decisions/0027-tortok-runs-no-turn-relay.html">Decision 0027</a>, item 3</td></tr>
+<tr><td>Sources across deployments</td><td>Open: mirrors or seeders, and with that whether TorTok runs an always-on peer at all; the content key layout; and piece size.</td><td><a href="open-problems/cross-deployment-transport.html"><code>cross-deployment-transport.md</code></a></td></tr>
+<tr><td>Seeding policy</td><td>The shortfalls under <a href="#client-seeding-policy">Client seeding policy</a>.</td><td><a href="../plans/phase-3-atproto.html#not-in-any-unit">Phase 3 plan</a>, for the gate</td></tr>
+<tr><td>Torrents on web</td><td>Prefetch and the seeding policy add torrents on web, where nothing plays or removes them, so the web seeding rules govern nothing.</td><td><a href="client.html#web">client</a></td></tr>
+<tr><td>Device testing</td><td>Only tier 1’s Detox half runs (<a href="#device-testing">Device testing</a>). The one measurement, 89–91% of bytes from peers, was two simulators on one machine (<a href="decisions/spikes/phase-2-p2p-offload.html">Phase 2 spike</a>). Whether phones seed reliably behind real NAT, and what share peers deliver there, hasn’t been measured.</td><td>Decisions 0014 and 0015</td></tr>
+<tr><td>Battery cost of seeding</td><td>Not measured. The only figures are pre-tortok operator reports for libtorrent clients: 15–25% per seeding hour uncontrolled, 5–8% gated on battery above 50%, and 2–3% seeding only the playing video.</td><td><a href="decisions/0009-client-seeding-policy.html">Decision 0009</a> names the fallback</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="decisions-behind-this"><a class="header" href="#decisions-behind-this">Decisions behind this</a></h2>
+<ul>
+<li><a href="decisions/0001-webtorrent-end-to-end.html">Decision 0001</a> — torrent engine is WebTorrent, end to end.</li>
+<li><a href="decisions/0008-seeder-storage-cdn.html">Decision 0008</a> — seeder, storage, and CDN infrastructure (R2 origin, four layers).</li>
+<li><a href="decisions/0009-client-seeding-policy.html">Decision 0009</a> — Phase 2 client seeding scope and policy.</li>
+<li><a href="decisions/0018-content-origin-mp4-webseeds.html">Decision 0018</a> — one MP4 per video on R2 as the webseed; no origin seeder.</li>
+<li><a href="decisions/0028-a-record-names-its-video-by-hash-alone-the-appview-supplies-its-sources.html">Decision 0028</a> — a record names its video by hash alone, files are stored under that hash, and the AppView supplies every source.</li>
+<li><a href="decisions/0020-torrent-metadata-as-pds-blob.html">Decision 0020</a> — posts carry their <code>.torrent</code> as a PDS blob, so they start with no peer.</li>
+<li><a href="decisions/0022-clients-learn-extra-video-sources-from-their-appview.html">Decision 0022</a> — each feed item lists extra webseeds and trackers from the AppView, merged into WebTorrent.</li>
+<li><a href="decisions/0014-device-testing-strategy.html">Decision 0014</a> — device testing strategy (three tiers).</li>
+<li><a href="decisions/0015-tier3-p2p-testing-lambdatest.html">Decision 0015</a> — tier-3 real-device P2P testing on LambdaTest/TestMu.</li>
+<li><a href="decisions/0016-testing-strategy-where-each-kind-of-test-lives.html">Decision 0016</a> — testing strategy: tier 1 as the primary regression gate, integration tests for new backend code, no legacy-backend backfill.</li>
+<li><a href="decisions/0021-e2e-on-hosted-runners.html">Decision 0021</a> — tier 1’s Detox suite runs on GitHub-hosted simulators and emulators, not self-hosted ones.</li>
+<li><a href="decisions/0027-tortok-runs-no-turn-relay.html">Decision 0027</a> — no TURN relay; Cloudflare’s if one is needed; the app names its own STUN servers.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../docs/architecture/backend.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../docs/architecture/auth-signup.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../docs/architecture/backend.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../docs/architecture/auth-signup.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

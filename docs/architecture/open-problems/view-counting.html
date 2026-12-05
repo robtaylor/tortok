@@ -1,0 +1,543 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>View counting and creator monetization - TorTok</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../../css/chrome-d279d366.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../../docs/scripts/site-dfe11b68.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../../searchindex-98e7ff13.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../../toc-2a130d53.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">TorTok</h1>
+
+                    <div class="right-buttons">
+                        <a href="https://github.com/robtaylor/tortok" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="open-problem-view-counting-and-creator-monetization"><a class="header" href="#open-problem-view-counting-and-creator-monetization">Open problem: View counting and creator monetization</a></h1>
+<p><strong>Status:</strong> Unresolved. Problem statement + six candidate approaches.
+<strong>Must resolve by:</strong> Phase 4, if the feed ranks on views. (The AppView
+cutover that once marked this landed early, on 2026-11-13.) Under the external-monetization model decided in
+<code>monetization.md</code>, this is <em>the</em> signal TorTok provides to creators
+so they can sell external sponsorships — weak view counts don’t mean
+weak monetization, they mean no monetization, because creators can’t
+sell deals on numbers nobody trusts. Treat this as something creators’ income depends on.
+<strong>Blocks:</strong> any feed ranking that uses views; any creator’s ability
+to negotiate external sponsorships using our numbers; any federated
+pool→payout formula that distributes by view share.
+<strong>Related decision records:</strong> Decision 0002 (AT Protocol federation), Decision 0005 (AppView), Decision 0003 and Decision 0019 (identity; no accounts or keys of TorTok’s own), Decision 0007 (spam prevention), Decision 0011 (monetization), Decision 0013 (moderation), Decision 0017 (the AppView’s database is a rebuildable index).
+<strong>Related open problems:</strong> <code>monetization.md</code> (the central reason this
+problem matters); <code>signed-out-feed.md</code> (whether views can come
+from people who haven’t signed in).</p>
+<p>This page is about how TorTok could count a video’s views in a way
+creators and sponsors can trust. Nothing counts views today. It’s open
+because much of a video travels between viewers’ phones, where no server
+can count it, and because TorTok doesn’t want a record of what each
+person watches.</p>
+<h2 id="the-problem"><a class="header" href="#the-problem">The problem</a></h2>
+<p>In a P2P video platform, view data flows peer-to-peer — not through
+a server that can count them. A trustworthy view count has to satisfy
+several adversarial constraints simultaneously:</p>
+<ul>
+<li><strong>Fraud resistance.</strong> Fake views, botting, and Sybil attacks, where
+one person poses as many accounts. If ranking or payment depends on
+views, the incentive to cheat is proportional to the reward.</li>
+<li><strong>Privacy.</strong> We should not reveal what individual users watch.
+“User X viewed video Y at timestamp Z” is not data we want to hold,
+and definitely not data we want to federate.</li>
+<li><strong>Decentralization.</strong> No single-point-of-truth counter. If we rely
+on our AppView as the authoritative counter, we’ve reintroduced the
+central-authority failure mode AT Protocol was supposed to avoid.</li>
+<li><strong>Scalability.</strong> Millions of views per day at steady state. Cost
+per view must be fractions of a cent.</li>
+<li><strong>Verifiability.</strong> Anyone should be able to audit the aggregate
+count, even if they can’t see individual events.</li>
+<li><strong>Mobile constraints.</strong> Clients are phones that spend most of their
+time in background or offline. Any scheme requiring always-on
+client cooperation is dead on arrival.</li>
+</ul>
+<h2 id="candidate-approaches"><a class="header" href="#candidate-approaches">Candidate approaches</a></h2>
+<p>These are six genuinely different designs. Each has known failure
+modes; we need to pick one (or a hybrid) with eyes open.</p>
+<h3 id="1-server-side-attestation-with-heuristics-simplest"><a class="header" href="#1-server-side-attestation-with-heuristics-simplest">1. Server-side attestation with heuristics (simplest)</a></h3>
+<p>Client emits a signed “I watched this” event to our AppView. Server
+counts. Heuristics filter obvious fraud.</p>
+<ul>
+<li><strong>Minimum watch threshold:</strong> event only counted if <code>watchedMs ≥ 3000</code> (3 seconds).</li>
+<li><strong>Per-user per-video rate limit:</strong> 1 view per user per video per
+hour.</li>
+<li><strong>Per-IP rate limit:</strong> cap total views per IP per minute.</li>
+<li><strong>Account-age filter:</strong> views from accounts younger than 24 hours
+carry reduced weight.</li>
+</ul>
+<p><strong>Pros.</strong> Dead simple. Cheap. Easy to tune. Same pattern every major
+platform uses under the hood.</p>
+<p><strong>Cons.</strong> We are the counter. If we say a view happened, the network
+has to trust us. Federation partners get a count from our AppView and
+can’t verify it independently. Creators have no recourse if they
+suspect we’re gaming the numbers.</p>
+<h3 id="2-cryptographic-chunk-download-proof"><a class="header" href="#2-cryptographic-chunk-download-proof">2. Cryptographic chunk-download proof</a></h3>
+<p>Client proves it actually downloaded enough of the video’s BitTorrent
+chunks to count as a view. The proof is a signed statement: “I have
+pieces 0–N of infohash X, timestamp Y.”</p>
+<ul>
+<li><strong>Threshold:</strong> 80% of chunks downloaded within the expected
+duration window counts as a view.</li>
+<li><strong>Freshness:</strong> proof is valid for 5 minutes, so a single proof
+can’t be replayed indefinitely.</li>
+<li><strong>Aggregation:</strong> our AppView collects proofs and publishes a
+Merkle root of the view set; anyone can verify a view is in the
+set.</li>
+</ul>
+<p><strong>Pros.</strong> Actually connects “view” to “bytes received.” Hard to fake
+without doing the bandwidth work. Verifiable.</p>
+<p><strong>Cons.</strong> Complexity. A user can still run N headless clients. The
+chunk proof verifies bandwidth, not intent.</p>
+<h3 id="3-swarm-attestation"><a class="header" href="#3-swarm-attestation">3. Swarm attestation</a></h3>
+<p>Peers in the WebTorrent swarm attest to each other’s participation.
+If five independent peers say “yes, this peer pulled pieces from me,”
+that’s a view.</p>
+<ul>
+<li><strong>Quorum:</strong> N peer signatures required (N = 3–5 depending on swarm
+size).</li>
+<li><strong>Sybil resistance:</strong> peer identity has to be tied to something
+harder to fake than a random keypair. <strong>Unresolved.</strong> Without this,
+swarm attestation collapses to “an attacker spins up N peers of
+their own and attests to themselves.”</li>
+</ul>
+<p><strong>Pros.</strong> Fully decentralized. No trusted counter.</p>
+<p><strong>Cons.</strong> Everything here depends on resisting Sybil attacks, and
+that’s unsolved. This approach is
+unsafe until we have a credible Sybil-resistance answer, which
+probably means tying peer identity to the atproto DID + rotation key,
+which means accounts whose keys their PDS holds, as on <code>bsky.social</code>,
+weaken the property. Deferred.</p>
+<h3 id="4-blockchain-settlement-layer"><a class="header" href="#4-blockchain-settlement-layer">4. Blockchain settlement layer</a></h3>
+<p>Views get logged as transactions on a cheap L2 chain; counts are
+derivable from chain state; creator payments settle directly from
+the same state.</p>
+<p><strong>Pros.</strong> Auditability by construction.</p>
+<p><strong>Cons.</strong> Adds a chain to our stack. Premature. If monetization
+becomes the product, this deserves a real evaluation — but not now.
+Documented only so future-us doesn’t forget it was on the table.</p>
+<h3 id="5-show-no-view-counts"><a class="header" href="#5-show-no-view-counts">5. Show no view counts</a></h3>
+<p>Count views privately for ranking, show creators their own numbers, and
+publish nothing. This is what Bluesky does (see below).</p>
+<p><strong>Pros.</strong> No public number to game, no trust question for other AppViews.</p>
+<p><strong>Cons.</strong> Gives creators nothing third parties can rely on, which breaks
+the external-sponsorship model in <code>monetization.md</code>. Viable only if
+monetization stops depending on views.</p>
+<h3 id="6-anonymous-view-tokens"><a class="header" href="#6-anonymous-view-tokens">6. Anonymous view tokens</a></h3>
+<p>Make views as verifiable as likes without revealing who watched, using
+anonymous tokens, the pattern behind Privacy Pass (IETF RFCs 9576–9578).</p>
+<ol>
+<li>An issuer gives each logged-in account a capped batch of view tokens
+(say N per day). The issuer knows which account received tokens, but
+blind signatures stop it recognising them later.</li>
+<li>When the client counts a view, it spends one token tagged with the
+post’s at-uri. No DID is attached. The issuer’s signature proves the
+token is genuine.</li>
+<li>Spent tokens are published. They identify nobody, so any AppView or
+funder can recount a post’s views, verify every signature and reject
+double-spends.</li>
+</ol>
+<p>The transport can be <code>sendInteractions</code> (see below) with a TorTok event
+such as <code>#interactionWatched</code> carrying the token instead of the caller’s
+DID. Clients spend tokens in batches at random delays, so timing can’t link
+a token to the IP address that fetched the video. Approach 2’s
+chunk-download proof can ride inside the token, so a token proves bytes
+were received as well as that an account existed.</p>
+<p>Tokens prove a real <em>account</em>, not a real <em>person</em>. That puts views at the
+same level as likes and as fake-account resistance on Instagram or TikTok,
+which is an acceptable target. The atproto-specific difference is that
+anyone can run a PDS and mint accounts without any signup friction, so the
+defence sits in issuance policy: which accounts get tokens, and how many.
+Options include caps per PDS host, account age or activity, labels from
+trusted labelers (Decision 0013), and full allowances only for hosts with
+real signup checks.</p>
+<p>Counting becomes a choice made by whoever consumes the count. Because spent
+tokens are public, a funder (an external sponsor, or the fan pool of
+Decision 0011) recounts under its own trust policy, for example accepting
+only tokens from <code>bsky.social</code> and hosts it has vetted. To make that
+possible after spending, the issuer signs with a separate key per trust
+tier, and a funder chooses which keys it accepts. Tiers, not per-host keys:
+a small host with its own key would shrink its users’ anonymity set to a
+handful of people.</p>
+<p>Volume is the main unsolved cost. A publicly verifiable token is roughly
+300 bytes (mostly an RSA-2048 signature), so 100k daily users watching 50
+videos each spend 5M tokens, about 1.5 GB, a day. Storing that is cheap
+(a few dollars a month per year of logs on R2). Verifying it all is not, so
+the design avoids anyone having to:</p>
+<ul>
+<li>Shard the published log by post, so a funder fetches only the posts it
+pays on.</li>
+<li>Rotate issuer keys per epoch (e.g. daily). A token is valid only in its
+epoch, so double-spend checks cover one epoch’s set and old epochs can be
+archived.</li>
+<li>Publish per-post counts and a Merkle root per epoch. Auditors check
+random samples with inclusion proofs, which catches inflation with high
+probability; anyone wanting certainty fetches a post’s full shard.</li>
+</ul>
+<p>The log format, where it is published, and how auditors fetch a shard are
+still open.</p>
+<p>A hosted service that sells funders verified stats from these logs is a
+possible TorTok income stream; see “Other mechanisms” in
+<a href="monetization.html"><code>monetization.md</code></a>.</p>
+<p><strong>Pros.</strong> Meets the privacy, verifiability and decentralisation
+constraints together. Each funder sets its own trust policy instead of
+trusting TorTok’s number. Builds on standardised cryptography.</p>
+<p><strong>Cons.</strong> Issuers are trusted not to mint tokens for accounts they
+invented (several issuers, or PDS-run issuance, spread that trust). A
+blind-signature issuer is a new service to run. The issuance policy is
+real anti-abuse work, the same work Bluesky’s AppView does for likes and
+replies.</p>
+<h2 id="prior-art-in-at-protocol-checked-2026-11-09"><a class="header" href="#prior-art-in-at-protocol-checked-2026-11-09">Prior art in AT Protocol (checked 2026-11-09)</a></h2>
+<p>Bluesky has no view counts anywhere in the protocol. A post view
+(<code>app.bsky.feed.defs#postView</code>) carries like, reply, repost, quote and
+bookmark counts. The video embed’s view (<code>app.bsky.embed.video#view</code>)
+carries the playlist, thumbnail, alt text, aspect ratio and presentation,
+and no counter.</p>
+<p>What it does have is a standard way for a client to report what a user saw.
+<code>app.bsky.feed.sendInteractions</code> sends batches of events to “the feed
+generator that served them”, and a feed generator opts in with
+<code>acceptsInteractions</code>. The events include <code>interactionSeen</code> (“Feed item was
+seen by user”), the clickthrough events, like, repost, reply, quote, share,
+and <code>requestMore</code>/<code>requestLess</code>. The data goes only to that feed generator
+and is never published.</p>
+<p>That is ready-made plumbing for approach 1. Three points apply:</p>
+<ul>
+<li>Calls to a feed generator normally go through the user’s PDS, which
+attaches a service-auth token naming the user’s DID. If <code>sendInteractions</code>
+is authenticated that way, each event comes from a real account rather
+than an anonymous device, which is the basis for per-DID rate limits.
+Not yet verified.</li>
+<li><code>interactionSeen</code> means the item appeared on screen, not that it was
+watched. The event field’s values are a known-values list, not a closed
+set, so TorTok can add its own, e.g. <code>app.tortok.feed.defs#interactionWatched</code>
+with the watched duration.</li>
+<li>The counts still live on one AppView, as operator-local data under
+Decision 0017, so other AppViews must trust them. The transport doesn’t
+change the trust model; approaches 2 and 3 could use it to carry proofs.</li>
+</ul>
+<p>Likes show why views are harder. A like is an <code>app.bsky.feed.like</code> record in
+the liker’s own repo, signed by their key, and a like count is an AppView
+counting those records. Anyone can recount and check each one, so like
+counts are verifiable. They aren’t Sybil-resistant: a signature proves an
+account liked the post, not that a person did, and AppViews filter
+differently (takedowns, labels, blocks), so honest AppViews can disagree.
+Views can’t copy this design, because a public record per view would
+publish every user’s watch history. That is why views end up as private,
+trusted data unless approach 2 or 3 makes them provable without revealing
+who watched.</p>
+<h2 id="prior-art-tiktoks-two-counts-read-2026-11-11"><a class="header" href="#prior-art-tiktoks-two-counts-read-2026-11-11">Prior art: TikTok’s two counts (read 2026-11-11)</a></h2>
+<p>According to a guide by a seller of TikTok views
+(<a href="https://getlikes.com/guides/what-counts-as-a-view-on-tiktok/">getlikes.com</a>),
+citing TikTok’s Creator Academy page on qualified views, TikTok keeps two
+numbers. Neither claim has been checked against TikTok’s own pages.</p>
+<ul>
+<li><strong>The public count</strong> shown on a video counts a play the moment it starts,
+with no minimum watch time, and every loop counts again. TikTok removes
+views it judges invalid, and the number can lag by hours.</li>
+<li><strong>Qualified views</strong>, which monetization pays on, need at least 5 seconds
+of watching from the For You feed (30 seconds from search), on videos
+over a minute long, and count one view per account per video. Ads,
+promotion and fraud are excluded.</li>
+</ul>
+<p>The split fits TorTok’s approach 1: a cheap, generous public number, and a
+strict, per-account number for anything money depends on. Per-account
+dedup needs an account behind each view, which is one reason not to count
+signed-out views (<a href="signed-out-feed.html"><code>signed-out-feed.md</code></a>).</p>
+<h2 id="current-leaning-2026-11-09"><a class="header" href="#current-leaning-2026-11-09">Current leaning (2026-11-09)</a></h2>
+<p>Not a decision. Approach 6 is the target, because it is the only candidate
+that meets the privacy, verifiability and decentralisation constraints
+together. It is not the first step:</p>
+<ul>
+<li><strong>Now through Phase 4: approach 1.</strong> Clients report through
+<code>sendInteractions</code> with a TorTok <code>#interactionWatched</code> event. Counts stay
+private and serve ranking and creators’ own dashboards. Shape the event
+so a token field can be added without a new format. None of this is
+built, and <a href="feed-ranking.html"><code>feed-ranking.md</code></a>, written three days
+later, leans the other way: what a viewer watches stays on the device.
+The two leanings conflict, and whichever record settles one must settle
+the other.</li>
+<li><strong>Before money depends on counts: an approach-6 spike.</strong> It covers the
+verification-volume design above, a blind-signature library on Hermes
+and the web build, batched delayed spending on backgrounded phones, and
+per-host issuance policy. Decision 0011 gates payouts on other questions
+anyway, so this is not on the Phase 3 or 4 critical path.</li>
+<li><strong>Fallback: approach 5</strong> if monetization stops depending on views.</li>
+</ul>
+<p>Approaches 2 and 3 become ingredients of 6 (a download proof inside the
+token) rather than alternatives. Approach 4 stays parked.</p>
+<h2 id="economic-calibration"><a class="header" href="#economic-calibration">Economic calibration</a></h2>
+<p>For reference, YouTube’s effective creator rate is roughly
+<strong>$0.001 per view</strong> (varies wildly by niche, ad fill, and
+geography). Any payment system we design has to be comfortable at
+that rate — cheaper is fine, more expensive means the numbers don’t
+work without platform-side subsidy.</p>
+<p>Engagement-weighted alternatives to raw view counts:</p>
+<ul>
+<li>40% watch completion</li>
+<li>30% like</li>
+<li>20% share</li>
+<li>10% comment</li>
+</ul>
+<p>These weights are a starting point, not a decision.</p>
+<h2 id="attack-vectors-we-have-to-answer-for"><a class="header" href="#attack-vectors-we-have-to-answer-for">Attack vectors we have to answer for</a></h2>
+<ol>
+<li><strong>View botting.</strong> Headless clients looping a video. Mitigation:
+approaches 1–4 and 6 need a minimum-watch-threshold story.</li>
+<li><strong>Peer collusion.</strong> Two accounts pull pieces from each other and
+attest to each other’s views. Breaks approach 3.</li>
+<li><strong>Replay attacks.</strong> Same signed proof submitted N times. Mitigation:
+nonce + freshness window.</li>
+<li><strong>Creator self-views.</strong> Creator pays themselves. Mitigation: reject
+views from the publisher’s own DID.</li>
+<li><strong>Sybil fleet.</strong> One operator runs 10k cheap accounts. Approaches
+1, 2, and 3 all break here without account-creation friction; that
+friction is the account’s PDS’s to apply, not TorTok’s (Decision 0019,
+item 3), which is why the defence above sits in issuance policy.</li>
+</ol>
+<h2 id="unresolved-sub-questions"><a class="header" href="#unresolved-sub-questions">Unresolved sub-questions</a></h2>
+<ol>
+<li><strong>Privacy vs fraud trade-off.</strong> Stronger fraud detection usually
+means more per-user telemetry. Where’s the line?</li>
+<li><strong>Minimum payout threshold.</strong> Before we pay anyone, the per-view
+economics and the per-payout overhead have to close. Unknown.</li>
+<li><strong>Instance operator trust model.</strong> If TorTok federates with
+third-party AppViews, do we trust their view counts or only our
+own? Affects approach 1 significantly.</li>
+<li><strong>Governance.</strong> Who arbitrates disputes when a creator claims
+their views were undercounted?</li>
+<li><strong>Which chain (if approach 4).</strong> Deferred until approach 4 is
+actually on the table.</li>
+</ol>
+<h2 id="what-a-resolved-version-looks-like"><a class="header" href="#what-a-resolved-version-looks-like">What a resolved version looks like</a></h2>
+<p>A decision record that:</p>
+<ul>
+<li>Picks one primary approach (or a hybrid) with explicit trade-offs</li>
+<li>States the watch-threshold, rate-limit, and eligibility numbers</li>
+<li>States whether views are federated or local</li>
+<li>Answers the five attack vectors above</li>
+<li>Either enables feed ranking on views, enables creator payments, or
+explicitly states “views are display-only for now and we’ll revisit
+before anything depends on them”</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../../docs/architecture/open-problems/signed-out-feed.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../../docs/handoffs/bluesky-bridge-handoff.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../../docs/architecture/open-problems/signed-out-feed.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../../docs/handoffs/bluesky-bridge-handoff.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../../mark-09e88c2c.min.js"></script>
+        <script src="../../../searcher-09f2665d.js"></script>
+
+        <script src="../../../clipboard-1626706a.min.js"></script>
+        <script src="../../../highlight-abc7f01d.js"></script>
+        <script src="../../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

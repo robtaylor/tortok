@@ -1,0 +1,49 @@
+# The life of one bridged Bluesky post: a `posts` row whose collection is
+# app.bsky.feed.post. The firehose (bskyFirehose.ts) creates it, the
+# engagement poller (bskyEngagementPoller.ts) checks it, and the feed query
+# (feedView.ts) decides at each request whether it is served. Only the green
+# state reaches the feed. A row's age counts from when it was indexed. A
+# dashed line is a deletion.
+# Embedded in docs/architecture/backend.md.
+
+...@_style
+
+direction: down
+
+seen: "A square or portrait video post\narrives on the bridge's Jetstream" {
+  class: terminal
+}
+
+row: "A row in posts" {
+  class: group
+
+  waiting: "awaiting its first check\ndue at once" {
+    class: state
+  }
+  unqualified: "checked, not qualified\nchecked again after half its age,\n15 minutes to 24 hours" {
+    class: state
+  }
+  served: "qualified: in the feed\nchecked at least daily" {
+    class: served
+  }
+  withheld: "qualified: left out of the feed\nthe row stays" {
+    class: state
+  }
+
+  waiting -> unqualified: "poller: below\nevery threshold"
+  waiting -> served: "poller: 50 likes, 10 reposts,\nor an author with 5,000 followers"
+  unqualified -> served: "poller: a threshold met"
+  served -> withheld: "feed: its check is\na day overdue"
+  withheld -> served: "poller: read again"
+}
+
+deleted: "deleted\nits labels stay in labels" {
+  class: gone
+}
+
+seen -> row.waiting: "firehose: no NSFW self-label,\nauthor not excluded"
+seen -> deleted: "firehose: not indexed" {class: dashed}
+row -> row.waiting: "firehose: the post is edited"
+row -> deleted: "firehose or poller, at any time: deleted or no longer\nreturned on Bluesky, a live NSFW label,\nor its author excluded (every row of theirs)" {class: dashed}
+row.unqualified -> deleted: "poller: still below,\npast 7 days old" {class: dashed}
+row.served -> deleted: "poller: past\n30 days old" {class: dashed}
