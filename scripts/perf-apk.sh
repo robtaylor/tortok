@@ -21,7 +21,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CLIPS=at://did:plc:teqobv6pqer5nw7roqrgi55v/app.tortok.video.post
 
 export EXPO_PUBLIC_PERF=1
-export EXPO_PUBLIC_PERF_PINS="${PERF_PINS-$CLIPS/3mzxkueeat623,$CLIPS/3mzxkufnwst2q,$CLIPS/3mzxkuhhdqi2b,$CLIPS/3mzxkuio7ug23,$CLIPS/3mzxkukblgl2b}"
+export EXPO_PUBLIC_PERF_PINS="${PERF_PINS-$CLIPS/3n3xdpr7qqc2t,$CLIPS/3n3xdpsgwcm2x,$CLIPS/3n3xdptlteq2a,$CLIPS/3n3xdpunhyi26,$CLIPS/3n3xdpvptkr2y}"
 # Set even at their defaults: a developer's tortok/.env.local can hold other
 # values (a local backend, P2P off), and Expo reads that file when it bundles.
 # What the shell sets wins.
