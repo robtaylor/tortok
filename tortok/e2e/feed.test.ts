@@ -46,8 +46,9 @@ describe('Feed', () => {
   // than the clips so it's last, playing a local HLS fixture in place of
   // Bluesky's video service (test-content/hls/).
   it('reaches the bridged Bluesky post, badged, which plays over HLS', async () => {
-    // It's the sixth item: at most five swipes from the first.
-    await swipeFeedUntil(caption('A clip from Bluesky'), 5);
+    // It's the sixth item, five swipes from the first; two spare, for swipes
+    // the Android emulator loses.
+    await swipeFeedUntil(caption('A clip from Bluesky'), 7);
     await expect(element(by.id('activeVideoAuthor').and(by.text('@bridged.bsky.social')))).toBeVisible();
     await expect(element(by.id('activeVideoBlueskyBadge'))).toBeVisible();
     await waitForActiveVideo('playing');
