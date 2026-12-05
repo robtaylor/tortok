@@ -145,13 +145,6 @@ it stands.
 
 Left:
 
-- Decision 0018 is still Proposed, and the code follows all four of its
-  items: one MP4 per video on R2 as the webseed, no seeder in
-  `backend/src`, no seeder image. Accepting it is the project owner's
-  call, asked on 2026-11-28. On acceptance its status becomes plain
-  Accepted, and these follow: the index row, the Status lines of
-  Decisions 0008 and 0009, and the "(proposed)" markers in
-  `p2p-torrent.md` and the architecture README.
 - Three conflicts between docs that only a decision settles. Decision
   0013 keeps sign-up invite-only until eight launch criteria hold, and
   the release plan has no invite-only phase (`release-plan.md`, Beta

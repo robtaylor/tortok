@@ -1,6 +1,6 @@
 # Decision 0018 — Content origin is one MP4 per video on R2, served as a webseed; no origin seeder
 
-**Status:** Proposed. Would revise layers L1 (stored format), L2 and L4 of [Decision 0008](0008-seeder-storage-cdn.md), and replace the 2026-04-19 "Drop HLS, webseed-only" amendment written into [Decision 0009](0009-client-seeding-policy.md).
+**Status:** Accepted (2026-12-05). Revises layers L1 (stored format), L2 and L4 of [Decision 0008](0008-seeder-storage-cdn.md), and replaces the 2026-04-19 "Drop HLS, webseed-only" amendment written into [Decision 0009](0009-client-seeding-policy.md). Items 1 and 2 are revised by [Decision 0028](0028-a-record-names-its-video-by-hash-alone-the-appview-supplies-its-sources.md) (2026-12-05): each MP4 is stored at `/v/<infohash>`, and its webseed comes from the AppView, not from the torrent.
 
 **Current architecture:** [P2P & torrent engine](../p2p-torrent.md).
 

@@ -2,7 +2,7 @@
 
 **Current architecture:** [P2P & torrent engine](../p2p-torrent.md); what runs where is in [Infrastructure](../infrastructure.md)
 
-**Status:** Accepted (partial). A revision of L1's stored format, L2 and L4 is proposed in [Decision 0018](0018-content-origin-mp4-webseeds.md). Its TURN relay is revised by [Decision 0027](0027-tortok-runs-no-turn-relay.md) (2026-11-28).
+**Status:** Accepted (partial). L1's stored format, L2 and L4 are revised by [Decision 0018](0018-content-origin-mp4-webseeds.md) (2026-12-05). Its TURN relay is revised by [Decision 0027](0027-tortok-runs-no-turn-relay.md) (2026-11-28).
 
 **Context.** Decision 0005 extracts the WebTorrent seeder from the Express
 process but does not specify where it runs, how origin storage is
