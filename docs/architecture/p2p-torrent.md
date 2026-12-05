@@ -102,7 +102,6 @@ Decision 0014 sets three tiers of testing on devices, and Decisions 0015, 0016 a
 |---|---|---|
 | Fallback on native | When the engine is off (`EXPO_PUBLIC_USE_P2P=0`), fails to start, or can't add a torrent, a native post stays on its poster. Nothing plays the webseed directly on iOS or Android. | None yet |
 | The app's own STUN servers | Decided and not built ([Trackers and TURN](#trackers-and-turn)). | [Decision 0027](decisions/0027-tortok-runs-no-turn-relay.md), item 3 |
-| Decision 0008's layers L1, L2 and L4 | Decided and not in effect. L1 stores each video as HLS, a playlist of short segments; the origin holds one MP4 for each. L2's seeder ran, and was destroyed after the webseed-only spike. L4's seeder image for others to run was never written. | [Decision 0018](decisions/0018-content-origin-mp4-webseeds.md) (proposed) would record all three |
 | Sources across deployments | Open: mirrors or seeders, and with that whether TorTok runs an always-on peer at all; the content key layout; and piece size. | [`cross-deployment-transport.md`](open-problems/cross-deployment-transport.md) |
 | Seeding policy | The shortfalls under [Client seeding policy](#client-seeding-policy). | [Phase 3 plan](../plans/phase-3-atproto.md#not-in-any-unit), for the gate |
 | Torrents on web | Prefetch and the seeding policy add torrents on web, where nothing plays or removes them, so the web seeding rules govern nothing. | [client](client.md#web) |
@@ -114,7 +113,7 @@ Decision 0014 sets three tiers of testing on devices, and Decisions 0015, 0016 a
 - [Decision 0001](decisions/0001-webtorrent-end-to-end.md) — torrent engine is WebTorrent, end to end.
 - [Decision 0008](decisions/0008-seeder-storage-cdn.md) — seeder, storage, and CDN infrastructure (R2 origin, four layers).
 - [Decision 0009](decisions/0009-client-seeding-policy.md) — Phase 2 client seeding scope and policy.
-- [Decision 0018](decisions/0018-content-origin-mp4-webseeds.md) _(proposed)_ — one MP4 per video on R2 as the webseed; no origin seeder.
+- [Decision 0018](decisions/0018-content-origin-mp4-webseeds.md) — one MP4 per video on R2 as the webseed; no origin seeder.
 - [Decision 0028](decisions/0028-a-record-names-its-video-by-hash-alone-the-appview-supplies-its-sources.md) — a record names its video by hash alone, files are stored under that hash, and the AppView supplies every source.
 - [Decision 0020](decisions/0020-torrent-metadata-as-pds-blob.md) — posts carry their `.torrent` as a PDS blob, so they start with no peer.
 - [Decision 0022](decisions/0022-clients-learn-extra-video-sources-from-their-appview.md) — each feed item lists extra webseeds and trackers from the AppView, merged into WebTorrent.

@@ -45,7 +45,7 @@ A record describes a choice at the moment it was made, in the past tense. It isn
 | [0015](0015-tier3-p2p-testing-lambdatest.md) | Tier-3 real-device P2P testing runs on LambdaTest/TestMu | Accepted (partial) |
 | [0016](0016-testing-strategy-where-each-kind-of-test-lives.md) | Testing strategy — where each kind of test lives | Accepted (partial) |
 | [0017](0017-appview-postgres-is-a-rebuildable-index.md) | The AppView's Postgres is a rebuildable index, one of many | Accepted (partial) |
-| [0018](0018-content-origin-mp4-webseeds.md) | Content origin is one MP4 per video on R2, served as a webseed; no origin seeder | Proposed |
+| [0018](0018-content-origin-mp4-webseeds.md) | Content origin is one MP4 per video on R2, served as a webseed; no origin seeder | Accepted |
 | [0019](0019-v1-uses-existing-pds-via-oauth.md) | v1 uses each user's existing PDS through atproto OAuth; no custodial PDS | Accepted (partial) |
 | [0020](0020-torrent-metadata-as-pds-blob.md) | Video posts carry their torrent metadata as a PDS blob | Accepted |
 | [0021](0021-e2e-on-hosted-runners.md) | End-to-end tests run on GitHub-hosted runners against a throwaway local stack | Accepted (partial) |

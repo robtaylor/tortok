@@ -14,7 +14,7 @@ delivery: "Video delivery" {
   d0001: "0001\nWebTorrent end to end" {class: ours}
   d0008: "0008\nSeeder, storage, CDN" {class: ours}
   d0009: "0009\nClient seeding policy" {class: ours}
-  d0018: "0018\nOne MP4 per video on R2;\nno origin seeder" {class: [ours; dashed]}
+  d0018: "0018\nOne MP4 per video on R2;\nno origin seeder" {class: ours}
   d0020: "0020\nTorrent metadata\nas a PDS blob" {class: ours}
   d0022: "0022\nExtra sources from\nthe AppView" {class: ours}
   d0028: "0028\nA record names its\nvideo by hash alone" {class: ours}
@@ -77,8 +77,8 @@ federation.d0017 -> build.d0006: "data source"
 federation.d0017 -> testing.d0016: "one contract route"
 federation.d0026 -> federation.d0019: "adds a way in" {class: dashed}
 
-delivery.d0018 -> delivery.d0008: "format, seeder,\nseeder image" {class: dashed}
-delivery.d0018 -> delivery.d0009: "restates its\namendment" {class: dashed}
+delivery.d0018 -> delivery.d0008: "format, seeder,\nseeder image"
+delivery.d0018 -> delivery.d0009: "restates its\namendment"
 delivery.d0028 -> delivery.d0018: "key layout"
 delivery.d0028 -> delivery.d0020: "no hosts in\nthe record"
 delivery.d0027 -> delivery.d0008: "TURN relay"
