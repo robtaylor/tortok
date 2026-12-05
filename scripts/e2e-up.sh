@@ -61,9 +61,9 @@ start_svc content "$REPO_ROOT/test-content" node seeder.mjs
 wait_for network "test -f '$E2E_NETWORK_FILE'"
 wait_for tracker "curl -sf http://localhost:8000/stats"
 # The seeder's log counts the clips as each one is verified and seeding.
-# Its tracker and origin are the TRACKER_URLS and CONTENT_ORIGIN_URL given
-# to seed-fixtures.mjs below; the two must stay in step.
-wait_for content "grep -q '\[5/5\]' '$E2E_DIR/content.log' && curl -sf -o /dev/null http://localhost:8090/bbb-01.mp4"
+# It serves each clip at /v/<infohash>, the address seed-fixtures.mjs checks
+# below and the backend lists as a webseed (Decision 0028).
+wait_for content "grep -q '\[5/5\]' '$E2E_DIR/content.log'"
 
 net() { jq -r ".$1" "$E2E_NETWORK_FILE"; }
 
@@ -72,7 +72,7 @@ echo "→ Fixtures: the five test clips as records in $(net handle)'s repo"
 # the session cache stays in $E2E_DIR.
 ( cd "$REPO_ROOT" && BSKY_SERVICE_URL="$(net pdsUrl)" BSKY_TEST_HANDLE="$(net handle)" \
     BSKY_TEST_APP_PASSWORD="$(net appPassword)" XDG_CACHE_HOME="$E2E_DIR/cache" \
-    CONTENT_ORIGIN_URL=http://localhost:8090 R2_PREFIX='' TRACKER_URLS=ws://localhost:8000 \
+    CONTENT_ORIGIN_URL=http://localhost:8090 \
     node scripts/seed-fixtures.mjs >"$E2E_DIR/fixtures.log" 2>&1 ) || {
   echo "  seed-fixtures failed; its log:" >&2; tail -30 "$E2E_DIR/fixtures.log" >&2; exit 1; }
 echo "  published ($E2E_DIR/fixtures.log)"

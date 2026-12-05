@@ -27,7 +27,7 @@ The AppView resolves an author from the author's own sources, not from Bluesky's
 
 A Lexicon is atproto's schema for a type of record. TorTok's record types live under `app.tortok.*`, the reverse-DNS namespace of `tortok.app` ([Decision 0012](decisions/0012-lexicon-namespace.md)). One exists, `app.tortok.video.post`, defined in `lexicons/app/tortok/video/post.json`.
 
-A record carries the video's magnet link and info hash, which address bytes that are not in the repo ([p2p-torrent](p2p-torrent.md)). It also carries a caption, hashtags, a duration, and two blobs on the author's PDS: the poster and the post's `.torrent` file ([Decision 0020](decisions/0020-torrent-metadata-as-pds-blob.md)).
+A record carries the video's magnet link and info hash, which name bytes that are not in the repo. It names no host: no tracker and no webseed, so that nobody controls a video by controlling a name in its record ([Decision 0028](decisions/0028-a-record-names-its-video-by-hash-alone-the-appview-supplies-its-sources.md)). It also carries a caption, hashtags, a duration, and two blobs on the author's PDS: the poster and the post's `.torrent` file ([Decision 0020](decisions/0020-torrent-metadata-as-pds-blob.md)).
 
 The schema file in the repo is the only copy. Nothing publishes it to the network, and nothing resolves it at runtime. The AppView checks records with a validator of its own, so "valid" here means valid by that validator, which differs from the Lexicon in a few places ([backend](backend.md#atproto-ingest)).
 

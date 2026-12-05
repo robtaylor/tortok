@@ -24,7 +24,7 @@
 // Env:
 //   BSKY_TEST_HANDLE, BSKY_TEST_APP_PASSWORD   the dev account
 //   BSKY_SERVICE_URL     PDS to log in to (default https://bsky.social)
-//   TRACKER_URLS, CONTENT_ORIGIN_URL, R2_PREFIX   see scripts/lib/test-clips.mjs
+//   CONTENT_ORIGIN_URL   where the clips are checked, see scripts/lib/test-clips.mjs
 
 import 'dotenv/config';
 import fs from 'node:fs';
@@ -32,7 +32,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { AtpAgent } from '@atproto/api';
-import { CLIPS, CLIP_META, buildClipTorrent, clipFiles, requireEnv } from './lib/test-clips.mjs';
+import { CLIPS, CLIP_META, buildClipTorrent, clipFiles, requireEnv, videoUrl } from './lib/test-clips.mjs';
 
 const NSID = 'app.tortok.video.post';
 const DRY_RUN = process.argv.includes('--dry-run');
@@ -75,16 +75,17 @@ async function login(handle) {
 
 /** The record a clip should have, minus its blobs and createdAt. */
 async function prepareClip(clip) {
-  const { clipPath, posterPath, clipUrl } = clipFiles(clip);
+  const { clipPath, posterPath } = clipFiles(clip);
+  const { torrentBuf, infoHash, magnet } = await buildClipTorrent(clipPath);
 
-  // The webseed must serve this exact file, or the record is unplayable.
-  const head = await fetch(clipUrl, { method: 'HEAD' });
+  // The record names no host (Decision 0028), but the origin the AppView
+  // lists must serve this exact file, or the post is unplayable.
+  const url = videoUrl(infoHash);
+  const head = await fetch(url, { method: 'HEAD' });
   const size = Number(head.headers.get('content-length'));
   if (!head.ok || size !== fs.statSync(clipPath).size) {
-    throw new Error(`${clipUrl}: HTTP ${head.status}, ${size} bytes; run upload-test-clips.mjs first`);
+    throw new Error(`${url}: HTTP ${head.status}, ${size} bytes; run upload-test-clips.mjs first`);
   }
-
-  const { torrentBuf, infoHash, magnet } = await buildClipTorrent(clipPath, clipUrl);
   return {
     name: clip.name,
     torrentBuf,

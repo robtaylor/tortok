@@ -17,6 +17,9 @@ kill_timeout = 10
   # Extra trackers on every feed item (Decision 0022); the code has no
   # production default and refuses to boot without it.
   TRACKER_URLS = "wss://tortok-tracker.fly.dev"
+  # Origins holding each video at /v/<infohash>, listed as webseeds on every
+  # feed item (Decision 0028); no production default, like TRACKER_URLS.
+  CONTENT_ORIGIN_URLS = "https://content.tortok.net"
   # atproto ingest backfills these on boot: the dev account that holds the
   # test fixtures (scripts/seed-fixtures.mjs).
   INGEST_SEED_DIDS = "did:plc:teqobv6pqer5nw7roqrgi55v"

@@ -8,7 +8,7 @@ This page covers how a TorTok video's bytes get from where they're stored to the
 
 - **Only native posts use the torrent engine.** A post bridged from Bluesky plays over plain HTTP ([client](client.md#feed-and-player)).
 - **On a phone the video is downloaded by WebTorrent**, a BitTorrent library, and served to the player by a small HTTP server on the phone ([Torrent engine](#torrent-engine)).
-- **Every torrent names a webseed**, an HTTP copy of the file, which is enough on its own ([Content origin and webseed](#content-origin-and-webseed)).
+- **A record names its video by hash alone**, and the AppView supplies a webseed, an HTTP copy of the file, which is enough on its own ([Content origin and webseed](#content-origin-and-webseed)).
 - **TorTok runs one tracker**, which introduces viewers of a video to each other, and no seeder or relay ([Trackers and TURN](#trackers-and-turn)).
 - **A phone passes on only what it has just watched**, in the foreground, on Wi-Fi and with enough battery ([Client seeding policy](#client-seeding-policy)).
 - **On web the browser plays the webseed over plain HTTP** ([On web](#on-web)).
@@ -23,8 +23,8 @@ This page covers how a TorTok video's bytes get from where they're stored to the
 
 TorTok uses **WebTorrent end to end** (Decision 0001): a BitTorrent library in JavaScript whose peers connect over WebRTC, the peer-to-peer connection built into browsers. The app's code is in `tortok/lib/webtorrent/`, and `client.ts` is the torrent manager. What it promises:
 
-- **A torrent is added from its `.torrent` file**, its full description, fetched from the AppView's blob route (Decision 0020). When that doesn't load, the manager uses the magnet link, a short link that names the torrent. Pieces then come from the webseed and from other viewers at the same time.
-- **The AppView's extra webseeds and trackers are added to the torrent's own** (Decision 0022).
+- **A torrent is added from its `.torrent` file**, its full description, fetched from the AppView's blob route (Decision 0020), and only if its info hash is the one in the signed record. When that doesn't load or doesn't match, the manager uses the magnet link, a short link that names the torrent by that hash.
+- **Every source comes from the AppView**: its trackers and webseeds for the feed item (Decisions 0022 and 0028). Pieces come from the webseeds and from other viewers at the same time.
 - **The player's URL waits for the torrent's first bytes**, up to a time limit. Without that wait the bridge would serve an empty stream.
 - **A torrent stays for as long as something holds it**: the active item, prefetch for the items either side of it, or the seeding policy. It is removed, with its pieces, soon after its last hold goes.
 - **Pieces are kept in memory**, and nothing survives a launch.
@@ -47,12 +47,12 @@ On web the engine isn't in the playback path: `useP2PUrl.ts` returns the magnet'
 
 ## Content origin and webseed
 
-The content origin is the HTTP copy of every video. Each torrent carries its address as a **webseed**, so the client pulls pieces over HTTP when no peers are available. That is sufficient on its own: with no seeder and no tracker, a client downloads complete, verified content ([webseed-only spike](decisions/spikes/webseed-only-origin.md)). TorTok runs no origin seeder, meaning no always-on peer of its own.
+The content origin is the HTTP copy of every video, at `/v/<infohash>`. A record names no host: the AppView lists that address on each of its origins as a **webseed** for the feed item, so the client pulls pieces over HTTP when no peers are available ([Decision 0028](decisions/0028-a-record-names-its-video-by-hash-alone-the-appview-supplies-its-sources.md)). A mirror that copies the origin's paths can be listed beside it. That is sufficient on its own: with no seeder and no tracker, a client downloads complete, verified content ([webseed-only spike](decisions/spikes/webseed-only-origin.md)). TorTok runs no origin seeder, meaning no always-on peer of its own.
 
 In production the origin is Cloudflare **R2**, an object store, served through the bucket's custom domain `content.tortok.net` behind Cloudflare's cache (Decision 0008).
 
 - **It answers byte ranges**, and allows `GET` from any web origin with the range headers exposed (checked 2026-11-28).
-- **The hostname is effectively permanent**, because it is written into every magnet and `.torrent` file. Why it isn't the bucket's `r2.dev` URL is in [`cross-deployment-transport.md`](open-problems/cross-deployment-transport.md).
+- **The hostname is the AppView's choice**, not the record's, so it can change without any record changing.
 
 Locally `test-content/seeder.mjs` stands in for the origin ([infrastructure](infrastructure.md#local-stacks)).
 
@@ -102,7 +102,6 @@ Decision 0014 sets three tiers of testing on devices, and Decisions 0015, 0016 a
 |---|---|---|
 | Fallback on native | When the engine is off (`EXPO_PUBLIC_USE_P2P=0`), fails to start, or can't add a torrent, a native post stays on its poster. Nothing plays the webseed directly on iOS or Android. | None yet |
 | The app's own STUN servers | Decided and not built ([Trackers and TURN](#trackers-and-turn)). | [Decision 0027](decisions/0027-tortok-runs-no-turn-relay.md), item 3 |
-| Checking a `.torrent` on the phone | Decided and not built. The app adds whatever the blob route returns, and doesn't check that it describes the video the record's `infoHash` names. | [Decision 0020](decisions/0020-torrent-metadata-as-pds-blob.md), item 2 |
 | Decision 0008's layers L1, L2 and L4 | Decided and not in effect. L1 stores each video as HLS, a playlist of short segments; the origin holds one MP4 for each. L2's seeder ran, and was destroyed after the webseed-only spike. L4's seeder image for others to run was never written. | [Decision 0018](decisions/0018-content-origin-mp4-webseeds.md) (proposed) would record all three |
 | Sources across deployments | Open: mirrors or seeders, and with that whether TorTok runs an always-on peer at all; the content key layout; and piece size. | [`cross-deployment-transport.md`](open-problems/cross-deployment-transport.md) |
 | Seeding policy | The shortfalls under [Client seeding policy](#client-seeding-policy). | [Phase 3 plan](../plans/phase-3-atproto.md#not-in-any-unit), for the gate |
@@ -116,7 +115,7 @@ Decision 0014 sets three tiers of testing on devices, and Decisions 0015, 0016 a
 - [Decision 0008](decisions/0008-seeder-storage-cdn.md) — seeder, storage, and CDN infrastructure (R2 origin, four layers).
 - [Decision 0009](decisions/0009-client-seeding-policy.md) — Phase 2 client seeding scope and policy.
 - [Decision 0018](decisions/0018-content-origin-mp4-webseeds.md) _(proposed)_ — one MP4 per video on R2 as the webseed; no origin seeder.
-- [Decision 0028](decisions/0028-a-record-names-its-video-by-hash-alone-the-appview-supplies-its-sources.md) _(proposed)_ — a record names its video by hash alone, files are stored under that hash, and the AppView supplies every source.
+- [Decision 0028](decisions/0028-a-record-names-its-video-by-hash-alone-the-appview-supplies-its-sources.md) — a record names its video by hash alone, files are stored under that hash, and the AppView supplies every source.
 - [Decision 0020](decisions/0020-torrent-metadata-as-pds-blob.md) — posts carry their `.torrent` as a PDS blob, so they start with no peer.
 - [Decision 0022](decisions/0022-clients-learn-extra-video-sources-from-their-appview.md) — each feed item lists extra webseeds and trackers from the AppView, merged into WebTorrent.
 - [Decision 0014](decisions/0014-device-testing-strategy.md) — device testing strategy (three tiers).

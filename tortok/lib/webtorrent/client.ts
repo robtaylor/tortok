@@ -5,6 +5,7 @@
 
 import type { ChunkStoreCtor, Torrent, WebTorrentClient, WebTorrentCtor } from './types';
 import { destroyBridge, registerTorrent, unregisterTorrent } from './bridge';
+import { infoHashOf } from './magnet';
 import type { TorrentPlayback } from '@/lib/api';
 
 const P2P_ENABLED = process.env.EXPO_PUBLIC_USE_P2P !== '0';
@@ -20,6 +21,25 @@ let client: WebTorrentClient | null = null;
 let MemoryChunkStore: ChunkStoreCtor | null = null;
 let initPromise: Promise<boolean> | null = null;
 
+type ParseTorrent = (torrentFile: Uint8Array) => Promise<{ infoHash: string }>;
+let parseTorrent: ParseTorrent | null = null;
+
+/**
+ * True if a .torrent file is the one the record signed: its info hash is the
+ * magnet's (Decision 0020 item 2). The .torrent comes from the AppView, so it
+ * is checked before anything is added; one that isn't the record's would
+ * announce and fetch under another hash.
+ */
+async function isSignedTorrent(torrentFile: Uint8Array, magnetLink: string): Promise<boolean> {
+  const signed = infoHashOf(magnetLink);
+  if (!signed || !parseTorrent) return false;
+  try {
+    return (await parseTorrent(torrentFile)).infoHash === signed;
+  } catch {
+    return false;
+  }
+}
+
 /** One-shot init: polyfills → WebTorrent + chunk store. Returns false on failure. */
 function ensureClient(): Promise<boolean> {
   if (initPromise) return initPromise;
@@ -33,6 +53,9 @@ function ensureClient(): Promise<boolean> {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       const storeMod = require('memory-chunk-store');
       MemoryChunkStore = (storeMod?.default ?? storeMod) as ChunkStoreCtor;
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const ptMod = require('parse-torrent');
+      parseTorrent = (ptMod?.default ?? ptMod) as ParseTorrent;
 
       client = new WT();
       client.on('error', (e: unknown) => {
@@ -144,7 +167,9 @@ async function doAdd({ magnetLink, torrentFileUrl, sources }: TorrentPlayback): 
   let torrentId: string | Uint8Array = magnetLink;
   if (torrentFileUrl) {
     const buf = await fetchTorrentFile(torrentFileUrl);
-    if (buf) torrentId = buf;
+    // A .torrent that isn't the record's is dropped for the magnet.
+    if (buf && await isSignedTorrent(buf, magnetLink)) torrentId = buf;
+    else if (buf) console.warn('[webtorrent] .torrent is not the record\'s; using the magnet:', torrentFileUrl);
   }
 
   try {

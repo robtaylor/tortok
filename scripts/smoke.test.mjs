@@ -2,7 +2,7 @@
 //   npm run test:scripts
 //
 // The stub serves a real production torrent (fixtures/bbb-01.torrent, as
-// built by scripts/lib/test-clips.mjs for content.tortok.net/test-content/)
+// built before Decision 0028, with its webseed in the torrent)
 // and the clip it describes
 // (test-content/clips/bbb-01.mp4), so the decoder meets create-torrent's
 // actual output. 179 pieces of 16 KiB; the last is short.
@@ -25,9 +25,10 @@ let state;
 let base;
 const defaults = () => ({
   health: { status: 'healthy', database: 'ok', ingest: 'ok', bridge: 'off', sha: 'abc123def456', buildTime: '2026-11-11T00:00:00Z' },
-  magnet: (b) => `magnet:?xt=urn:btih:${BTIH}&dn=bbb-01.mp4&ws=${encodeURIComponent(`${b}/files/bbb-01.mp4`)}`,
-  // Extra sources the AppView lists (Decision 0022); `b` is the stub's base URL.
-  sources: () => ({ webseeds: [], trackers: ['wss://tracker.invalid'] }),
+  // A record names no host (Decision 0028): the AppView lists every source.
+  magnet: () => `magnet:?xt=urn:btih:${BTIH}&dn=bbb-01.mp4`,
+  // `b` is the stub's base URL.
+  sources: (b) => ({ webseeds: [`${b}/files/bbb-01.mp4`], trackers: ['wss://tracker.invalid'] }),
   torrentFileUrl: (b) => `${b}/files/bbb-01.torrent`,
   posterType: 'image/jpeg',
   file: FILE,
@@ -174,20 +175,10 @@ test('verifies pieces when the webseed ignores Range', async () => {
 });
 
 test('fails a feed item with no webseed in its magnet or sources', async () => {
-  state = { ...defaults(), magnet: () => `magnet:?xt=urn:btih:${BTIH}&dn=bbb-01.mp4` };
+  state = { ...defaults(), sources: () => ({ webseeds: [], trackers: ['wss://tracker.invalid'] }) };
   const { code, out } = await smoke();
   assert.equal(code, 1);
   assert.match(out, /FAIL {2}webseed: v1 — no webseed, in the magnet \(ws=\) or sources/);
-});
-
-test("uses the AppView's extra webseeds when the magnet names none", async () => {
-  state = {
-    ...defaults(),
-    magnet: () => `magnet:?xt=urn:btih:${BTIH}&dn=bbb-01.mp4`,
-    sources: (b) => ({ webseeds: [`${b}/files/bbb-01.mp4`], trackers: ['wss://tracker.invalid'] }),
-  };
-  const { code, out } = await smoke();
-  assert.equal(code, 0, out);
 });
 
 test('fails a feed item with no .torrent', async () => {
@@ -221,7 +212,7 @@ test('fails when the webseed serves bytes that do not match the torrent', async 
 });
 
 test("fails when the .torrent doesn't match the magnet's info hash", async () => {
-  state = { ...defaults(), magnet: (b) => `magnet:?xt=urn:btih:${'0'.repeat(40)}&ws=${encodeURIComponent(`${b}/files/bbb-01.mp4`)}` };
+  state = { ...defaults(), magnet: () => `magnet:?xt=urn:btih:${'0'.repeat(40)}` };
   const { code, out } = await smoke();
   assert.equal(code, 1);
   assert.match(out, /doesn't match the magnet's 0000/);
