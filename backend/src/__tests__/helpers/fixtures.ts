@@ -8,7 +8,7 @@ export const INFO_HASH = 'a'.repeat(40);
 export function validRecord(overrides: Record<string, unknown> = {}): Record<string, unknown> {
   return {
     $type: 'app.tortok.video.post',
-    magnetUri: `magnet:?xt=urn:btih:${INFO_HASH}&dn=bbb-01.mp4&ws=https%3A%2F%2Fcontent.tortok.net%2Fbbb-01.mp4`,
+    magnetUri: `magnet:?xt=urn:btih:${INFO_HASH}&dn=bbb-01.mp4`,
     infoHash: INFO_HASH,
     durationMs: 20_000,
     aspectRatio: { width: 608, height: 1080 },

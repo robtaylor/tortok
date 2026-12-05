@@ -36,13 +36,13 @@ decision is the permanent home, and the file was scaffolding.
   independently of the rail.
 - **[Who can control a video or a feed](control-resistance.md): what a
   country or a company could do to TorTok's videos and feeds, and what the
-  target design does about it.** Resolve what a published record names by
-  Phase 3 Unit 3; it blocks accepting Decision 0018 as written.
+  target design does about it.** Partly resolved: a record names its video
+  by hash alone (Decision 0028). The rest resolves by Phase 4.
 - **[Transport across deployments](cross-deployment-transport.md): where
   video bytes come from once several deployments serve the same posts.**
-  Partly resolved: runtime sources come from the AppView (Decision 0022). Key
-  layout and piece size resolve by Phase 3 Unit 3, before real records fix
-  their magnets, and mirrors versus seeders by Phase 4. It also covers the
+  Partly resolved: sources come from the AppView (Decision 0022), and the key
+  layout and piece size are set (Decision 0028). Mirrors versus seeders
+  resolve by Phase 4. It also covers the
   permanent content domain and durability.
 - **[The signed-out feed](signed-out-feed.md): whether people can watch
   before signing in.** Resolve by Phase 4 with `view-counting.md`, before

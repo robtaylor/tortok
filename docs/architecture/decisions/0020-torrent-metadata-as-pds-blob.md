@@ -1,6 +1,6 @@
 # Decision 0020 — Video posts carry their torrent metadata as a PDS blob
 
-**Status:** Accepted (partial) (2026-11-10). The Lexicon, the fixture records and the AppView's index carry `torrentBlob`, and the app adds torrents from it. The app doesn't check the blob against the record's `infoHash` (item 2).
+**Status:** Accepted (2026-11-10). The Lexicon, the fixture records and the AppView's index carry `torrentBlob`, and the app adds torrents from it after checking it against the record's `infoHash` (item 2). The magnet and the `.torrent` name no host, as revised by [Decision 0028](0028-a-record-names-its-video-by-hash-alone-the-appview-supplies-its-sources.md) (2026-12-05).
 
 **Current architecture:** [P2P & torrent engine](../p2p-torrent.md).
 

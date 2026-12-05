@@ -1,6 +1,6 @@
 # Decision 0028 — A record names its video by hash alone; the AppView supplies its sources
 
-**Status:** Proposed. Would revise Decision 0018's item 1, by storing each video under its info hash, and Decision 0020's record shape, by taking every host out of the magnet and the `.torrent`.
+**Status:** Accepted (2026-12-05). Revises Decision 0018's item 1, by storing each video under its info hash, and Decision 0020's record shape, by taking every host out of the magnet and the `.torrent`.
 
 **Current architecture:** [P2P & torrent engine](../p2p-torrent.md#content-origin-and-webseed).
 

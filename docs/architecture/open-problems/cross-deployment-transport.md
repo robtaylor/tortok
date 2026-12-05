@@ -1,8 +1,8 @@
 # Open problem: Where video bytes come from across deployments
 
-**Status:** Partly resolved. The Phase 3 requirement (how clients learn extra sources) is met by Decision 0022: each AppView lists extra webseeds and trackers per feed item. Mirrors vs seeders, the content key layout and piece size remain open.
-**Must resolve by:** Unit 3 of Phase 3 for the content key layout and piece size, because the first real records are published then and their magnets can't be changed afterwards. Phase 4 for choosing between seeders and mirrors.
-**Blocks:** publishing real `app.tortok.video.post` records (Phase 3 Unit 3; the five test clips' records already carry production URLs and default 16 KB pieces); any third-party AppView serving TorTok video reliably.
+**Status:** Partly resolved. How clients learn sources is met by Decision 0022, and the content key layout and piece size are set by Decision 0028: a record names no host, videos are stored at `/v/<infohash>`, and new uploads use 256 KiB pieces. Mirrors versus seeders remain open.
+**Must resolve by:** Phase 4, for choosing between seeders and mirrors.
+**Blocks:** any third-party AppView serving TorTok video reliably.
 **Related decision records:** Decision 0001 (WebTorrent end to end), Decision 0002 (AT Protocol), Decision 0008 (R2 origin and CDN), Decision 0010 (Bluesky bridge), Decision 0017 (the AppView's Postgres is a rebuildable index), Decision 0020 (torrent metadata as a PDS blob), Decision 0022 (clients learn extra sources from their AppView); also Decision 0009 (client seeding policy), Decision 0013 (moderation, for volunteer seeders), Decision 0018 (proposed: one MP4 per video, no origin seeder) and Decision 0027 (no TURN relay; it points here for posts with no usable webseed).
 **Related open problems:** `own-pds.md`.
 

@@ -1,6 +1,7 @@
 // The local content server: the webseed origin for the test clips on
-// :8090, and a WebTorrent seeder for them on the local tracker. It seeds the
-// torrents scripts/lib/test-clips.mjs builds, the same ones seed-fixtures.mjs
+// :8090, each at /v/<infohash> as on the real origin (Decision 0028), and a
+// WebTorrent seeder for them on the local tracker. It seeds the torrents
+// scripts/lib/test-clips.mjs builds, the same ones seed-fixtures.mjs
 // publishes, so the infohashes always match. Posters and .torrent files
 // travel as PDS blobs (Decision 0020); this server doesn't serve them.
 //
@@ -13,12 +14,19 @@ import path from 'path';
 import http from 'http';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
-import { CLIPS, CLIPS_DIR, buildClipTorrent, clipFiles } from '../scripts/lib/test-clips.mjs';
+import { CLIPS, CLIPS_DIR, buildClipTorrent, clipFiles, videoKey } from '../scripts/lib/test-clips.mjs';
 
-// scripts/e2e-up.sh passes seed-fixtures.mjs these same two values
-// (TRACKER_URLS, CONTENT_ORIGIN_URL); keep them in step, or the published
-// magnets name a tracker this seeder doesn't announce to.
+// The torrents name no tracker, so the seeder announces to the local one,
+// which the backend's development default lists on every feed item.
 const LOCAL_TRACKERS = ['ws://localhost:8000'];
+// The path each clip is served at, /v/<infohash> as on any origin → its file.
+const CLIP_BY_PATH = new Map();
+const built = await Promise.all(CLIPS.map(async (clip) => {
+  const { clipPath } = clipFiles(clip);
+  const torrent = await buildClipTorrent(clipPath);
+  CLIP_BY_PATH.set(`/${videoKey(torrent.infoHash)}`, clipPath);
+  return { clip, ...torrent };
+}));
 const httpPort = 8090;
 const HLS_DIR = fileURLToPath(new URL('hls/', import.meta.url));
 const HLS_TYPES = { '.m3u8': 'application/vnd.apple.mpegurl', '.ts': 'video/mp2t', '.jpg': 'image/jpeg' };
@@ -42,10 +50,8 @@ const httpServer = http.createServer((req, res) => {
 
   const url = req.url?.split('?')[0]; // strip query string
 
-  // Serve video clips — e.g. /bbb-01.mp4
-  if (url?.endsWith('.mp4')) {
-    return serveFile(req, res, path.join(CLIPS_DIR, path.basename(url)), 'video/mp4');
-  }
+  // A clip, at /v/<infohash>
+  if (CLIP_BY_PATH.has(url)) return serveFile(req, res, CLIP_BY_PATH.get(url), 'video/mp4');
 
   // Bridged-video stand-in — e.g. /hls/did%3Aplc%3Ax/bafy…/playlist.m3u8
   const hlsType = url?.startsWith('/hls/') && HLS_TYPES[path.extname(url)];
@@ -94,10 +100,10 @@ function serveFile(req, res, videoPath, type) {
   }
 }
 
-// The webseed doesn't depend on the torrents, so it starts first.
+// The clips' paths are known before the server listens, so every request finds its clip.
 httpServer.listen(httpPort, () => {
   console.log(`🌐 HTTP webseed server running at http://localhost:${httpPort}`);
-  console.log(`   Clips: /${CLIPS[0].name}.mp4 … /${CLIPS.at(-1).name}.mp4\n`);
+  console.log('   Clips: /v/<infohash>\n');
 });
 
 // ---------------------------------------------------------------------------
@@ -114,13 +120,9 @@ console.log(`📁 Seeding ${CLIPS.length} clips from clips/\n`);
 // Build each clip's torrent, then add it. WebTorrent verifies the file
 // against the pieces and seeds it; the torrents verify concurrently.
 let seeded = 0;
-for (const clip of CLIPS) {
-  const { clipPath } = clipFiles(clip);
-  const { torrentBuf } = await buildClipTorrent(
-    clipPath, `http://localhost:${httpPort}/${path.basename(clipPath)}`, LOCAL_TRACKERS,
-  );
+for (const { clip, torrentBuf } of built) {
   // The torrent names the file by its basename, so `path` is its directory.
-  client.add(torrentBuf, { path: CLIPS_DIR }, (torrent) => {
+  client.add(torrentBuf, { path: CLIPS_DIR, announce: LOCAL_TRACKERS }, (torrent) => {
     const report = () => {
       seeded++;
       console.log(`✅ [${seeded}/${CLIPS.length}] ${clip.name}`);

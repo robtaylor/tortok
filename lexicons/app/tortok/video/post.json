@@ -12,7 +12,7 @@
         "properties": {
           "magnetUri": {
             "type": "string",
-            "description": "BitTorrent magnet URI. Includes the info hash (xt=urn:btih:...), display name, tracker list, and one or more BEP-19 webseed URLs.",
+            "description": "BitTorrent magnet URI naming the video by its info hash (xt=urn:btih:...), optionally with a display name. It names no tracker and no webseed: an AppView supplies the sources.",
             "format": "uri",
             "maxLength": 8192
           },

@@ -47,7 +47,7 @@ A record describes a choice at the moment it was made, in the past tense. It isn
 | [0017](0017-appview-postgres-is-a-rebuildable-index.md) | The AppView's Postgres is a rebuildable index, one of many | Accepted (partial) |
 | [0018](0018-content-origin-mp4-webseeds.md) | Content origin is one MP4 per video on R2, served as a webseed; no origin seeder | Proposed |
 | [0019](0019-v1-uses-existing-pds-via-oauth.md) | v1 uses each user's existing PDS through atproto OAuth; no custodial PDS | Accepted (partial) |
-| [0020](0020-torrent-metadata-as-pds-blob.md) | Video posts carry their torrent metadata as a PDS blob | Accepted (partial) |
+| [0020](0020-torrent-metadata-as-pds-blob.md) | Video posts carry their torrent metadata as a PDS blob | Accepted |
 | [0021](0021-e2e-on-hosted-runners.md) | End-to-end tests run on GitHub-hosted runners against a throwaway local stack | Accepted (partial) |
 | [0022](0022-clients-learn-extra-video-sources-from-their-appview.md) | Clients learn extra video sources from their AppView | Accepted |
 | [0023](0023-bridged-bluesky-posts-what-the-v1-bridge-indexes.md) | Bridged Bluesky posts: what the v1 bridge indexes | Accepted (partial) |
@@ -55,7 +55,7 @@ A record describes a choice at the moment it was made, in the past tense. It isn
 | [0025](0025-the-feed-leaves-out-a-bridged-post-whose-check-is-overdue.md) | The feed leaves out a bridged post whose check is overdue | Accepted |
 | [0026](0026-the-sign-in-screen-offers-to-create-a-bluesky-account.md) | The sign-in screen offers to create a Bluesky account | Proposed |
 | [0027](0027-tortok-runs-no-turn-relay.md) | TorTok runs no TURN relay | Accepted (partial) |
-| [0028](0028-a-record-names-its-video-by-hash-alone-the-appview-supplies-its-sources.md) | A record names its video by hash alone; the AppView supplies its sources | Proposed |
+| [0028](0028-a-record-names-its-video-by-hash-alone-the-appview-supplies-its-sources.md) | A record names its video by hash alone; the AppView supplies its sources | Accepted |
 
 `uv run docs/scripts/doctool.py lint` checks this table against the decision files.
 

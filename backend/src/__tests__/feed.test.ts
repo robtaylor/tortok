@@ -35,6 +35,8 @@ const identity = {
 beforeAll(async () => {
   testDb = await createTestDb();
   process.env.TRACKER_URLS = 'wss://tracker.example.com,wss://tracker2.example.com';
+  // Two origins, one with a trailing slash: each gives the video's hash-keyed URL (Decision 0028).
+  process.env.CONTENT_ORIGIN_URLS = 'https://content.example.com, https://mirror.example.org/';
   process.env.PUBLIC_BASE_URL = `${BLOB_BASE}/`;
   db = await import('../db');
   await db.initializeDatabase();
@@ -54,6 +56,7 @@ afterAll(async () => {
   await db?.closeDatabase();
   await testDb?.drop();
   delete process.env.PUBLIC_BASE_URL;
+  delete process.env.CONTENT_ORIGIN_URLS;
 });
 
 beforeEach(async () => {
@@ -88,7 +91,13 @@ describe('GET /videos/feed', () => {
           kind: 'torrent',
           magnetLink: validRecord().magnetUri,
           torrentFileUrl: `${BLOB_BASE}/blob/${ALICE}/bafktorrent`,
-          sources: { webseeds: [], trackers: ['wss://tracker.example.com', 'wss://tracker2.example.com'] },
+          sources: {
+            webseeds: [
+              `https://content.example.com/v/${validRecord().infoHash}`,
+              `https://mirror.example.org/v/${validRecord().infoHash}`,
+            ],
+            trackers: ['wss://tracker.example.com', 'wss://tracker2.example.com'],
+          },
         },
         posterURL: `${BLOB_BASE}/blob/${ALICE}/bafkthumb`,
         durationSeconds: 20,

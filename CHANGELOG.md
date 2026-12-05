@@ -46,6 +46,8 @@ deciding whether to upgrade.
 
 ### Changed
 
+- A video post's record names no host. Its magnet and `.torrent` name the video by its hash alone, and the AppView lists where to fetch it: its trackers, and `<origin>/v/<infohash>` on each content origin (Decision 0028). New uploads use 256 KiB pieces. The five test clips are published again in this form.
+- The app uses a post's `.torrent` only if its info hash is the one in the signed record, and otherwise falls back to the magnet (Decision 0020 item 2).
 - The app is called TorTok on the home screen, as it is on its sign-in screen. It was installed as "tortok".
 - A bridged Bluesky video starts almost at once when you swipe to it: the app loads the next one while the current one plays. On a slow Android phone it shows in about a tenth of a second; started cold it took 1.2 to 1.4 seconds. The first video after opening the app, and one you swipe back to, still start cold.
 - When the feed fails to load, the app's log now says why. The screen still says only that it failed.

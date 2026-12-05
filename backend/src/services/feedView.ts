@@ -4,9 +4,10 @@
 // - Native `app.tortok.video.post` rows play over WebTorrent (`playback.kind
 //   'torrent'`). Blob CIDs (poster, avatar, .torrent) become URLs on this
 //   AppView's blob route, `${blobBase}/blob/<did>/<cid>`, and
-//   `playback.sources` lists extra webseeds and trackers beyond the magnet's
-//   own (Decision 0022): this AppView's trackers always, and webseeds only
-//   where it knows a copy exists, which is none yet.
+//   `playback.sources` lists the webseeds and trackers to fetch it from
+//   (Decision 0022). A record names no host (Decision 0028), so these are the
+//   only sources: this AppView's trackers, and `<origin>/v/<infohash>` on each
+//   of its content origins.
 // - Bridged `app.bsky.feed.post` rows play from Bluesky's HLS playlist
 //   (`playback.kind 'hls'`, Decision 0010), with Bluesky's thumbnail as the
 //   poster, both built from the video CID (bskyPost.ts) so the URL scheme
@@ -35,6 +36,7 @@ interface FeedRow {
   height: number | null;
   hashtags: string[] | null;
   magnet_link: string | null;
+  info_hash: string | null;
   torrent_cid: string | null;
   video_cid: string | null;
   record_created_at: Date;
@@ -89,6 +91,8 @@ export interface FeedContext {
   /** Origin the blob route is served from, e.g. https://appview.tortok.app. */
   blobBase: string;
   trackers: string[];
+  /** Origins that hold videos at `/v/<infohash>` (Decision 0028), without a trailing slash. */
+  contentOrigins: string[];
   /** When the request is served; decides which bridged posts' checks are overdue. */
   now: Date;
 }
@@ -112,7 +116,7 @@ const overdueBefore = (now: Date) => new Date(now.getTime() - CHECK_OVERDUE_MS);
 // the clock. A bridged row with no check date fails it.
 const SELECT_POSTS = `
   SELECT p.at_uri, p.did, p.collection, p.cid, p.text, p.thumbnail_cid, p.duration_ms, p.width, p.height,
-         p.hashtags, p.magnet_link, p.torrent_cid, p.video_cid, p.record_created_at,
+         p.hashtags, p.magnet_link, p.info_hash, p.torrent_cid, p.video_cid, p.record_created_at,
          pr.did IS NOT NULL AS has_profile, pr.handle, pr.display_name, pr.avatar_cid,
          ba.handle AS bridge_handle, ba.display_name AS bridge_display_name, ba.avatar_url AS bridge_avatar_url
     FROM posts p
@@ -139,7 +143,7 @@ function toFeedItem(row: FeedRow, ctx: FeedContext): FeedItem {
         kind: 'torrent',
         magnetLink: row.magnet_link!,
         torrentFileUrl: blob(row.torrent_cid),
-        sources: { webseeds: [], trackers: ctx.trackers },
+        sources: { webseeds: ctx.contentOrigins.map((o) => `${o}/v/${row.info_hash!}`), trackers: ctx.trackers },
       },
     posterURL: bridged ? thumbnailUrl(row.did, row.video_cid!) : blob(row.thumbnail_cid),
     durationSeconds: row.duration_ms != null ? row.duration_ms / 1000 : 0,

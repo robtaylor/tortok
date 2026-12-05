@@ -37,7 +37,7 @@ The feed holds native posts and the bridged posts the poller has qualified, newe
 
 Each item says how to play it:
 
-- **`torrent`**, for a native post: the magnet link, the `.torrent` file's address, and the extra webseeds and trackers the client adds to the torrent ([Decision 0022](decisions/0022-clients-learn-extra-video-sources-from-their-appview.md)).
+- **`torrent`**, for a native post: the magnet link, the `.torrent` file's address, and every source to fetch it from: this AppView's trackers, and `<origin>/v/<infohash>` on each origin in `CONTENT_ORIGIN_URLS` ([Decision 0022](decisions/0022-clients-learn-extra-video-sources-from-their-appview.md), [Decision 0028](decisions/0028-a-record-names-its-video-by-hash-alone-the-appview-supplies-its-sources.md)).
 - **`hls`**, for a bridged post: Bluesky's playlist, played over plain HTTP with no P2P ([Decision 0010](decisions/0010-bluesky-video-bridge.md)).
 
 The blob route fetches a poster, avatar or `.torrent` from the author's own PDS and checks the bytes against the CID before serving them. A CID names its content, so the response is cacheable for good.

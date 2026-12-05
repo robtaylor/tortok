@@ -19,12 +19,27 @@ export function envOrDevDefault(name: string, devDefault: string): string {
  * from scripts/dev-up.sh.
  */
 export function trackerUrls(): string[] {
-  const urls = splitList(envOrDevDefault('TRACKER_URLS', 'ws://localhost:8000'));
-  if (urls.length === 0) throw new Error('TRACKER_URLS is set but contains no tracker URLs');
-  return urls;
+  return requiredList('TRACKER_URLS', 'ws://localhost:8000');
+}
+
+/**
+ * Origins that hold TorTok's videos under their info hash (`CONTENT_ORIGIN_URLS`,
+ * comma-separated). A record names no host (Decision 0028), so the feed lists
+ * `<origin>/v/<infohash>` from each as a webseed. Local dev uses the content
+ * server from scripts/dev-up.sh.
+ */
+export function contentOriginUrls(): string[] {
+  return requiredList('CONTENT_ORIGIN_URLS', 'http://localhost:8090').map((u) => u.replace(/\/+$/, ''));
 }
 
 const splitList = (raw: string): string[] => raw.split(',').map((v) => v.trim()).filter(Boolean);
+
+/** A comma-separated setting required in production, which mustn't be set but empty. */
+function requiredList(name: string, devDefault: string): string[] {
+  const values = splitList(envOrDevDefault(name, devDefault));
+  if (values.length === 0) throw new Error(`${name} is set but lists nothing`);
+  return values;
+}
 
 /** A comma-separated setting, trimmed, empty entries dropped. */
 export function envList(name: string, fallback: string): string[] {

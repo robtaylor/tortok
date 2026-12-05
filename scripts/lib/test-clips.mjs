@@ -18,11 +18,13 @@ import parseTorrent, { toMagnetURI } from 'parse-torrent';
 export const CONTENT_DIR = new URL('../../test-content/', import.meta.url).pathname;
 export const CLIPS_DIR = path.join(CONTENT_DIR, 'clips');
 
-// The same names and production values as backend/fly.toml.
-export const TRACKERS = (process.env.TRACKER_URLS ?? 'wss://tortok-tracker.fly.dev')
-  .split(',').map((u) => u.trim()).filter(Boolean);
-export const PUBLIC_URL = (process.env.CONTENT_ORIGIN_URL ?? 'https://content.tortok.net').replace(/\/$/, '');
-export const PREFIX = process.env.R2_PREFIX ?? 'test-content';
+// The origin the clips are uploaded to and checked on. Each video is at
+// <origin>/v/<infohash> (Decision 0028).
+export const PUBLIC_URL = (process.env.CONTENT_ORIGIN_URL ?? 'https://content.tortok.net').replace(/\/+$/, '');
+
+// The piece size of new uploads (Decision 0028). It is part of the info
+// dictionary, so changing it changes every clip's infohash.
+export const PIECE_LENGTH = 256 * 1024;
 
 // Must match test-content/make-test-clips.sh output.
 export const CLIPS = [
@@ -40,30 +42,32 @@ export function requireEnv(name) {
   return v;
 }
 
-/** Local file paths, R2 key and public URL for a clip. Throws if a local file is missing. */
+/** Local file paths for a clip. Throws if one is missing. */
 export function clipFiles(clip) {
   const clipPath = path.join(CLIPS_DIR, `${clip.name}.mp4`);
   const posterPath = path.join(CONTENT_DIR, 'posters', `${clip.name}.jpg`);
   for (const f of [clipPath, posterPath]) if (!fs.existsSync(f)) throw new Error(`missing input file ${f}`);
-  // An empty R2_PREFIX puts the files at the origin's root (the e2e
-  // stack's content server serves /<name>.mp4).
-  const clipKey = PREFIX ? `${PREFIX}/${clip.name}.mp4` : `${clip.name}.mp4`;
-  return { clipPath, posterPath, clipKey, clipUrl: `${PUBLIC_URL}/${clipKey}` };
+  return { clipPath, posterPath };
 }
 
+/** Where a video is kept on any origin or mirror: its infohash (Decision 0028). */
+export const videoKey = (infoHash) => `v/${infoHash}`;
+export const videoUrl = (infoHash, origin = PUBLIC_URL) => `${origin}/${videoKey(infoHash)}`;
+
 /**
- * Build a clip's single-file torrent: TorTok's trackers only, and a BEP-19
- * webseed that is the file's own URL on the origin. No `name:` option, so the
- * name stays the file's basename. The info dictionary, and so the infohash,
- * depends only on the file, not on the trackers or webseed. Returns the
- * .torrent bytes, infohash and magnet.
+ * Build a clip's single-file torrent. It names no tracker and no webseed:
+ * a record names its video by hash alone, and the AppView supplies every
+ * source (Decision 0028). create-torrent adds public trackers when given
+ * none, so the empty list is explicit. No `name:` option, so the name stays
+ * the file's basename. Returns the .torrent bytes, infohash and magnet.
  */
-export async function buildClipTorrent(clipPath, clipUrl, trackers = TRACKERS) {
-  if (trackers.length === 0) throw new Error(`${clipPath}: no tracker URLs (check TRACKER_URLS)`);
-  const torrentBuf = await promisify(createTorrent)(clipPath, { announceList: [trackers], urlList: [clipUrl] });
+export async function buildClipTorrent(clipPath) {
+  const torrentBuf = await promisify(createTorrent)(clipPath, { announceList: [], urlList: [], pieceLength: PIECE_LENGTH });
   const parsed = await parseTorrent(torrentBuf);
-  if (!parsed.urlList?.includes(clipUrl) || !trackers.every((t) => parsed.announce?.includes(t))) {
-    throw new Error(`${clipPath}: torrent is missing its webseed or tracker`);
+  if (parsed.announce?.length || parsed.urlList?.length || parsed.pieceLength !== PIECE_LENGTH) {
+    throw new Error(`${clipPath}: torrent names a host, or has the wrong piece size`);
   }
-  return { torrentBuf, infoHash: parsed.infoHash, magnet: toMagnetURI(parsed) };
+  // Built from the hash and name alone, the magnet names no host either.
+  const magnet = toMagnetURI({ infoHash: parsed.infoHash, name: parsed.name });
+  return { torrentBuf, infoHash: parsed.infoHash, magnet };
 }

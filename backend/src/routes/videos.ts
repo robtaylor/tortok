@@ -1,8 +1,9 @@
 import { Router, Request, Response } from 'express';
-import { trackerUrls } from '../config';
+import { contentOriginUrls, trackerUrls } from '../config';
 import { feedItem, feedPage, type FeedContext } from '../services/feedView';
 
 const TRACKERS = trackerUrls();
+const CONTENT_ORIGINS = contentOriginUrls();
 
 export interface VideosRouteDeps {
   /** The clock the feed judges bridged posts' checks by (Decision 0025); a test passes the bridge's. */
@@ -19,7 +20,7 @@ export function createVideosRouter(deps: VideosRouteDeps = {}): Router {
    */
   function feedContext(req: Request): FeedContext {
     const blobBase = (process.env.PUBLIC_BASE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
-    return { blobBase, trackers: TRACKERS, now: now() };
+    return { blobBase, trackers: TRACKERS, contentOrigins: CONTENT_ORIGINS, now: now() };
   }
 
   /**
