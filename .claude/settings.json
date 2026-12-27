@@ -5,7 +5,11 @@
       "Bash(npm run deploy:web *)",
       "Bash(npm run deploy:backend *)",
       "Bash(bash scripts/deploy-web.sh *)",
-      "Bash(bash scripts/deploy-backend.sh *)"
+      "Bash(bash scripts/deploy-backend.sh *)",
+      "Bash(fly deploy *)",
+      "Bash(flyctl deploy *)",
+      "Bash(wrangler pages deploy *)",
+      "Bash(npx wrangler pages deploy *)"
     ]
   }
 }
