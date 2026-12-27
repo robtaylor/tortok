@@ -5,7 +5,9 @@ xcuserdata/
 !.env.local.example
 node_modules/
 *.torrent
-.claude/
+# Personal settings, caches and worktrees; settings.json is shared
+.claude/*
+!.claude/settings.json
 .tldr/
 .tldrignore
 .book/
